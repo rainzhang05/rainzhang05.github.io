@@ -1,4 +1,5 @@
 import { type Page } from "@playwright/test";
+import { AMPLITUDE, BASE, SPREAD, magnify } from "@/lib/dockMotion";
 import { expect, test } from "./fixtures";
 
 const DESKTOP = { width: 1440, height: 900 };
@@ -11,45 +12,100 @@ async function open(page: Page, url = "/") {
 }
 
 /**
- * Scroll there, then poll until the drawn state has been identical for several
- * consecutive frames. The entrance is a 540ms CSS sequence and the lens glides
- * between sections on a 0.32s time constant, so this is a self-calibrating
- * "everything has finished" detector — never a wall-clock guess.
+ * What the dock draws with its lens at rest on each bubble in turn: the
+ * dock's own maths at the precision it writes, so retuning the lens needs no
+ * second edit here.
+ */
+async function restStates(page: Page) {
+  const { count, pitch } = await page.evaluate(() => ({
+    count: document.querySelectorAll(".section-dock .dock-dot").length,
+    pitch: parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--dock-pitch")),
+  }));
+
+  return Array.from({ length: count }, (_, on) =>
+    Array.from({ length: count }, (_, i) => {
+      const scale = magnify(Math.abs(i - on) * pitch, BASE, AMPLITUDE, SPREAD);
+      return "scale(" + Math.round(scale * 1000) / 1000 + ")";
+    })
+  );
+}
+
+/**
+ * Scroll there, then poll until the dock is at rest: the drawn state has been
+ * identical for several consecutive frames, and the lens is sitting exactly on
+ * a bubble.
+ *
+ * Stillness alone is not rest. The lens eases in on a 0.32s time constant and
+ * is drawn to three decimals, so over its last third of a pixel the drawn
+ * state holds for 40 to 60ms at a time before the lens snaps home. Six frames
+ * outlast that at 60Hz, where they are 100ms, and do not at 120Hz, where they
+ * are 50: on a fast display this returned a frame or two before the snap —
+ * every time for a glide to either end of the column, and about one time in
+ * eight for one to the middle, which is how often the test that compares two
+ * arrivals failed. The loop only ever parks the lens on a bubble, and what it
+ * draws from there is known exactly, so that is what is waited for.
+ *
+ * The frame count is still what answers for the entrance: that half is CSS,
+ * its opacity changes on every frame until it is over, and counting frames is
+ * never a wall-clock guess. `rested` is false if this gave up instead.
  */
 async function settleAt(page: Page, y: number) {
-  return page.evaluate(async (top) => {
-    const nav = document.querySelector<HTMLElement>(".section-dock");
-    if (!nav) return null;
-    const items = [...nav.querySelectorAll<HTMLElement>(".dock-item")];
-    const dots = [...nav.querySelectorAll<HTMLElement>(".dock-dot")];
-    const read = () =>
-      JSON.stringify({
+  const rests = await restStates(page);
+
+  return page.evaluate(
+    async ({ top, rests }) => {
+      const nav = document.querySelector<HTMLElement>(".section-dock");
+      if (!nav) return null;
+      const items = [...nav.querySelectorAll<HTMLElement>(".dock-item")];
+      const dots = [...nav.querySelectorAll<HTMLElement>(".dock-dot")];
+      const drawn = () => dots.map((d) => d.style.transform.replace(/\s+/g, ""));
+      const read = () =>
+        JSON.stringify({
+          visibility: getComputedStyle(nav).visibility,
+          opacity: items.map((i) => getComputedStyle(i).opacity),
+          dots: drawn(),
+        });
+      // No dot has a size at all under reduced motion, where the lens never
+      // runs: nothing is moving there either.
+      const home = () => {
+        const now = drawn();
+        return (
+          now.every((d) => d === "") || rests.some((rest) => rest.every((d, i) => d === now[i]))
+        );
+      };
+
+      window.scrollTo({ top, behavior: "instant" });
+
+      let previous = "";
+      let stable = 0;
+      let rested = false;
+      const began = performance.now();
+      // Give up after 300 frames or three seconds, whichever comes later.
+      // Frames alone are 1.25s at 240Hz and a glide down the whole column
+      // takes 2.1s; seconds alone would cut short a machine drawing under 20
+      // frames a second, where the loop's cap on dt makes a glide last longer
+      // than its time constant says.
+      for (let i = 0; !rested && (i < 300 || performance.now() - began < 3000); i += 1) {
+        await new Promise((r) => requestAnimationFrame(() => r(null)));
+        const now = read();
+        stable = now === previous ? stable + 1 : 0;
+        previous = now;
+        rested = i >= 39 && stable >= 6 && home();
+      }
+
+      return {
+        motion: previous,
+        rested,
+        shown: nav.dataset.shown,
         visibility: getComputedStyle(nav).visibility,
         opacity: items.map((i) => getComputedStyle(i).opacity),
-        dots: dots.map((d) => d.style.transform.replace(/\s+/g, "")),
-      });
-
-    window.scrollTo({ top, behavior: "instant" });
-
-    let previous = "";
-    let stable = 0;
-    for (let i = 0; i < 300 && (i < 40 || stable < 6); i += 1) {
-      await new Promise((r) => requestAnimationFrame(() => r(null)));
-      const now = read();
-      stable = now === previous ? stable + 1 : 0;
-      previous = now;
-    }
-
-    return {
-      motion: previous,
-      shown: nav.dataset.shown,
-      visibility: getComputedStyle(nav).visibility,
-      opacity: items.map((i) => getComputedStyle(i).opacity),
-      dots: dots.map((d) => d.style.transform.replace(/\s+/g, "")),
-      active: items.findIndex((i) => i.dataset.active === "true"),
-      open: items.findIndex((i) => i.dataset.open === "true"),
-    };
-  }, y);
+        dots: drawn(),
+        active: items.findIndex((i) => i.dataset.active === "true"),
+        open: items.findIndex((i) => i.dataset.open === "true"),
+      };
+    },
+    { top: y, rests }
+  );
 }
 
 const allVisible = (opacity: string[] | undefined) =>
@@ -115,6 +171,10 @@ test.describe("section dock", () => {
     await settleAt(page, 4000);
     const fromBelow = await settleAt(page, 900);
 
+    // Both at rest, so this compares two endpoints and never an endpoint with
+    // a lens that was still a quarter of a pixel short of it.
+    expect(fromAbove?.rested, "at rest, arriving from above").toBe(true);
+    expect(fromBelow?.rested, "at rest, arriving from below").toBe(true);
     expect(fromBelow?.motion).toEqual(fromAbove?.motion);
     expect(fromBelow?.active).toBe(fromAbove?.active);
   });
