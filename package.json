@@ -16,7 +16,8 @@
     "test:e2e:ui": "playwright test --ui",
     "resume": "node resume/build.mjs",
     "resume:measure": "node resume/measure.mjs",
-    "resume:solve": "node resume/solve.mjs"
+    "resume:solve": "node resume/solve.mjs",
+    "icon": "node icon/build.mjs"
   },
   "dependencies": {
     "next": "15.5.26",
