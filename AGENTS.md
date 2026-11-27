@@ -56,9 +56,9 @@ app/
   robots.ts / sitemap.ts   /robots.txt and /sitemap.xml
   fonts.ts                 Albert Sans, self-hosted through next/font/local
   fonts/*.woff2            The two font files (upright; latin and latin-ext)
-  icon.svg                 Favicon, applied to every route
+  icon.svg                 Favicon, applied to every route: an R and the sage dot, in both grounds
   favicon.ico              The same mark at 16/32/48px, for whatever asks for /favicon.ico
-  apple-icon.png           Home-screen icon, 180px
+  apple-icon.png           Home-screen icon, 180px. Both are printed from icon.svg
   [locale]/
     layout.tsx             Root layout: <html lang>, fonts, metadata, generateStaticParams
     page.tsx               Renders <PortfolioPage> with that language's content
@@ -124,6 +124,10 @@ resume/                    The source the two PDFs in public/ are printed from. 
   targets.en.json          The shipped PDFs' own baselines, in px — the solver's contract
   targets.ja.json
 
+icon/
+  build.mjs                Prints app/favicon.ico and app/apple-icon.png from app/icon.svg
+                           with Playwright's Chromium (npm run icon)
+
 public/
   rain-zhang-resume.pdf    English resume; printed from resume/, downloaded from /resume
   rain-zhang-resume-ja.pdf Japanese resume; printed from resume/, downloaded from /ja/resume
@@ -176,6 +180,7 @@ import type { Project } from "@/lib/types";
 | `npm run resume` | Print both resume PDFs into `public/` from `resume/` (macOS only — the Japanese one needs Hiragino Sans) |
 | `npm run resume:measure` | How many lines every block of the resume sets to, and the room left on its last line |
 | `npm run resume:solve` | Re-solve the resume's vertical offsets against the shipped PDFs' baselines |
+| `npm run icon` | Print `app/favicon.ico` and `app/apple-icon.png` from `app/icon.svg` |
 
 **Before claiming a task is done**, run at minimum: `npm run lint && npm run typecheck && npm run test`. Add `npm run test:e2e` if your change is observable in the browser (DOM, routing, interactions, layout).
 
@@ -282,6 +287,13 @@ Two rules, and the ESLint config depends on them:
 - **That height is ink, not canvas.** `mnt-realty.svg`'s `viewBox` is cropped to its drawn pixels and `feitian.png` is trimmed to its ink — the wordmark and the line under it — with no padding, so 18px of box is 18px of visible mark. Before adding a logo, check its file for padding and crop it: the `viewBox` of an SVG, never its path data or its `<style>` block.
 
 Images, technology badges and every control carry `.no-copy` (see `globals.css`), so a click or a double-click on one leaves no text selection and images cannot be dragged out. Prose, panel bodies and the contact links are deliberately left selectable — copying those is the point. A browser's own "copy image" is not blocked; suppressing the context menu to do that is not worth what it breaks.
+
+The favicon is the site's own mark, and it is held to the page's rules rather than a logo's:
+
+- **It is the first screen in one character.** A capital R in Albert Sans and the sage dot, set as the full stop that "Hello, I'm Rain Zhang." ends on, on a tile of the paper — one typeface, one accent, no shadow. It replaced a traced R standing on a sage drop shadow, which is the one thing the page never draws. Keep the tile a rounded square: an R in a circle is the registered-trademark sign.
+- **[app/icon.svg](app/icon.svg) is the mark; the other two are printed from it.** `npm run icon` ([icon/build.mjs](icon/build.mjs)) draws `favicon.ico` (16, 32 and 48px) and `apple-icon.png` (180px and opaque, the mark at 160 on a full sheet of its own paper) in Chromium. Never edit a raster.
+- **The R is the font's own outline at weight 528, not a tracing** — fontTools' instancer over `app/fonts/AlbertSans-Upright-latin.woff2`, scaled so the 700-unit cap height is 40 of the canvas's 64. 528 is the weight whose stem is exactly 6 units: 1.5px in a tab, three whole pixels on a 2x screen. The stem's two sides, the cap line, the baseline and the dot's whole box sit on even units for the same reason. Move one off and the mark goes soft at 16px, which is the only size most readers ever see it at.
+- **It carries both grounds, and asks the browser which.** The fills are attributes, in the light palette, and a `prefers-color-scheme: dark` block repaints the three for charcoal. It answers to the browser and not to the site's own switch on purpose: the strip the icon sits on is the browser's. Attributes and not classes alone, so that stripping the `<style>` block costs the dark ground and never the mark. The six values are raw because an image in a tab cannot read a custom property; [tests/unit/favicon.test.ts](tests/unit/favicon.test.ts) fails if they part from the tokens.
 
 Marks are shown in their original colours and are never tinted or greyscaled — with one deliberate exception, on the dark ground only. Eight technology marks have black that vanishes on charcoal; `MARK_ON_DARK` in [lib/tech.ts](lib/tech.ts) inverts the ones that are black-and-white and nothing else (which is the brand's own reversed mark) and traces the ones with real colour in a hairline of ink. Both filters are tokens that are `none` on ivory. Company logos are never touched. `mnt-realty.svg` carries its own `<style>` block — that block is what makes it blue, so an "optimisation" pass that strips it will silently turn the logo black. `feitian.png` was a JPEG of blue on white: it is trimmed to its ink and matted to alpha, because the page background is cream and a surviving white field reads as a card behind the mark. [tests/e2e/assets.spec.ts](tests/e2e/assets.spec.ts) guards both.
 
@@ -409,7 +421,8 @@ The `e2e` jobs run on `ubuntu-24.04`, not `ubuntu-latest`. `ubuntu-latest` is Ub
 - **Change a UI string:** the `nav`, `sections`, `labels`, `contact` or `footer` blocks of both content files.
 - **Update the resume:** reword [resume/resume.en.html](resume/resume.en.html) or [resume.ja.html](resume/resume.ja.html), check `npm run resume:measure` still reports the same line counts (both PDFs are full to the bottom edge — one extra line spills onto a second page), run `npm run resume` to reprint into `/public/`, then carry the same words into [lib/content/resume.en.ts](lib/content/resume.en.ts) or [resume.ja.ts](lib/content/resume.ja.ts). The page has no content of its own.
 - **Change the page title, description or hreflang:** `meta` in both content files, and `generateMetadata` in [app/[locale]/layout.tsx](app/[locale]/layout.tsx).
-- **Change a token (colour, type, spacing, radius, motion):** the `:root` block of [app/globals.css](app/globals.css), and its Tailwind name in [tailwind.config.ts](tailwind.config.ts) if it is new. A colour also has a dark value in **both** dark blocks below it.
+- **Change a token (colour, type, spacing, radius, motion):** the `:root` block of [app/globals.css](app/globals.css), and its Tailwind name in [tailwind.config.ts](tailwind.config.ts) if it is new. A colour also has a dark value in **both** dark blocks below it. `--paper`, `--ink` and `--sage` are copied into the favicon as well.
+- **Change the favicon:** [app/icon.svg](app/icon.svg), then `npm run icon` to reprint `favicon.ico` and `apple-icon.png` from it.
 - **Rename or move a public file:** add its old address to `formerAddresses` in [next.config.mjs](next.config.mjs) and a case to the list in [tests/e2e/resume.spec.ts](tests/e2e/resume.spec.ts).
 - **Change contact form behaviour:** [components/site/ContactForm.tsx](components/site/ContactForm.tsx); the endpoint and timeout are in [lib/site.ts](lib/site.ts).
 - **Add an icon glyph:** extend the `PATHS` map in [components/ui/Icon.tsx](components/ui/Icon.tsx) — the `IconName` type is derived from it, so there is nothing else to keep in sync.
