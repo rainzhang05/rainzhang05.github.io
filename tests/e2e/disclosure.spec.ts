@@ -17,6 +17,32 @@ test.describe("disclosure rows", () => {
     await expect(button).toHaveAttribute("aria-expanded", "false");
   });
 
+  test("gives a finger more to press on the toggle than it draws", async ({ page }) => {
+    await page.goto("/");
+    const button = page.locator("#button-work-webauthn");
+    // In one step, not a glide: the box below is read straight away.
+    await button.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+
+    const coarse = await page.evaluate(() => matchMedia("(pointer: coarse)").matches);
+    const target = await button.evaluate((el) => {
+      const after = getComputedStyle(el, "::after");
+      return { content: after.content, height: after.height };
+    });
+    const drawn = (await button.boundingBox())!;
+
+    // The toggle is drawn 32px tall either way; only what answers a press changes.
+    expect(Math.round(drawn.height)).toBe(32);
+    if (!coarse) {
+      expect(target.content).toBe("none");
+      return;
+    }
+    expect(target.height).toBe("44px");
+
+    // A press that lands just under the drawn toggle, inside the stretched target.
+    await page.touchscreen.tap(drawn.x + drawn.width / 2, drawn.y + drawn.height + 4);
+    await expect(button).toHaveAttribute("aria-expanded", "true");
+  });
+
   test("keeps only one project open at a time", async ({ page }) => {
     await page.goto("/");
 

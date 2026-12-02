@@ -110,6 +110,29 @@ test.describe("contact form", () => {
     expect(email).toBe("rgb(141, 90, 84)");
   });
 
+  test("stacks name and email only while the form has half the page", async ({ page }) => {
+    // Resized rather than reloaded: the layout is CSS. At 700px the form has
+    // the page to itself and at 1280px its half is wide enough; in between it
+    // sits beside the contact list, where a pair of fields would be 146px each.
+    await page.setViewportSize({ width: 700, height: 900 });
+    await openContact(page);
+    const name = page.getByLabel(en.contact.form.name);
+    const email = page.getByLabel(en.contact.form.email);
+    const sideBySide = async () => {
+      const [a, b] = [(await name.boundingBox())!, (await email.boundingBox())!];
+      return Math.abs(a.y - b.y) < 1 && b.x >= a.x + a.width;
+    };
+
+    expect(await sideBySide(), "at 700px").toBe(true);
+
+    await page.setViewportSize({ width: 800, height: 900 });
+    expect(await sideBySide(), "at 800px").toBe(false);
+    expect((await name.boundingBox())!.width).toBeGreaterThan(280);
+
+    await page.setViewportSize({ width: 1280, height: 900 });
+    expect(await sideBySide(), "at 1280px").toBe(true);
+  });
+
   test("keeps the fields at 16px on a phone, so iOS does not zoom into them", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await openContact(page);
