@@ -1,0 +1,7 @@
+# The print source. Its markup is set against the shipped PDFs' measured
+# geometry (see resume/), so nothing may re-wrap it.
+resume/*.html
+
+# Prose and long tables set by hand; Prettier would re-pad every table row
+# whenever one cell changed.
+*.md
