@@ -1,14 +1,14 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { SectionDock } from './SectionDock';
-import { SiteHeader } from './SiteHeader';
-import { SiteFooter } from './SiteFooter';
-import { Intro } from './Intro';
-import { ExperienceSection } from './ExperienceSection';
-import { WorkSection } from './WorkSection';
-import { BackgroundSection } from './BackgroundSection';
-import { ContactSection } from './ContactSection';
+import { SectionDock } from '@/components/site/SectionDock';
+import { SiteHeader } from '@/components/site/SiteHeader';
+import { SiteFooter } from '@/components/site/SiteFooter';
+import { Intro } from '@/components/site/Intro';
+import { ExperienceSection } from '@/components/site/ExperienceSection';
+import { WorkSection } from '@/components/site/WorkSection';
+import { BackgroundSection } from '@/components/site/BackgroundSection';
+import { ContactSection } from '@/components/site/ContactSection';
 import { Toast } from '@/components/ui/Toast';
 import { sectionLinks } from '@/lib/sectionLinks';
 import { prefersReducedMotion } from '@/lib/useReducedMotion';

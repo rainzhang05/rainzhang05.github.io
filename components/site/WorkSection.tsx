@@ -1,8 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import { DisclosureRow, PanelBlock } from './DisclosureRow';
-import { SectionHeading } from './SectionHeading';
+import { DisclosureRow, PanelBlock } from '@/components/site/DisclosureRow';
+import { SectionHeading } from '@/components/site/SectionHeading';
 import { Badge } from '@/components/ui/Badge';
 import { TechTag, TechTagList } from '@/components/ui/TechTag';
 import { TextLink } from '@/components/ui/TextLink';

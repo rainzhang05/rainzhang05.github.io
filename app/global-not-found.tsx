@@ -4,8 +4,8 @@ import { ThemeMemory } from '@/components/site/ThemeMemory';
 import { site } from '@/lib/site';
 import { themeScript } from '@/lib/theme';
 import { siteViewport } from '@/lib/viewport';
-import { albert, albertExt } from './fonts';
-import './globals.css';
+import { albert, albertExt } from '@/app/fonts';
+import '@/app/globals.css';
 
 /**
  * Without these the tab reads as the raw address and the browser's chrome is

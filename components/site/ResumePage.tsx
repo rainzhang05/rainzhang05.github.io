@@ -1,9 +1,9 @@
 import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
-import { SectionHeading } from './SectionHeading';
-import { SiteHeader } from './SiteHeader';
-import { SiteFooter } from './SiteFooter';
-import { MetaLine, ResumeEntry } from './ResumeEntry';
+import { SectionHeading } from '@/components/site/SectionHeading';
+import { SiteHeader } from '@/components/site/SiteHeader';
+import { SiteFooter } from '@/components/site/SiteFooter';
+import { MetaLine, ResumeEntry } from '@/components/site/ResumeEntry';
 import { localeHome, resumeFile, resumePage, site, type Locale } from '@/lib/site';
 import type { Copy, ResumeCopy } from '@/lib/types';
 

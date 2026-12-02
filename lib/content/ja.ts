@@ -1,4 +1,4 @@
-import type { Copy } from '../types';
+import type { Copy } from '@/lib/types';
 
 /**
  * Japanese copy for /ja. Same facts and structure as en.ts.

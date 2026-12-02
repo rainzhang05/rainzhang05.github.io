@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { isLocale, localeCookie, type Locale } from './lib/site';
+import { isLocale, localeCookie, type Locale } from '@/lib/site';
 
 /** The English routes that have a Japanese twin, and what that twin is. */
 const JAPANESE: Record<string, string> = { '/': '/ja', '/resume': '/ja/resume' };

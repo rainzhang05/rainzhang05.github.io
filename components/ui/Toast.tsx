@@ -1,4 +1,4 @@
-import { Icon } from './Icon';
+import { Icon } from '@/components/ui/Icon';
 
 /**
  * A short confirmation at the foot of the viewport. Sits above the section

@@ -1,4 +1,4 @@
-import type { ResumeCopy } from '../types';
+import type { ResumeCopy } from '@/lib/types';
 
 /**
  * The English resume, transcribed from public/rain-zhang-resume.pdf.

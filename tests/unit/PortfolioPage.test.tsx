@@ -9,7 +9,7 @@ import {
   mockWindowScrollTo,
   type ClipboardController,
   type SpyController,
-} from '../setup/dom-mocks';
+} from '@/tests/setup/dom-mocks';
 
 let clipboard: ClipboardController | null = null;
 let scrollTo: SpyController;

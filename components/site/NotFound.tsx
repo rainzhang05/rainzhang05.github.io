@@ -1,4 +1,4 @@
-import { FullPageMessage } from './FullPageMessage';
+import { FullPageMessage } from '@/components/site/FullPageMessage';
 import { TextLink } from '@/components/ui/TextLink';
 import { site } from '@/lib/site';
 

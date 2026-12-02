@@ -1,5 +1,5 @@
-import { site } from './site';
-import type { Copy } from './types';
+import { site } from '@/lib/site';
+import type { Copy } from '@/lib/types';
 
 /**
  * Person structured data for the page, built entirely from facts the page

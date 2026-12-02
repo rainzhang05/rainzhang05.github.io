@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, waitFor } from '@testing-library/react';
 import { BootGate } from '@/components/site/BootGate';
 import { bootFlag } from '@/lib/boot';
-import { mockMatchMedia, type MatchMediaController } from '../setup/dom-mocks';
+import { mockMatchMedia, type MatchMediaController } from '@/tests/setup/dom-mocks';
 
 /**
  * The gate has one job it must never fail at: settling. A sheet that never

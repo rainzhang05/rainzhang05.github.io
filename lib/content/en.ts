@@ -1,4 +1,4 @@
-import type { Copy } from '../types';
+import type { Copy } from '@/lib/types';
 
 /**
  * All English copy and content. Facts come from the repositories

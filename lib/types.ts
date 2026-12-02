@@ -1,4 +1,4 @@
-import type { TechName } from './tech';
+import type { TechName } from '@/lib/tech';
 
 export interface DetailGroup {
   /** Eyebrow above the group, e.g. "Work". */

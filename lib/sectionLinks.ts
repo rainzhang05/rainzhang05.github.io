@@ -1,4 +1,4 @@
-import type { Copy, NavLink } from './types';
+import type { Copy, NavLink } from '@/lib/types';
 
 /**
  * The five in-page sections, in document order.

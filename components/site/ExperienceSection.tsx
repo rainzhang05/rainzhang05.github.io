@@ -1,8 +1,8 @@
 'use client';
 
-import { DisclosureRow, PanelBlock } from './DisclosureRow';
-import { CompanyMark } from './CompanyMark';
-import { SectionHeading } from './SectionHeading';
+import { DisclosureRow, PanelBlock } from '@/components/site/DisclosureRow';
+import { CompanyMark } from '@/components/site/CompanyMark';
+import { SectionHeading } from '@/components/site/SectionHeading';
 import { TechTagList } from '@/components/ui/TechTag';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';

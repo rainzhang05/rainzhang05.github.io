@@ -1,8 +1,8 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { SectionHeading } from './SectionHeading';
-import { ContactForm } from './ContactForm';
+import { SectionHeading } from '@/components/site/SectionHeading';
+import { ContactForm } from '@/components/site/ContactForm';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { TextLink } from '@/components/ui/TextLink';

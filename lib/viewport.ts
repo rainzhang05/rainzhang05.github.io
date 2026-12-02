@@ -1,5 +1,5 @@
 import type { Viewport } from 'next';
-import { site } from './site';
+import { site } from '@/lib/site';
 
 /**
  * Two grounds, ivory and charcoal, and System — the device's own preference —

@@ -3,8 +3,8 @@
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Icon } from '@/components/ui/Icon';
-import { LocaleSwitch } from './LocaleSwitch';
-import { ThemeSwitch } from './ThemeSwitch';
+import { LocaleSwitch } from '@/components/site/LocaleSwitch';
+import { ThemeSwitch } from '@/components/site/ThemeSwitch';
 import { localeHome, type Locale } from '@/lib/site';
 import type { Copy, NavLink } from '@/lib/types';
 

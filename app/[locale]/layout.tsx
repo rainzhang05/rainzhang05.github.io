@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
-import { albert, albertExt } from '../fonts';
+import { albert, albertExt } from '@/app/fonts';
 import { BootGate } from '@/components/site/BootGate';
 import { LocaleMemory } from '@/components/site/LocaleMemory';
 import { ThemeMemory } from '@/components/site/ThemeMemory';
@@ -11,7 +11,7 @@ import { personJsonLd } from '@/lib/jsonLd';
 import { locales, site, type Locale } from '@/lib/site';
 import { themeScript } from '@/lib/theme';
 import { siteViewport } from '@/lib/viewport';
-import '../globals.css';
+import '@/app/globals.css';
 
 /** Both languages are prerendered at build time. */
 export function generateStaticParams() {

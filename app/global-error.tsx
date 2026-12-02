@@ -6,8 +6,8 @@ import { ThemeMemory } from '@/components/site/ThemeMemory';
 import { Button } from '@/components/ui/Button';
 import { TextLink } from '@/components/ui/TextLink';
 import { errorCopy } from '@/lib/content/error';
-import { albert, albertExt } from './fonts';
-import './globals.css';
+import { albert, albertExt } from '@/app/fonts';
+import '@/app/globals.css';
 
 /**
  * The last resort: an error in the layout itself, which app/[locale]/error.tsx

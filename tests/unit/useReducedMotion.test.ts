@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
 import { prefersReducedMotion, useReducedMotion } from '@/lib/useReducedMotion';
-import { mockMatchMedia, type MatchMediaController } from '../setup/dom-mocks';
+import { mockMatchMedia, type MatchMediaController } from '@/tests/setup/dom-mocks';
 
 let media: MatchMediaController | null = null;
 
