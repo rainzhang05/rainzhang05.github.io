@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ResumePage } from '@/components/site/ResumePage';
 import { content, resume } from '@/lib/content';
-import { locales, resumePage, site, type Locale } from '@/lib/site';
+import { isLocale, locales, resumePage, site } from '@/lib/site';
 
 /** Both languages are prerendered, exactly as the home page is. */
 export function generateStaticParams() {
@@ -10,11 +10,6 @@ export function generateStaticParams() {
 }
 
 export const dynamicParams = false;
-
-function assertLocale(value: string): Locale {
-  if (!locales.includes(value as Locale)) notFound();
-  return value as Locale;
-}
 
 /**
  * Metadata merges one top-level key at a time, so a key this page sets
@@ -27,7 +22,8 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const locale = assertLocale((await params).locale);
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
   const copy = content[locale];
   const page = resume[locale];
   const path = resumePage[locale];
@@ -60,7 +56,8 @@ export async function generateMetadata({
 }
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
-  const locale = assertLocale((await params).locale);
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
 
   return <ResumePage copy={content[locale]} resume={resume[locale]} locale={locale} />;
 }

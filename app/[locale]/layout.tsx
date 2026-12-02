@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
+import type { ReactNode } from 'react';
 import { albert, albertExt } from '@/app/fonts';
 import { BootGate } from '@/components/site/BootGate';
 import { EntranceRouter } from '@/components/site/EntranceRouter';
@@ -8,7 +9,7 @@ import { ThemeMemory } from '@/components/site/ThemeMemory';
 import { bootScript } from '@/lib/boot';
 import { content } from '@/lib/content';
 import { personJsonLd } from '@/lib/jsonLd';
-import { locales, site, type Locale } from '@/lib/site';
+import { isLocale, localeHome, locales, site } from '@/lib/site';
 import { themeScript } from '@/lib/theme';
 import { siteViewport } from '@/lib/viewport';
 import '@/app/globals.css';
@@ -23,19 +24,15 @@ export const dynamicParams = false;
 /** One object for every document the site answers with: see lib/viewport.ts. */
 export const viewport: Viewport = siteViewport;
 
-function assertLocale(value: string): Locale {
-  if (!locales.includes(value as Locale)) notFound();
-  return value as Locale;
-}
-
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const locale = assertLocale((await params).locale);
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
   const copy = content[locale];
-  const path = locale === 'en' ? '/' : '/ja';
+  const path = localeHome[locale];
 
   return {
     metadataBase: new URL(site.url),
@@ -84,10 +81,11 @@ export default async function LocaleLayout({
   children,
   params,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   params: Promise<{ locale: string }>;
 }) {
-  const locale = assertLocale((await params).locale);
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
 
   return (
     <html
