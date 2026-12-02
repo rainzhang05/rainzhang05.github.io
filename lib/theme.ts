@@ -16,10 +16,6 @@ export type Theme = (typeof themes)[number];
 /** localStorage, beside portfolio.locale (a cookie) and portfolio.booted. */
 export const themeKey = 'portfolio.theme';
 
-export function isTheme(value: unknown): value is Theme {
-  return themes.includes(value as Theme);
-}
-
 /**
  * Runs as the first child of <body>, beside the boot script, so an explicit
  * choice is on <html> before a single element of the page is parsed and the

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { site } from '@/lib/site';
-import { chooseTheme, isTheme, readTheme, showTheme, themeKey, themeScript } from '@/lib/theme';
+import { chooseTheme, readTheme, showTheme, themeKey, themeScript } from '@/lib/theme';
 
 const root = document.documentElement;
 
@@ -36,14 +36,6 @@ afterEach(() => {
   document.head.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.remove());
   window.localStorage.clear();
   root.removeAttribute('data-theme');
-});
-
-describe('isTheme', () => {
-  it('accepts the three choices and nothing else', () => {
-    expect(['system', 'light', 'dark'].every(isTheme)).toBe(true);
-    expect(isTheme('sepia')).toBe(false);
-    expect(isTheme(null)).toBe(false);
-  });
 });
 
 describe('themeScript', () => {
