@@ -18,12 +18,12 @@
  */
 
 /**
- * The sections a link can arrive at, mirrored from lib/entrance.ts. The script
- * below sets `data-entrance` from the fragment before anything is parsed: the
- * server never sees a fragment, so a deep-linked section would otherwise be
- * painted settled and then hidden again to animate in.
+ * The sections a link can arrive at; lib/entrance.ts reads the same list. The
+ * script below sets `data-entrance` from the fragment before anything is
+ * parsed: the server never sees a fragment, so a deep-linked section would
+ * otherwise be painted settled and then hidden again to animate in.
  */
-export const entranceSections = ['experience', 'work', 'background', 'contact'];
+export const entranceSections: readonly string[] = ['experience', 'work', 'background', 'contact'];
 
 /** Set once the sheet has been shown, so the rest of the session skips it. */
 export const bootFlag = 'portfolio.booted';
