@@ -72,7 +72,7 @@ export function SiteFooter({ copy, sectionBase = '' }: { copy: Copy; sectionBase
                 <>
                   {link.id === 'resume' ? <Icon name="file-text" size={14} /> : null}
                   {link.label}
-                  {link.external ? <Icon name="arrow-up-right" size={13} /> : null}
+                  {link.external ? <Icon name="arrow-up-right" size={14} /> : null}
                 </>
               );
 
