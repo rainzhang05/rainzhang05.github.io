@@ -37,7 +37,12 @@ interface CommonProps {
 const base =
   'no-copy inline-flex items-center justify-center rounded-button border font-medium no-underline transition-colors duration-fast ease-out disabled:pointer-events-none disabled:opacity-45 hover:no-underline';
 
-function classes({ variant = 'primary', size = 'md', wrap, className = '' }: CommonProps) {
+function classes({
+  variant = 'primary',
+  size = 'md',
+  wrap,
+  className = '',
+}: Pick<CommonProps, 'variant' | 'size' | 'wrap' | 'className'>) {
   return [base, wrap ? WRAPS[size] : FIXED[size], SIZES[size], VARIANTS[variant], className]
     .filter(Boolean)
     .join(' ');
@@ -55,7 +60,7 @@ export function Button({
   ...rest
 }: CommonProps & ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
-    <button type={type} className={classes({ variant, size, wrap, children, className })} {...rest}>
+    <button type={type} className={classes({ variant, size, wrap, className })} {...rest}>
       {icon}
       <span>{children}</span>
       {iconRight}
@@ -88,7 +93,7 @@ export function ButtonLink({
   internal?: boolean;
 }) {
   const shared = {
-    className: classes({ variant, size, wrap, children, className }),
+    className: classes({ variant, size, wrap, className }),
     children: (
       <>
         {icon}
