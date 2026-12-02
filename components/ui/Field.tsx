@@ -3,19 +3,27 @@
 import { useId, useRef, type ChangeEvent, type FocusEvent } from 'react';
 import { useBeforePaint } from '@/lib/useBeforePaint';
 
+/** What both fields take. Each adds only what its own control understands. */
 interface FieldProps {
   label: string;
   name: string;
   value: string;
   error?: string | null;
-  autoComplete?: string;
-  type?: 'text' | 'email';
-  rows?: number;
   required?: boolean;
   disabled?: boolean;
   onChange: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
   /** Optional: the contact form validates on submit, not on blur. */
   onBlur?: (e: FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
+}
+
+interface TextFieldProps extends FieldProps {
+  autoComplete?: string;
+  type?: 'text' | 'email';
+}
+
+interface TextAreaFieldProps extends FieldProps {
+  /** The height the field starts at and never goes below. */
+  rows?: number;
 }
 
 /**
@@ -54,7 +62,7 @@ export function TextField({
   disabled,
   onChange,
   onBlur,
-}: FieldProps) {
+}: TextFieldProps) {
   const id = useId();
 
   return (
@@ -105,7 +113,7 @@ export function TextAreaField({
   disabled,
   onChange,
   onBlur,
-}: FieldProps) {
+}: TextAreaFieldProps) {
   const id = useId();
   const ref = useRef<HTMLTextAreaElement>(null);
 
