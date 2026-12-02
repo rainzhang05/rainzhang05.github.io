@@ -7,6 +7,13 @@ const root = resolve(__dirname, '../..');
 const css = readFileSync(join(root, 'app/globals.css'), 'utf8');
 const HOVER = '@media (hover: hover) and (pointer: fine)';
 
+/** Every TypeScript file of the site itself, as a path from the repo root. */
+const sources = ['app', 'components', 'lib'].flatMap((dir) =>
+  (readdirSync(join(root, dir), { recursive: true }) as string[])
+    .filter((file) => /\.tsx?$/.test(file))
+    .map((file) => join(dir, file))
+);
+
 /** The text of the at-rule block that opens at `from`, braces balanced. */
 function blockAt(from: number): string {
   const open = css.indexOf('{', from);
@@ -99,12 +106,6 @@ describe('print', () => {
  * value may not.
  */
 describe('values stay in the stylesheet', () => {
-  const sources = ['app', 'components', 'lib'].flatMap((dir) =>
-    (readdirSync(join(root, dir), { recursive: true }) as string[])
-      .filter((file) => /\.tsx?$/.test(file))
-      .map((file) => join(dir, file))
-  );
-
   /** Every line of the site's source that matches, as "file:line  text". */
   function found(pattern: RegExp, skip: (file: string, line: string) => boolean = () => false) {
     return sources.flatMap((file) =>
@@ -158,5 +159,28 @@ describe('values stay in the stylesheet', () => {
 
     expect(used.length).toBeGreaterThan(60);
     expect(missing).toEqual([]);
+  });
+});
+
+/**
+ * The first screen arrives one beat after another. A beat that is declared but
+ * not used is a hole in the rhythm: the cascade once ran 1, 2, 3, 5, 6 after a
+ * line was removed from the intro, and paused twice as long before the
+ * buttons as before anything else.
+ */
+describe('the entrance cascade', () => {
+  it('uses every beat it declares, in order, with none skipped', () => {
+    const declared = [...css.matchAll(/\.enter-(\d+)\s*\{/g)].map((m) => Number(m[1]));
+    const used = new Set<number>();
+    for (const file of sources) {
+      for (const match of readFileSync(join(root, file), 'utf8').matchAll(/\benter-(\d+)\b/g)) {
+        used.add(Number(match[1]));
+      }
+    }
+    const beats = [...used].sort((a, b) => a - b);
+
+    expect(beats.length).toBeGreaterThan(0);
+    expect(beats).toEqual(beats.map((_, index) => index + 1));
+    expect(declared).toEqual(beats);
   });
 });

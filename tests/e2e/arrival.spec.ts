@@ -53,14 +53,14 @@ test.describe("arriving at a section", () => {
     });
   }
 
-  test("starts on the first beat, not the sixth", async ({ page }) => {
+  test("starts on the first beat, not the last", async ({ page }) => {
     // #experience carries the last beat of the first screen's cascade. Playing
-    // that on arrival left it invisible for six steps, which read as a stall.
+    // that on arrival left it invisible for five steps, which read as a stall.
     const samples = await arrivalOf(page, "experience", /^Experience$/);
     const firstVisible = samples.findIndex((v) => v > 0.02);
 
     expect(firstVisible).toBeGreaterThanOrEqual(0);
-    // Six beats is 360ms, over 20 frames. One beat is nearer four.
+    // Five beats is 300ms, 18 frames at 60Hz. One beat is nearer four.
     expect(firstVisible).toBeLessThan(15);
   });
 
