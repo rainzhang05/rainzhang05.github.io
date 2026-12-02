@@ -278,7 +278,9 @@ test.describe("section dock", () => {
     // wherever the intro ends rather than a fixed offset.
     const introY = await page.evaluate(() => {
       const bottom = document.getElementById("intro")!.getBoundingClientRect().bottom;
-      return Math.floor(bottom + window.scrollY - document.documentElement.clientHeight * 0.45 - 10);
+      return Math.floor(
+        bottom + window.scrollY - document.documentElement.clientHeight * 0.45 - 10
+      );
     });
     const intro = await settleAt(page, introY);
     expect(intro?.active, "active while still in the intro").toBe(0);
@@ -463,37 +465,40 @@ test.describe("section dock", () => {
 
     /** Park the pointer and let the lens finish moving, then report the column. */
     const park = (x: number, y: number) =>
-      page.evaluate(async ([px, py]) => {
-        const nav = document.querySelector<HTMLElement>(".section-dock")!;
-        const dots = [...nav.querySelectorAll<HTMLElement>(".dock-dot")];
-        const items = [...nav.querySelectorAll<HTMLElement>(".dock-item")];
-        const read = () => dots.map((d) => Number(d.style.transform.slice(6, -1)));
+      page.evaluate(
+        async ([px, py]) => {
+          const nav = document.querySelector<HTMLElement>(".section-dock")!;
+          const dots = [...nav.querySelectorAll<HTMLElement>(".dock-dot")];
+          const items = [...nav.querySelectorAll<HTMLElement>(".dock-item")];
+          const read = () => dots.map((d) => Number(d.style.transform.slice(6, -1)));
 
-        let previous = "";
-        let stable = 0;
-        for (let i = 0; i < 300 && (i < 20 || stable < 6); i += 1) {
-          // Re-sent every frame: the rail listens for pointermove, and a parked
-          // pointer sends nothing of its own.
-          window.dispatchEvent(
-            new PointerEvent("pointermove", {
-              clientX: px,
-              clientY: py,
-              pointerType: "mouse",
-              bubbles: true,
-            })
-          );
-          await new Promise((r) => requestAnimationFrame(() => r(null)));
-          const now = JSON.stringify(read());
-          stable = now === previous ? stable + 1 : 0;
-          previous = now;
-        }
+          let previous = "";
+          let stable = 0;
+          for (let i = 0; i < 300 && (i < 20 || stable < 6); i += 1) {
+            // Re-sent every frame: the rail listens for pointermove, and a parked
+            // pointer sends nothing of its own.
+            window.dispatchEvent(
+              new PointerEvent("pointermove", {
+                clientX: px,
+                clientY: py,
+                pointerType: "mouse",
+                bubbles: true,
+              })
+            );
+            await new Promise((r) => requestAnimationFrame(() => r(null)));
+            const now = JSON.stringify(read());
+            stable = now === previous ? stable + 1 : 0;
+            previous = now;
+          }
 
-        return {
-          scales: read(),
-          active: items.findIndex((i) => i.dataset.active === "true"),
-          open: items.findIndex((i) => i.dataset.open === "true"),
-        };
-      }, [x, y]);
+          return {
+            scales: read(),
+            active: items.findIndex((i) => i.dataset.active === "true"),
+            open: items.findIndex((i) => i.dataset.open === "true"),
+          };
+        },
+        [x, y]
+      );
 
     const x = rail.right + 40;
     const resting = (await settleAt(page, 900))!;

@@ -8,12 +8,15 @@ import { en, ja } from "@/lib/content";
  */
 async function languageSwitch(page: Page) {
   // Named in the page's own language, like everything else on it.
-  const labels = (await page.locator("html").getAttribute("lang") === "ja" ? ja : en).labels.navigation;
+  const labels = ((await page.locator("html").getAttribute("lang")) === "ja" ? ja : en).labels
+    .navigation;
   const inHeader = page.getByRole("radiogroup", { name: labels.language }).first();
   if (await inHeader.isVisible()) return inHeader;
 
   await page.getByRole("button", { name: labels.menu, exact: true }).click();
-  return page.getByRole("dialog", { name: labels.menu }).getByRole("radiogroup", { name: labels.language });
+  return page
+    .getByRole("dialog", { name: labels.menu })
+    .getByRole("radiogroup", { name: labels.language });
 }
 
 /**
@@ -63,7 +66,10 @@ test.describe("languages", () => {
     await page.goto("/ja");
 
     const group = await languageSwitch(page);
-    await expect(group.getByRole("radio", { name: "日本語" })).toHaveAttribute("aria-checked", "true");
+    await expect(group.getByRole("radio", { name: "日本語" })).toHaveAttribute(
+      "aria-checked",
+      "true"
+    );
   });
 
   test("keeps the switch its own size, wherever it is shown", async ({ page }) => {

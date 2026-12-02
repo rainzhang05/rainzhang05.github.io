@@ -227,13 +227,18 @@ test.describe("copy confirmation", () => {
 test.describe("native contact form", () => {
   test.use({ javaScriptEnabled: false });
 
-  for (const [path, copy] of [["/", en.contact.form], ["/ja", ja.contact.form]] as const) {
+  for (const [path, copy] of [
+    ["/", en.contact.form],
+    ["/ja", ja.contact.form],
+  ] as const) {
     test(`posts ${path} without putting the message in the URL`, async ({ page }) => {
-      await page.route(FORMSPREE, (route) => route.fulfill({
-        status: 200,
-        contentType: "text/html",
-        body: "<!doctype html><title>Intercepted</title><p>Submission intercepted</p>",
-      }));
+      await page.route(FORMSPREE, (route) =>
+        route.fulfill({
+          status: 200,
+          contentType: "text/html",
+          body: "<!doctype html><title>Intercepted</title><p>Submission intercepted</p>",
+        })
+      );
       const response = await page.goto(path);
       expect(response?.headers()["content-security-policy"]).toContain(
         "form-action 'self' https://formspree.io"
@@ -265,12 +270,20 @@ test.describe("native contact form", () => {
       });
       await page.goto(path);
       await page.getByRole("button", { name: copy.submit }).click();
-      expect(await page.getByLabel(copy.name).evaluate((input: HTMLInputElement) => input.validity.valueMissing)).toBe(true);
+      expect(
+        await page
+          .getByLabel(copy.name)
+          .evaluate((input: HTMLInputElement) => input.validity.valueMissing)
+      ).toBe(true);
       await page.getByLabel(copy.name).fill("Ada");
       await page.getByLabel(copy.email).fill("invalid");
       await page.getByLabel(copy.message).fill("Hello");
       await page.getByRole("button", { name: copy.submit }).click();
-      expect(await page.getByLabel(copy.email).evaluate((input: HTMLInputElement) => input.validity.typeMismatch)).toBe(true);
+      expect(
+        await page
+          .getByLabel(copy.email)
+          .evaluate((input: HTMLInputElement) => input.validity.typeMismatch)
+      ).toBe(true);
       expect(posted).toBe(false);
     });
   }

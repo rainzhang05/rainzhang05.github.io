@@ -35,7 +35,10 @@ test.describe("boot gate", () => {
       (window as unknown as { __opacity: number[] }).__opacity = [];
       const tick = () => {
         const h1 = document.querySelector("h1");
-        if (h1) (window as unknown as { __opacity: number[] }).__opacity.push(+getComputedStyle(h1).opacity);
+        if (h1)
+          (window as unknown as { __opacity: number[] }).__opacity.push(
+            +getComputedStyle(h1).opacity
+          );
         requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);

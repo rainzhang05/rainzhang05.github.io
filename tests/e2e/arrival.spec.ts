@@ -66,7 +66,11 @@ test.describe("arriving at a section", () => {
 
   test("leaves the first screen alone when a section is what arrived", async ({ page }) => {
     await page.goto("/resume");
-    await page.locator("footer").getByRole("link", { name: /^Contact$/ }).first().click();
+    await page
+      .locator("footer")
+      .getByRole("link", { name: /^Contact$/ })
+      .first()
+      .click();
     await page.waitForTimeout(200);
 
     const heading = await page
@@ -84,7 +88,10 @@ test.describe("arriving at a section", () => {
     await page.goto("/#work");
     await expect(page.locator("html")).toHaveAttribute("data-entrance", "work");
 
-    await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Resume" }).click();
+    await page
+      .getByRole("navigation", { name: "Primary" })
+      .getByRole("link", { name: "Resume" })
+      .click();
     await page.waitForURL((url) => url.pathname === "/resume");
 
     await expect(page.locator("html")).toHaveAttribute("data-entrance", "intro");

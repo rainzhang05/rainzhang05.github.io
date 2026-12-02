@@ -30,7 +30,10 @@ test.describe("share card and icons", () => {
     const dark = page.locator('meta[name="theme-color"][media="(prefers-color-scheme: dark)"]');
     await expect(light).toHaveAttribute("content", "#f7f5ef");
     await expect(dark).toHaveAttribute("content", "#1b1a17");
-    await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute("content", "light dark");
+    await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute(
+      "content",
+      "light dark"
+    );
 
     const href = await page.locator('link[rel="apple-touch-icon"]').getAttribute("href");
     expect(href).toBeTruthy();

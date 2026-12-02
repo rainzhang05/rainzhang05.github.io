@@ -4,8 +4,7 @@ import { expect, test } from "./fixtures";
 const IVORY = "rgb(247, 245, 239)";
 const CHARCOAL = "rgb(27, 26, 23)";
 
-const ground = (page: Page) =>
-  page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+const ground = (page: Page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 
 const themeSwitch = (page: Page) => page.getByRole("radiogroup", { name: "Theme" });
 
@@ -101,13 +100,15 @@ test.describe("theme", () => {
       requestAnimationFrame(sample);
     });
 
-    await page.getByRole("radiogroup", { name: "Language" }).getByRole("radio", { name: "日本語" }).click();
+    await page
+      .getByRole("radiogroup", { name: "Language" })
+      .getByRole("radio", { name: "日本語" })
+      .click();
     await expect(page).toHaveURL(/\/ja$/);
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await expect(page.getByRole("radiogroup", { name: "テーマ" }).getByRole("radio", { name: "ダーク" })).toHaveAttribute(
-      "aria-checked",
-      "true"
-    );
+    await expect(
+      page.getByRole("radiogroup", { name: "テーマ" }).getByRole("radio", { name: "ダーク" })
+    ).toHaveAttribute("aria-checked", "true");
 
     const wrong = await page.evaluate(() => (window as unknown as { __wrong: string[] }).__wrong);
     expect(wrong).toEqual([]);
@@ -144,7 +145,9 @@ test.describe("theme", () => {
       const box = (await group.boundingBox())!;
       // Right-hand side of the top row: past the middle, and within a menu
       // button's width of the header's right edge.
-      expect(box.x, `not on the right at ${width}px`).toBeGreaterThan(headerBox.x + headerBox.width / 2);
+      expect(box.x, `not on the right at ${width}px`).toBeGreaterThan(
+        headerBox.x + headerBox.width / 2
+      );
       expect(headerBox.x + headerBox.width - (box.x + box.width)).toBeLessThanOrEqual(48);
       expect(box.y).toBeLessThan(headerBox.y + headerBox.height);
 

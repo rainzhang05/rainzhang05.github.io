@@ -133,7 +133,9 @@ test.describe("disclosure rows", () => {
   test("still answers a mouse over its toggle", async ({ page }) => {
     // Hover is only for a pointer that can hover, so a tap does not leave it
     // behind. This is the other half: with a mouse it still has to be there.
-    const hovers = await page.evaluate(() => matchMedia("(hover: hover) and (pointer: fine)").matches);
+    const hovers = await page.evaluate(
+      () => matchMedia("(hover: hover) and (pointer: fine)").matches
+    );
     test.skip(!hovers, "no hover hardware in this project");
 
     await page.goto("/");

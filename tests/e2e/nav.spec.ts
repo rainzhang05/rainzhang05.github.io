@@ -8,7 +8,10 @@ test.describe("navigation", () => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/");
 
-    await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Contact" }).click();
+    await page
+      .getByRole("navigation", { name: "Primary" })
+      .getByRole("link", { name: "Contact" })
+      .click();
 
     await expect(page.locator("section#contact")).toBeInViewport();
   });
@@ -68,7 +71,12 @@ test.describe("navigation", () => {
 test.describe("modal navigation", () => {
   test.use({ viewport: { width: 375, height: 800 } });
 
-  for (const [path, copy] of [["/", en], ["/resume", en], ["/ja", ja], ["/ja/resume", ja]] as const) {
+  for (const [path, copy] of [
+    ["/", en],
+    ["/resume", en],
+    ["/ja", ja],
+    ["/ja/resume", ja],
+  ] as const) {
     test(`contains focus and restores it on Escape at ${path}`, async ({ page, isMobile }) => {
       await page.goto(path);
       const trigger = page.getByRole("button", { name: copy.labels.navigation.menu, exact: true });
@@ -76,26 +84,39 @@ test.describe("modal navigation", () => {
       const sheet = page.getByRole("dialog", { name: copy.labels.navigation.menu });
       const close = sheet.getByRole("button", { name: copy.labels.navigation.closeMenu });
       await expect(close).toBeFocused();
-      expect(await sheet.evaluate((dialog: HTMLDialogElement) => dialog.matches(":modal"))).toBe(true);
+      expect(await sheet.evaluate((dialog: HTMLDialogElement) => dialog.matches(":modal"))).toBe(
+        true
+      );
 
       await page.locator("main").evaluate((main: HTMLElement) => main.focus());
       await expect(close).toBeFocused();
       for (const key of ["Tab", "Shift+Tab"] as const) {
         for (let i = 0; i < 10; i++) {
           await page.keyboard.press(key);
-          expect(await sheet.evaluate((dialog) => dialog.contains(document.activeElement))).toBe(true);
+          expect(await sheet.evaluate((dialog) => dialog.contains(document.activeElement))).toBe(
+            true
+          );
         }
       }
 
-      const mainTop = await page.locator("main").evaluate((main) => main.getBoundingClientRect().top);
+      const mainTop = await page
+        .locator("main")
+        .evaluate((main) => main.getBoundingClientRect().top);
       if (isMobile) {
         await page.keyboard.press("PageDown");
       } else {
         await page.mouse.move(300, 600);
         await page.mouse.wheel(0, 400);
       }
-      await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
-      expect(await page.locator("main").evaluate((main) => main.getBoundingClientRect().top)).toBeCloseTo(mainTop, 0);
+      await page.evaluate(
+        () =>
+          new Promise<void>((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+          )
+      );
+      expect(
+        await page.locator("main").evaluate((main) => main.getBoundingClientRect().top)
+      ).toBeCloseTo(mainTop, 0);
 
       await page.keyboard.press("Escape");
       await expect(sheet).toBeHidden();
@@ -129,10 +150,11 @@ test.describe("modal navigation", () => {
     await expect(page.getByRole("navigation", { name: "Primary" })).toBeVisible();
     // Polled: the lock comes off in the effect's cleanup, a commit after the
     // sheet itself has gone, and a single read can land between the two.
-    await expect
-      .poll(() => page.evaluate(() => document.documentElement.style.overflow))
-      .toBe("");
-    await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Contact" }).click();
+    await expect.poll(() => page.evaluate(() => document.documentElement.style.overflow)).toBe("");
+    await page
+      .getByRole("navigation", { name: "Primary" })
+      .getByRole("link", { name: "Contact" })
+      .click();
     await expect(page.locator("section#contact")).toBeInViewport();
   });
 });
