@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { bootFlag, bootScript, entranceSections } from '@/lib/boot';
+import { en } from '@/lib/content';
 import { entranceFor, entranceFromHash } from '@/lib/entrance';
+import { sectionLinks } from '@/lib/sectionLinks';
 import { localeHome } from '@/lib/site';
 
 /**
@@ -39,5 +42,38 @@ describe('entranceFor', () => {
   it('clears itself off the home page, so a stale value cannot silence the resume', () => {
     expect(entranceFor('/resume', '#work')).toBe('intro');
     expect(entranceFor('/ja/resume', '#contact')).toBe('intro');
+  });
+});
+
+/**
+ * Two things decide what arrives: the inline script, before the page is
+ * parsed, and the router, on every navigation after. They read one list, and
+ * that list has to be the sections the page actually has.
+ */
+describe('the sections a link can arrive at', () => {
+  it("are the page's own sections, without the first screen", () => {
+    const ids = sectionLinks(en)
+      .map((link) => link.id)
+      .filter((id) => id !== 'intro');
+
+    expect([...entranceSections]).toEqual(ids);
+  });
+
+  it('mean the same to the inline script as to the router', () => {
+    const root = document.documentElement;
+    // A session that has already booted: the script still names what arrived,
+    // but raises no sheet and leaves no timer running behind this test.
+    window.sessionStorage.setItem(bootFlag, '1');
+
+    for (const hash of ['', '#top', '#nonsense', ...entranceSections.map((id) => '#' + id)]) {
+      window.location.hash = hash;
+      new Function(bootScript)();
+      expect(root.dataset.entrance, hash).toBe(entranceFromHash(hash));
+    }
+
+    window.location.hash = '';
+    window.sessionStorage.removeItem(bootFlag);
+    root.removeAttribute('data-boot');
+    delete root.dataset.entrance;
   });
 });
