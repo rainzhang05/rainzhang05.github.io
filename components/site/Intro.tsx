@@ -17,7 +17,7 @@ export function Intro({
 }) {
   return (
     <section tabIndex={-1} id="intro" className="pb-20 pt-hero">
-      <div className="max-w-[62ch]">
+      <div className="max-w-measure-wide">
         <div className="enter enter-1">
           <Eyebrow>{copy.eyebrow}</Eyebrow>
         </div>

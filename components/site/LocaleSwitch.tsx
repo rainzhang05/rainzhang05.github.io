@@ -89,7 +89,7 @@ export function LocaleSwitch({
         aria-hidden="true"
         data-slide-from={slideFrom ?? undefined}
         className={
-          'locale-pill pointer-events-none absolute left-0.5 top-0.5 h-[22px] w-[calc(50%-2px)] rounded-pill bg-surface-2 transition-transform duration-base ease-out ' +
+          'locale-pill pointer-events-none absolute left-0.5 top-0.5 h-switch w-[calc(50%-2px)] rounded-pill bg-surface-2 transition-transform duration-base ease-out ' +
           (target === 'en' ? 'translate-x-0' : 'translate-x-full')
         }
       />
@@ -120,7 +120,7 @@ export function LocaleSwitch({
             onNavigate?.();
           }}
           className={
-            'hit-y relative inline-flex h-[22px] w-full items-center justify-center rounded-pill px-2 font-jp text-[12.5px] font-medium no-underline transition-colors duration-base ease-out hover:no-underline ' +
+            'hit-y relative inline-flex h-switch w-full items-center justify-center rounded-pill px-2 font-jp text-pill font-medium no-underline transition-colors duration-base ease-out hover:no-underline ' +
             (target === locale ? 'text-ink' : 'text-ink-2 hover:text-ink')
           }
         >

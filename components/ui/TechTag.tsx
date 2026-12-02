@@ -18,7 +18,7 @@ export function TechTag({ name, size = 'sm' }: { name: TechName; size?: 'sm' | '
     <span
       className={
         'no-copy inline-flex items-center gap-1.5 whitespace-nowrap rounded-pill border border-rule text-ink-2 ' +
-        (size === 'sm' ? 'h-6 px-[9px] text-[12.5px]' : 'h-7 px-[11px] text-caption')
+        (size === 'sm' ? 'h-6 px-[9px] text-pill' : 'h-7 px-[11px] text-caption')
       }
     >
       {src ? (

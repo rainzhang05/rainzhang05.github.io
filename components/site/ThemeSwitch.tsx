@@ -80,7 +80,7 @@ export function ThemeSwitch({ labels }: { labels: Copy['labels']['theme'] }) {
     >
       <span
         aria-hidden="true"
-        className="theme-pill pointer-events-none absolute left-0.5 top-0.5 h-[22px] w-[calc((100%-4px)/3)] rounded-pill bg-surface-2 transition-transform duration-base ease-out"
+        className="theme-pill pointer-events-none absolute left-0.5 top-0.5 h-switch w-[calc((100%-4px)/3)] rounded-pill bg-surface-2 transition-transform duration-base ease-out"
       />
 
       {themes.map((option) => (
@@ -97,7 +97,7 @@ export function ThemeSwitch({ labels }: { labels: Copy['labels']['theme'] }) {
           title={labels[option]}
           data-theme-option={option}
           onClick={() => choose(option)}
-          className="theme-option hit-y relative inline-flex h-[22px] w-[26px] items-center justify-center rounded-pill transition-colors duration-base ease-out"
+          className="theme-option hit-y relative inline-flex h-switch w-[26px] items-center justify-center rounded-pill transition-colors duration-base ease-out"
         >
           <Icon name={ICONS[option]} size={14} />
         </button>

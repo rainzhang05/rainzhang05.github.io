@@ -112,7 +112,7 @@ export function SiteHeader({
   }, [open]);
 
   const wordmarkClass =
-    'no-copy text-body-14 font-medium tracking-[-0.005em] text-ink no-underline transition-colors duration-fast ease-out hover:text-ink-2 hover:no-underline';
+    'no-copy text-body-14 font-medium tracking-heading text-ink no-underline transition-colors duration-fast ease-out hover:text-ink-2 hover:no-underline';
 
   const wordmark = (onClick?: () => void) =>
     homeHref ? (

@@ -43,7 +43,7 @@ export function ExperienceSection({ copy, openId, onToggle, onOpenProject }: Pro
           >
             {item.groups.map((group) => (
               <PanelBlock key={group.label} label={group.label}>
-                <BulletList items={group.items} className="max-w-[62ch]" />
+                <BulletList items={group.items} className="max-w-measure-wide" />
               </PanelBlock>
             ))}
 

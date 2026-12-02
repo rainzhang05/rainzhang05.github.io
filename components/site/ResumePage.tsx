@@ -53,7 +53,7 @@ export function ResumePage({
 
       <main id="main" tabIndex={-1} className="mx-auto w-full max-w-resume pb-4 pt-hero">
         <header className="enter enter-1 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-b border-rule pb-6">
-          <div className="min-w-0 flex-1 basis-[420px]">
+          <div className="min-w-0 flex-1 basis-content-min">
             <h1 className="m-0 text-display-2 font-normal">{site.name}</h1>
             {/* break-keep so the Japanese tagline wraps at its middle dots
                 rather than through a name, the way its PDF sets it. It does

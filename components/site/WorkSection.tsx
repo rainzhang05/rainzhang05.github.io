@@ -54,7 +54,7 @@ function ProjectRow({
     >
       {project.sections.map((section) => (
         <PanelBlock key={section.label} label={section.label}>
-          <p className="m-0 max-w-[62ch] text-body-15 text-ink-2">{section.text}</p>
+          <p className="m-0 max-w-measure-wide text-body-15 text-ink-2">{section.text}</p>
         </PanelBlock>
       ))}
 
@@ -88,7 +88,7 @@ function ProjectRow({
       </PanelBlock>
 
       <PanelBlock label={copy.labels.status}>
-        <p className="m-0 max-w-[62ch] text-body-15 text-ink-2">{project.status}</p>
+        <p className="m-0 max-w-measure-wide text-body-15 text-ink-2">{project.status}</p>
       </PanelBlock>
     </DisclosureRow>
   );

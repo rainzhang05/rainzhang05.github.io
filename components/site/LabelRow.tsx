@@ -34,7 +34,7 @@ export function LabelRow({
       >
         {label}
       </span>
-      <div className="min-w-0 flex-1 basis-[420px]">{children}</div>
+      <div className="min-w-0 flex-1 basis-content-min">{children}</div>
     </Tag>
   );
 }

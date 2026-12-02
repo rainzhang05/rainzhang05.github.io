@@ -14,7 +14,7 @@ export function BulletList({
   return (
     <ul
       className={
-        'm-0 grid list-disc gap-1.5 pl-[18px] text-body-15 text-ink-2' +
+        'm-0 grid list-disc gap-1.5 pl-bullet text-body-15 text-ink-2' +
         (className ? ' ' + className : '')
       }
     >
