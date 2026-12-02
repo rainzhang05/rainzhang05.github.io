@@ -151,7 +151,7 @@ export function SiteHeader({
 
   return (
     <>
-      <header className="enter-fade flex items-center justify-between gap-6 pt-9">
+      <header className="enter-fade flex items-center justify-between gap-6 pt-header">
         {wordmark()}
 
         <div className="flex items-center gap-4 md:gap-7">
@@ -209,7 +209,7 @@ export function SiteHeader({
             event.preventDefault();
             controls[next].focus();
           }}
-          className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none flex-col overflow-y-auto border-0 bg-paper px-gutter-mobile pb-10 pt-7 text-ink open:flex"
+          className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none flex-col overflow-y-auto border-0 bg-paper px-gutter-mobile pb-10 pt-header text-ink open:flex"
         >
           <div className="flex items-center justify-between">
             {wordmark(closeMenu)}

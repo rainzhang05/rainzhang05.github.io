@@ -104,6 +104,7 @@ const config: Config = {
       },
       padding: {
         bullet: 'var(--bullet-indent)',
+        header: 'var(--header-pad)',
       },
       maxWidth: {
         container: 'var(--container)',

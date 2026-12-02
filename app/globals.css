@@ -92,6 +92,10 @@
   --section-gap: 56px;
   --hero-pad: 96px;
   --bullet-indent: 18px;
+  /* The air above the header's row. The phone menu's sheet opens on the same
+     figure, so its wordmark and its close button sit exactly where the header
+     drew the wordmark and the menu button, and opening it moves neither. */
+  --header-pad: 36px;
 
   /* The home page's sections and rows are held apart by space alone, with no
      rules between them, so these gaps carry the structure the hairlines used
