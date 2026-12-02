@@ -10,6 +10,22 @@
       "rules": {
         "react-hooks/rules-of-hooks": "off"
       }
+    },
+    {
+      "files": [
+        "app/**/*.{ts,tsx}",
+        "components/**/*.{ts,tsx}",
+        "lib/**/*.{ts,tsx}",
+        "tests/unit/**/*.{ts,tsx}",
+        "tests/setup/**/*.ts",
+        "middleware.ts"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          { "patterns": [{ "group": [".*"], "message": "Import through the @/ alias." }] }
+        ]
+      }
     }
   ]
 }
