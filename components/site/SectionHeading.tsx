@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Eyebrow } from '@/components/ui/Eyebrow';
 
 /**
  * The label that opens every section. On the home page it stands on space
@@ -16,9 +17,9 @@ export function SectionHeading({
 }) {
   return (
     <div className={rule ? 'border-b border-rule pb-3' : 'pb-heading-space'}>
-      <h2 id={id} className="m-0 text-label font-medium uppercase text-ink-3">
+      <Eyebrow as="h2" id={id}>
         {children}
-      </h2>
+      </Eyebrow>
     </div>
   );
 }

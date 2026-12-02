@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Icon } from '@/components/ui/Icon';
 import { sectionLinks } from '@/lib/sectionLinks';
 import { site } from '@/lib/site';
@@ -44,7 +45,7 @@ export function SiteFooter({ copy, sectionBase = '' }: { copy: Copy; sectionBase
         </div>
 
         <div>
-          <div className="text-label font-medium uppercase text-ink-3">{copy.footer.navigate}</div>
+          <Eyebrow>{copy.footer.navigate}</Eyebrow>
           <nav
             aria-label={copy.labels.navigation.footer}
             className="mt-3.5 grid grid-cols-[repeat(2,max-content)] gap-x-8 gap-y-2.5"
@@ -64,7 +65,7 @@ export function SiteFooter({ copy, sectionBase = '' }: { copy: Copy; sectionBase
         </div>
 
         <div>
-          <div className="text-label font-medium uppercase text-ink-3">{copy.footer.elsewhere}</div>
+          <Eyebrow>{copy.footer.elsewhere}</Eyebrow>
           <div className="mt-3.5 grid justify-items-start gap-2.5">
             {copy.footer.links.map((link) => {
               const body = (
