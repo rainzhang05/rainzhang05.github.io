@@ -69,7 +69,9 @@ const rows = await page.$$eval(
       };
     })
 );
-const height = await page.evaluate(() => document.querySelector('.page').getBoundingClientRect().height);
+const height = await page.evaluate(
+  () => document.querySelector('.page').getBoundingClientRect().height
+);
 await browser.close();
 
 if (asJson) {
@@ -78,6 +80,8 @@ if (asJson) {
   console.log(`${locale}: page content ${height.toFixed(1)}px of 1056px\n`);
   console.log('lines  slack  text');
   for (const r of rows) {
-    console.log(`  ${String(r.lines).padStart(2)}  ${String(r.slack).padStart(6)}  ${r.text.slice(0, 68)}`);
+    console.log(
+      `  ${String(r.lines).padStart(2)}  ${String(r.slack).padStart(6)}  ${r.text.slice(0, 68)}`
+    );
   }
 }

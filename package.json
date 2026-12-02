@@ -2,7 +2,7 @@
   "name": "rainzhang-portfolio",
   "version": "2.0.0",
   "private": true,
-  "description": "Rain Zhang \u2014 personal portfolio. Next.js (App Router) + TypeScript + Tailwind.",
+  "description": "Rain Zhang — personal portfolio. Next.js (App Router) + TypeScript + Tailwind.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

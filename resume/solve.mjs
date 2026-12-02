@@ -65,7 +65,11 @@ const KNOBS = [
   ['--o-rule-proj', '.col-main .block:nth-of-type(2) .rule', 'ruleProj'],
   ['--o-entry-proj', '.col-main .block:nth-of-type(2) .entry:first-of-type h3', 'proj1title'],
   ['--o-stack-meta', '.col-main .block:nth-of-type(2) .entry:first-of-type .stack', 'proj1meta'],
-  ['--o-bullets-proj', '.col-main .block:nth-of-type(2) .entry:first-of-type .bullets li', 'proj1b1'],
+  [
+    '--o-bullets-proj',
+    '.col-main .block:nth-of-type(2) .entry:first-of-type .bullets li',
+    'proj1b1',
+  ],
   ['--o-entry-gap-proj', '.col-main .block:nth-of-type(2) .entry:nth-of-type(2) h3', 'proj2title'],
   ['--o-skill', '.skill:first-of-type dt', 'skill1label'],
   ['--o-skill-items', '.skill:first-of-type dd', 'skill1items'],
