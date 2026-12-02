@@ -5,7 +5,7 @@
  *
  * Everything here is off by default and only a script turns it on: the sheet
  * is `display: none` in globals.css until this script raises it, and the
- * entrance is untouched until the same script pauses it. That is the whole
+ * entrance is untouched until the same script holds it. That is the whole
  * safety argument. A sheet only a script can raise cannot be left up by a
  * script that never ran, so a reader with JavaScript off — or one whose bundle
  * never arrives — gets exactly the page this site served before the gate
@@ -36,10 +36,11 @@ export const bootFlag = 'portfolio.booted';
 export const bootHandoffMs = 2500;
 
 /**
- * BootGate's own limit, and the only cap on the wait. It is not a deadline for
- * a slow connection to beat — everything the page needs is well under a
- * megabyte — it is the answer to a socket that opens and then never delivers,
- * so the site can never be permanently hidden behind its own loading screen.
+ * BootGate's own limit: the cap on the wait for a reader with motion on (the
+ * shorter one for reduced motion is below). It is not a deadline for a slow
+ * connection to beat — everything the page needs is well under a megabyte —
+ * it is the answer to a socket that opens and then never delivers, so the
+ * site can never be permanently hidden behind its own loading screen.
  */
 export const bootDeadlineMs = 10000;
 

@@ -11,7 +11,7 @@ import type { Copy, NavLink } from '@/lib/types';
  * page, so it always intersects and would pin the active section to the first
  * one forever.
  *
- * Deliberately not derived from copy.nav: that list adds the resume PDF and
+ * Deliberately not derived from copy.nav: that list adds the resume page and
  * leaves out Background, so no filter of it produces this set. The footer and
  * the section dock both navigate exactly these, and both read them from here —
  * a second hand-written copy is how the header once called #work "Work" while

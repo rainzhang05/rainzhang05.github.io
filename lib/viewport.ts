@@ -9,9 +9,10 @@ import { site } from '@/lib/site';
  * default, so width and scale are restated here; pinch-zoom is deliberately
  * left alone.
  *
- * One object for every document the site can answer with — the locale layout
- * and the two that stand outside it, the 404 and the last-resort error page —
- * so the browser's own chrome is the same colour whichever one it is drawing.
+ * One object for both documents that can export one — the locale layout, and
+ * the 404 that stands outside it — so the browser's own chrome is the same
+ * colour whichever is being drawn. The last-resort error page cannot: it is a
+ * client component, and a viewport is a server export.
  */
 export const siteViewport: Viewport = {
   width: 'device-width',

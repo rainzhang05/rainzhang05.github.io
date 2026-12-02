@@ -136,7 +136,7 @@ export interface DockMetrics {
 }
 
 /**
- * Read the dock's spatial tokens off an element, the way panelSpeed() reads
+ * Read the dock's spatial tokens off an element, the way panelTokens() reads
  * --panel-speed. Returns null when any of them is missing so the caller can
  * bail rather than write scale(NaN) into a transform — which is what happens
  * under vitest, where `css: false` means no custom property resolves at all.

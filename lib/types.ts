@@ -1,7 +1,7 @@
 import type { TechName } from '@/lib/tech';
 
 export interface DetailGroup {
-  /** Eyebrow above the group, e.g. "Work". */
+  /** Subhead above the group, e.g. "Work". */
   label: string;
   items: string[];
 }

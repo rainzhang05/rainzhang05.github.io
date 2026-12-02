@@ -1,8 +1,8 @@
 import type { Copy } from '@/lib/types';
 
 /**
- * All English copy and content. Facts come from the repositories
- * (see the Phase 1 audit); wording is the design system's voice.
+ * All English copy and content. Facts come from the repositories; wording is
+ * the design system's voice.
  */
 export const en: Copy = {
   locale: 'en',

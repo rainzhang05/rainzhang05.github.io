@@ -5,7 +5,7 @@ import { site } from '@/lib/site';
  *
  * The palette lives entirely in app/globals.css: the light tokens on :root,
  * and the same tokens for the dark ground in two identical blocks — one under
- * `prefers-color-scheme: dark`, one under `html[data-theme='dark']`. So System
+ * `prefers-color-scheme: dark`, one under `:root[data-theme='dark']`. So System
  * needs no JavaScript at all. It is simply the absence of `data-theme`, which
  * is also what a reader without JavaScript, or with storage denied, gets. Only
  * an explicit Light or Dark is written down, and only this module writes it.
