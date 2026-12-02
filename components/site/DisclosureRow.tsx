@@ -160,7 +160,7 @@ export function DisclosureRow({
   }, [open, motion]);
 
   return (
-    <li id={'row-' + id} className="flex scroll-mt-6 flex-wrap items-start gap-x-8 gap-y-2">
+    <li id={'row-' + id} className="flex flex-wrap items-start gap-x-8 gap-y-2">
       <span className="tabular w-full flex-none pt-0.5 text-body-14 text-ink-3 sm:w-label">
         {meta}
       </span>
