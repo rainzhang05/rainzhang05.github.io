@@ -43,10 +43,13 @@
     var(--font-albert-ext), var(--font-albert), system-ui, -apple-system, 'Segoe UI', Helvetica,
     Arial, sans-serif;
   /* Japanese has no face in the design system, so /ja borrows the reader's.
-     Add a webfont here (and in app/fonts.ts) if you want one. */
+     On an Apple device that is Hiragino Sans, pinned weight for weight by the
+     @font-face rules below this block. Anywhere else that family does not
+     exist, the stack moves on, and the system's own Japanese face answers as
+     it always has. Add a webfont here (and in app/fonts.ts) if you want one. */
   --font-sans-jp:
-    var(--font-albert-ext), var(--font-albert), system-ui, -apple-system, 'Segoe UI', Helvetica,
-    Arial, sans-serif;
+    var(--font-albert-ext), var(--font-albert), 'Hiragino Sans Pinned', system-ui, -apple-system,
+    'Segoe UI', Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
   --weight-light: 300;
   --weight-regular: 400;
@@ -315,6 +318,47 @@
 
 html[data-locale='ja'] {
   --font-sans: var(--font-sans-jp);
+}
+
+/* Hiragino Sans, weight for weight.
+
+   Left to the browser, Japanese came out differently in each one. Chrome and
+   Firefox took it from system-ui and drew regular and medium with the same
+   face, so a title was no heavier than the sentence under it; Safari drew it
+   in the system's interface variant, a few percent tighter. Naming
+   'Hiragino Sans' outright does not settle it either: the same font-weight
+   lands on W3 in one engine and on W4 in the next.
+
+   So each weight the site sets is pinned to a face by name: regular to W3,
+   medium to W4, semibold to W5, the ladder the printed resume is set in. Every
+   `src` ends on a face every Apple device has — W3 or W6 — because older
+   versions of iOS ship only some of the weights, and a face that cannot be
+   loaded does not fall back to its neighbour: its text goes to the next
+   *family*, which would set one page in two sets of metrics.
+
+   local() only, so nothing is fetched. Where there is no Hiragino at all —
+   Windows, Android, Linux — none of the three can load, the family does not
+   exist, and the reader's own Japanese face is used instead. */
+@font-face {
+  font-family: 'Hiragino Sans Pinned';
+  font-weight: 400;
+  src: local('HiraginoSans-W3'), local('Hiragino Sans W3');
+}
+
+@font-face {
+  font-family: 'Hiragino Sans Pinned';
+  font-weight: 500;
+  src:
+    local('HiraginoSans-W4'), local('Hiragino Sans W4'), local('HiraginoSans-W3'),
+    local('Hiragino Sans W3');
+}
+
+@font-face {
+  font-family: 'Hiragino Sans Pinned';
+  font-weight: 600;
+  src:
+    local('HiraginoSans-W5'), local('Hiragino Sans W5'), local('HiraginoSans-W6'),
+    local('Hiragino Sans W6');
 }
 
 @layer base {
