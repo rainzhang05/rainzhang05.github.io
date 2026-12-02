@@ -45,6 +45,8 @@ const config: Config = {
           'var(--text-label)',
           { lineHeight: 'var(--leading-label)', letterSpacing: 'var(--tracking-label)' },
         ],
+        // A size and nothing else: a pill sets its own height, so no leading.
+        pill: 'var(--text-pill)',
         caption: ['var(--text-caption)', { lineHeight: 'var(--leading-caption)' }],
         'body-14': ['var(--text-body-14)', { lineHeight: 'var(--leading-body-sm)' }],
         'body-sm': ['var(--text-body-sm)', { lineHeight: 'var(--leading-body-sm)' }],
@@ -72,6 +74,9 @@ const config: Config = {
           { lineHeight: 'var(--leading-display-1)', letterSpacing: 'var(--tracking-display-1)' },
         ],
       },
+      letterSpacing: {
+        heading: 'var(--tracking-heading)',
+      },
       fontWeight: {
         light: 'var(--weight-light)',
         normal: 'var(--weight-regular)',
@@ -89,9 +94,21 @@ const config: Config = {
         'row-space': 'var(--row-space)',
         hero: 'var(--hero-pad)',
       },
+      // One-purpose lengths get the one utility that uses them, rather than a
+      // place in `spacing`, which would mint a margin, a width and a gap too.
+      height: {
+        switch: 'var(--switch-height)',
+      },
+      flexBasis: {
+        'content-min': 'var(--content-min)',
+      },
+      padding: {
+        bullet: 'var(--bullet-indent)',
+      },
       maxWidth: {
         container: 'var(--container)',
         measure: 'var(--measure)',
+        'measure-wide': 'var(--measure-wide)',
         reading: 'var(--reading-col)',
         resume: 'var(--resume-col)',
       },
