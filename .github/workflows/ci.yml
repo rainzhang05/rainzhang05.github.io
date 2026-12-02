@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   quick-checks:
-    name: Lint, types & unit tests
+    name: Lint, format, types & unit tests
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -35,6 +35,9 @@ jobs:
 
       - name: Lint
         run: npm run lint
+
+      - name: Format check (Prettier)
+        run: npm run format:check
 
       - name: Type check
         run: npm run typecheck
