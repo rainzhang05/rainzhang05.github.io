@@ -2,8 +2,10 @@ import type { Config } from 'tailwindcss';
 
 /**
  * Every value here points at a CSS custom property declared in app/globals.css,
- * which is the single copy of the Rain Zhang design system tokens.
- * Components reference these Tailwind names, never raw hex or ms values.
+ * which is the single copy of the Rain Zhang design system tokens — all but
+ * `shadow-none`, which is the keyword. Components reference these Tailwind
+ * names, never a raw colour, type size or duration (tests/unit/styles.test.ts
+ * holds both halves of that).
  */
 const config: Config = {
   content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './lib/**/*.{ts,tsx}'],

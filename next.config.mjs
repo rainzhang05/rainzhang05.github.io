@@ -75,7 +75,7 @@ const nextConfig = {
   },
   images: {
     // Only the project screenshots go through next/image. Technology marks
-    // and company logos stay inline <img> with explicit sizes (12-18px,
+    // and company logos stay inline <img> with explicit sizes (12-26px,
     // several are SVG), so SVG handling stays off here.
     formats: ['image/webp'],
   },

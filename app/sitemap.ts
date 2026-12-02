@@ -11,9 +11,10 @@ const resumeLanguages = {
 /**
  * The four canonical URLs, each declaring its own language pair as alternates —
  * the same pairing generateMetadata emits as hreflang, x-default included: the
- * English page is the one for a reader neither language was written for. "/en" and "/en/resume"
- * are left out: they redirect, so they are not URLs of their own. The PDFs are
- * left out too, so they do not compete with the pages that show them.
+ * English page is the one for a reader neither language was written for. "/en"
+ * and "/en/resume" are left out: they redirect, so they are not URLs of their
+ * own. The PDFs are left out too, so they do not compete with the pages that
+ * show them.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
