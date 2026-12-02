@@ -285,7 +285,12 @@ describe('ContactForm', () => {
 
   it('allows one request at a time and protects the message being sent', async () => {
     let resolve!: (response: Response) => void;
-    fetchMock.mockImplementation(() => new Promise<Response>((done) => { resolve = done; }));
+    fetchMock.mockImplementation(
+      () =>
+        new Promise<Response>((done) => {
+          resolve = done;
+        })
+    );
     const { container, name, email, message, submit } = setup();
     fillValidForm();
     const form = container.querySelector('form')!;
@@ -307,7 +312,9 @@ describe('ContactForm', () => {
     let resolve!: (response: Response) => void;
     fetchMock.mockImplementation((_url: string, init: RequestInit) => {
       signal = init.signal as AbortSignal;
-      return new Promise<Response>((done) => { resolve = done; });
+      return new Promise<Response>((done) => {
+        resolve = done;
+      });
     });
     const { container, unmount } = render(<ContactForm copy={copy} />);
     fillValidForm();

@@ -54,7 +54,9 @@ describe('LocaleSwitch', () => {
 
   it('leaves this page alone when the other language is opened somewhere else', async () => {
     const onNavigate = vi.fn();
-    const { container } = render(<LocaleSwitch label="Language" current="en" onNavigate={onNavigate} />);
+    const { container } = render(
+      <LocaleSwitch label="Language" current="en" onNavigate={onNavigate} />
+    );
     const ja = screen.getByRole('radio', { name: '日本語' });
     document.cookie = 'portfolio.locale=en; path=/';
 
@@ -148,12 +150,11 @@ describe('LocaleSwitch', () => {
   });
 
   it('keeps the reader on the page they are reading when they switch language', () => {
-    render(<LocaleSwitch label="Language" current="en" hrefs={{ en: '/resume', ja: '/ja/resume' }} />);
+    render(
+      <LocaleSwitch label="Language" current="en" hrefs={{ en: '/resume', ja: '/ja/resume' }} />
+    );
 
     expect(screen.getByRole('radio', { name: 'EN' })).toHaveAttribute('href', '/resume');
-    expect(screen.getByRole('radio', { name: '日本語' })).toHaveAttribute(
-      'href',
-      '/ja/resume'
-    );
+    expect(screen.getByRole('radio', { name: '日本語' })).toHaveAttribute('href', '/ja/resume');
   });
 });

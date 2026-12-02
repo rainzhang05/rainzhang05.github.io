@@ -32,7 +32,9 @@ describe('Intro', () => {
   });
 
   it('carries no image — the hero is type only', () => {
-    const { container } = render(<Intro copy={en.intro} resumeHref={resumePage.en} onCopyEmail={() => {}} />);
+    const { container } = render(
+      <Intro copy={en.intro} resumeHref={resumePage.en} onCopyEmail={() => {}} />
+    );
 
     expect(container.querySelector('img')).toBeNull();
   });

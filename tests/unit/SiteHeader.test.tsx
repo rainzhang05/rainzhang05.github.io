@@ -5,10 +5,14 @@ import { SiteHeader } from '@/components/site/SiteHeader';
 import { en, ja } from '@/lib/content';
 
 beforeEach(() => {
-  vi.spyOn(HTMLDialogElement.prototype, 'showModal').mockImplementation(function (this: HTMLDialogElement) {
+  vi.spyOn(HTMLDialogElement.prototype, 'showModal').mockImplementation(function (
+    this: HTMLDialogElement
+  ) {
     this.open = true;
   });
-  vi.spyOn(HTMLDialogElement.prototype, 'close').mockImplementation(function (this: HTMLDialogElement) {
+  vi.spyOn(HTMLDialogElement.prototype, 'close').mockImplementation(function (
+    this: HTMLDialogElement
+  ) {
     this.open = false;
   });
 });
@@ -17,7 +21,13 @@ afterEach(() => vi.restoreAllMocks());
 
 const render_ = () =>
   render(
-    <SiteHeader name="Rain Zhang" links={en.nav} locale="en" themeLabels={en.labels.theme} navigationLabels={en.labels.navigation} />
+    <SiteHeader
+      name="Rain Zhang"
+      links={en.nav}
+      locale="en"
+      themeLabels={en.labels.theme}
+      navigationLabels={en.labels.navigation}
+    />
   );
 
 describe('SiteHeader', () => {
@@ -32,7 +42,10 @@ describe('SiteHeader', () => {
 
     const nav = screen.getByRole('navigation', { name: 'Primary' });
     en.nav.forEach((link) => {
-      expect(within(nav).getByRole('link', { name: link.label })).toHaveAttribute('href', link.href);
+      expect(within(nav).getByRole('link', { name: link.label })).toHaveAttribute(
+        'href',
+        link.href
+      );
     });
   });
 
@@ -151,8 +164,18 @@ describe('SiteHeader', () => {
 
   it('uses the Japanese accessible names', async () => {
     const user = userEvent.setup();
-    render(<SiteHeader name="Rain Zhang" links={ja.nav} locale="ja" themeLabels={ja.labels.theme} navigationLabels={ja.labels.navigation} />);
-    expect(screen.getByRole('navigation', { name: ja.labels.navigation.primary })).toBeInTheDocument();
+    render(
+      <SiteHeader
+        name="Rain Zhang"
+        links={ja.nav}
+        locale="ja"
+        themeLabels={ja.labels.theme}
+        navigationLabels={ja.labels.navigation}
+      />
+    );
+    expect(
+      screen.getByRole('navigation', { name: ja.labels.navigation.primary })
+    ).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: ja.labels.navigation.menu }));
     expect(screen.getByRole('dialog', { name: ja.labels.navigation.menu })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: ja.labels.navigation.closeMenu })).toHaveFocus();
@@ -187,10 +210,18 @@ describe('SiteHeader', () => {
 
   it('names the language switch in the language of the page', () => {
     render(
-      <SiteHeader name="Rain Zhang" links={ja.nav} locale="ja" themeLabels={ja.labels.theme} navigationLabels={ja.labels.navigation} />
+      <SiteHeader
+        name="Rain Zhang"
+        links={ja.nav}
+        locale="ja"
+        themeLabels={ja.labels.theme}
+        navigationLabels={ja.labels.navigation}
+      />
     );
 
-    expect(screen.getByRole('radiogroup', { name: ja.labels.navigation.language })).toBeInTheDocument();
+    expect(
+      screen.getByRole('radiogroup', { name: ja.labels.navigation.language })
+    ).toBeInTheDocument();
     expect(screen.queryByRole('radiogroup', { name: 'Language' })).toBeNull();
   });
 });

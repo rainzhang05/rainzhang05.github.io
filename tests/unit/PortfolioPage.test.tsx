@@ -159,7 +159,7 @@ describe('PortfolioPage', () => {
     render(<PortfolioPage copy={ja} locale="ja" />);
 
     expect(screen.getAllByRole('heading', { level: 1 })[0]).toHaveTextContent(
-      ja.intro.heading.replace(/\s+/g, " ")
+      ja.intro.heading.replace(/\s+/g, ' ')
     );
   });
 });

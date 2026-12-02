@@ -1,4 +1,4 @@
-import { vi, type Mock } from "vitest";
+import { vi, type Mock } from 'vitest';
 
 // ---------------------------------------------------------------------------
 // matchMedia
@@ -28,10 +28,10 @@ export function mockMatchMedia(
   matches: MatchesArg = false,
   options: MockMatchMediaOptions = {}
 ): MatchMediaController {
-  const hadOriginal = "matchMedia" in window;
+  const hadOriginal = 'matchMedia' in window;
   const original = hadOriginal ? window.matchMedia : undefined;
   const listeners = new Set<(event: MediaQueryListEvent) => void>();
-  let currentMatches = typeof matches === "function" ? false : matches;
+  let currentMatches = typeof matches === 'function' ? false : matches;
 
   const spy = vi.fn((query: string) => {
     const addListener = vi.fn((cb: (event: MediaQueryListEvent) => void) => {
@@ -49,22 +49,22 @@ export function mockMatchMedia(
     };
     if (!options.legacy) {
       mql.addEventListener = vi.fn((event: string, cb: (event: MediaQueryListEvent) => void) => {
-        if (event === "change") listeners.add(cb);
+        if (event === 'change') listeners.add(cb);
       });
       mql.removeEventListener = vi.fn((event: string, cb: (event: MediaQueryListEvent) => void) => {
-        if (event === "change") listeners.delete(cb);
+        if (event === 'change') listeners.delete(cb);
       });
     }
     // Live, like a real MediaQueryList: consumers that re-read `.matches`
     // after a change event must see the new value.
-    Object.defineProperty(mql, "matches", {
-      get: () => (typeof matches === "function" ? matches(query) : currentMatches),
+    Object.defineProperty(mql, 'matches', {
+      get: () => (typeof matches === 'function' ? matches(query) : currentMatches),
       enumerable: true,
     });
     return mql as unknown as MediaQueryList;
   });
 
-  Object.defineProperty(window, "matchMedia", {
+  Object.defineProperty(window, 'matchMedia', {
     value: spy,
     configurable: true,
     writable: true,
@@ -78,7 +78,7 @@ export function mockMatchMedia(
     },
     restore() {
       if (hadOriginal) {
-        Object.defineProperty(window, "matchMedia", {
+        Object.defineProperty(window, 'matchMedia', {
           value: original,
           configurable: true,
           writable: true,
@@ -110,11 +110,11 @@ export interface MockClipboardOptions {
 type ClipboardTarget = { clipboard?: Clipboard };
 
 export function mockClipboard(options: MockClipboardOptions = {}): ClipboardController {
-  const hadOriginal = "clipboard" in navigator;
+  const hadOriginal = 'clipboard' in navigator;
   const original = hadOriginal ? navigator.clipboard : undefined;
 
   if (options.absent) {
-    Object.defineProperty(navigator, "clipboard", {
+    Object.defineProperty(navigator, 'clipboard', {
       value: undefined,
       configurable: true,
       writable: true,
@@ -124,7 +124,7 @@ export function mockClipboard(options: MockClipboardOptions = {}): ClipboardCont
       writeText,
       restore() {
         if (hadOriginal) {
-          Object.defineProperty(navigator, "clipboard", {
+          Object.defineProperty(navigator, 'clipboard', {
             value: original,
             configurable: true,
             writable: true,
@@ -137,10 +137,10 @@ export function mockClipboard(options: MockClipboardOptions = {}): ClipboardCont
   }
 
   const writeText = vi.fn(() =>
-    options.shouldReject ? Promise.reject(new Error("clipboard rejected")) : Promise.resolve()
+    options.shouldReject ? Promise.reject(new Error('clipboard rejected')) : Promise.resolve()
   );
 
-  Object.defineProperty(navigator, "clipboard", {
+  Object.defineProperty(navigator, 'clipboard', {
     value: { writeText },
     configurable: true,
     writable: true,
@@ -150,7 +150,7 @@ export function mockClipboard(options: MockClipboardOptions = {}): ClipboardCont
     writeText,
     restore() {
       if (hadOriginal) {
-        Object.defineProperty(navigator, "clipboard", {
+        Object.defineProperty(navigator, 'clipboard', {
           value: original,
           configurable: true,
           writable: true,
@@ -249,10 +249,10 @@ export interface WindowLocationController {
   restore(): void;
 }
 
-export function mockWindowLocation(initialHref = "http://localhost/"): WindowLocationController {
+export function mockWindowLocation(initialHref = 'http://localhost/'): WindowLocationController {
   const original = window.location;
   const location = { href: initialHref };
-  Object.defineProperty(window, "location", {
+  Object.defineProperty(window, 'location', {
     value: location,
     configurable: true,
     writable: true,
@@ -260,7 +260,7 @@ export function mockWindowLocation(initialHref = "http://localhost/"): WindowLoc
   return {
     location,
     restore() {
-      Object.defineProperty(window, "location", {
+      Object.defineProperty(window, 'location', {
         value: original,
         configurable: true,
         writable: true,

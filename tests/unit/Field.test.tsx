@@ -16,7 +16,15 @@ describe('TextField', () => {
 
   it('announces an error and marks the input invalid', () => {
     render(
-      <TextField label="Email" name="email" type="email" value="" error="Required" onChange={noop} onBlur={noop} />
+      <TextField
+        label="Email"
+        name="email"
+        type="email"
+        value=""
+        error="Required"
+        onChange={noop}
+        onBlur={noop}
+      />
     );
 
     expect(screen.getByRole('alert')).toHaveTextContent('Required');
@@ -84,7 +92,9 @@ describe('TextAreaField', () => {
   });
 
   it('renders a labelled textarea', () => {
-    render(<TextAreaField label="Message" name="message" value="hi" onChange={noop} onBlur={noop} />);
+    render(
+      <TextAreaField label="Message" name="message" value="hi" onChange={noop} onBlur={noop} />
+    );
 
     const area = screen.getByLabelText('Message');
     expect(area.tagName).toBe('TEXTAREA');
@@ -93,7 +103,14 @@ describe('TextAreaField', () => {
 
   it('surfaces its own error', () => {
     render(
-      <TextAreaField label="Message" name="message" value="" error="Required" onChange={noop} onBlur={noop} />
+      <TextAreaField
+        label="Message"
+        name="message"
+        value=""
+        error="Required"
+        onChange={noop}
+        onBlur={noop}
+      />
     );
 
     expect(screen.getByRole('alert')).toHaveTextContent('Required');
