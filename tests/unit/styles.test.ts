@@ -1,9 +1,10 @@
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import config from '@/tailwind.config';
 
-const css = readFileSync(resolve(__dirname, '../../app/globals.css'), 'utf8');
+const root = resolve(__dirname, '../..');
+const css = readFileSync(join(root, 'app/globals.css'), 'utf8');
 const HOVER = '@media (hover: hover) and (pointer: fine)';
 
 /** The text of the at-rule block that opens at `from`, braces balanced. */
@@ -85,5 +86,77 @@ describe('print', () => {
       expect(print).toContain(selector);
     }
     expect(print).toMatch(/display:\s*none\s*!important/);
+  });
+});
+
+/**
+ * app/globals.css is where values live; components name them. A type size, a
+ * colour or a duration written into a class string is a value the stylesheet
+ * does not know about: it does not follow the theme, the token it should have
+ * been cannot be retuned from one place, and nothing says it is there. A
+ * length used once by the component that owns it — a pill's padding, a
+ * column's minimum — may be written where it is used; these three kinds of
+ * value may not.
+ */
+describe('values stay in the stylesheet', () => {
+  const sources = ['app', 'components', 'lib'].flatMap((dir) =>
+    (readdirSync(join(root, dir), { recursive: true }) as string[])
+      .filter((file) => /\.tsx?$/.test(file))
+      .map((file) => join(dir, file))
+  );
+
+  /** Every line of the site's source that matches, as "file:line  text". */
+  function found(pattern: RegExp, skip: (file: string, line: string) => boolean = () => false) {
+    return sources.flatMap((file) =>
+      readFileSync(join(root, file), 'utf8')
+        .split('\n')
+        .map((line, index) => ({ line, at: `${file}:${index + 1}  ${line.trim()}` }))
+        .filter(({ line }) => pattern.test(line) && !skip(file, line))
+        .map(({ at }) => at)
+    );
+  }
+
+  it('reads something to scan', () => {
+    expect(sources.length).toBeGreaterThan(40);
+  });
+
+  it('sets no type size, tracking, leading or family by hand', () => {
+    expect(found(/(?<![\w-])(?:text|tracking|leading|font)-\[/)).toEqual([]);
+  });
+
+  it('names no colour of its own', () => {
+    const utility =
+      /(?<![\w-])(?:bg|border|outline|ring|decoration|fill|stroke|shadow|caret|accent|divide|from|via|to|placeholder)-\[/;
+    const literal =
+      /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b|\b(?:rgba?|hsla?|oklch|oklab|color-mix)\(/;
+
+    expect(found(utility)).toEqual([]);
+    // The one place a colour has to be copied out: a meta tag cannot read a
+    // custom property (tests/unit/site.test.ts keeps the copy equal). Prose is
+    // not scanned for hex, since a sentence may mention anything.
+    expect(
+      found(
+        literal,
+        (file, line) =>
+          file.startsWith(join('lib', 'content')) ||
+          (file === join('lib', 'site.ts') && line.includes('themeColor'))
+      )
+    ).toEqual([]);
+  });
+
+  it('times nothing outside the motion tokens', () => {
+    expect(
+      found(
+        /(?<![\w-])(?:duration|delay)-(?:\d|\[)|(?<![\w-])ease-(?:\[|linear\b|in\b)|(?<![\w-])transition-\[/
+      )
+    ).toEqual([]);
+  });
+
+  it('points every Tailwind name at a token the stylesheet declares', () => {
+    const used = [...JSON.stringify(config.theme).matchAll(/var\((--[\w-]+)\)/g)].map((m) => m[1]);
+    const missing = [...new Set(used)].filter((name) => !css.includes(name + ':'));
+
+    expect(used.length).toBeGreaterThan(60);
+    expect(missing).toEqual([]);
   });
 });
