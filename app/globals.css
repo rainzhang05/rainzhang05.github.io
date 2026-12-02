@@ -32,15 +32,21 @@
   --mark-invert: none;
   --mark-outline: none;
 
-  /* Type — Albert Sans only; --font-albert* come from next/font in app/fonts.ts */
+  /* Type — Albert Sans only; --font-albert* come from next/font in app/fonts.ts.
+     The order is load-bearing. --font-albert is two families, the face itself
+     and a fallback cut from local Arial to its metrics, and that fallback has
+     every Latin glyph: anything listed after it is never asked for one. So the
+     latin-ext family goes first, where its unicode-range confines it to the
+     characters the main file lacks, and the generic families come last, here
+     and nowhere else. */
   --font-sans:
-    var(--font-albert), var(--font-albert-ext), system-ui, -apple-system, 'Segoe UI', Helvetica,
+    var(--font-albert-ext), var(--font-albert), system-ui, -apple-system, 'Segoe UI', Helvetica,
     Arial, sans-serif;
   /* Japanese has no face in the design system, so /ja borrows the reader's.
      Add a webfont here (and in app/fonts.ts) if you want one. */
   --font-sans-jp:
-    var(--font-albert), var(--font-albert-ext), 'Hiragino Kaku Gothic ProN', 'Hiragino Sans',
-    'Yu Gothic', 'Noto Sans JP', Meiryo, system-ui, sans-serif;
+    var(--font-albert-ext), var(--font-albert), system-ui, -apple-system, 'Segoe UI', Helvetica,
+    Arial, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
   --weight-light: 300;
   --weight-regular: 400;

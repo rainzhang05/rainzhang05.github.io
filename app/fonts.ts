@@ -14,12 +14,17 @@ import localFont from 'next/font/local';
  * The two families are stacked in --font-sans (app/globals.css); the browser
  * falls back per character, so latin-ext glyphs resolve without preloading
  * a second file on every visit.
+ *
+ * No `fallback` list here. next/font would write it into --font-albert itself,
+ * after the metric-matched fallback face it generates — and a generic family
+ * in the middle of the stack ends it: the latin-ext file, listed after, was
+ * never once asked for. The stack in globals.css is where the generic families
+ * go, last.
  */
 export const albert = localFont({
   variable: '--font-albert',
   display: 'swap',
   preload: true,
-  fallback: ['system-ui', '-apple-system', 'Segoe UI', 'Helvetica', 'Arial', 'sans-serif'],
   declarations: [
     {
       prop: 'unicode-range',
