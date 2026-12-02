@@ -942,9 +942,40 @@ html[data-theme-switching] *::after {
   transition: none !important;
 }
 
+/* Where no script runs, nothing can open a row — and what a panel holds is the
+   detail the page exists to show. So with scripting off every panel is simply
+   open, the way it is on paper, and a control that only a script can answer is
+   not drawn: .needs-script is on the row toggle, the related-work jump, the
+   two copy buttons, the theme switch and the phone menu button. The form posts
+   by itself and the footer's navigation is plain anchors, so those stay.
+
+   Unlayered, like the rules for paper below: `display` here has to outrank the
+   utility that lays the control out, and a rule inside a Tailwind layer is
+   sorted ahead of the utilities whatever its place in this file. */
+@media (scripting: none) {
+  .disclosure-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .disclosure-content {
+    transform: none;
+  }
+
+  .needs-script {
+    display: none;
+  }
+}
+
 @media print {
   body {
     background: var(--sheet);
+  }
+
+  /* Nor can anything on paper be pressed. */
+  .needs-script {
+    display: none;
   }
 
   /* Fixed to the viewport, so on paper they would be stamped onto every sheet:

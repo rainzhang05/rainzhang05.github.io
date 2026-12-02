@@ -76,7 +76,7 @@ export function ThemeSwitch({ labels }: { labels: Copy['labels']['theme'] }) {
       role="radiogroup"
       aria-label={labels.group}
       onKeyDown={onKeyDown}
-      className="no-copy relative inline-grid shrink-0 grid-cols-3 rounded-pill border border-rule p-0.5"
+      className="no-copy needs-script relative inline-grid shrink-0 grid-cols-3 rounded-pill border border-rule p-0.5"
     >
       <span
         aria-hidden="true"

@@ -47,6 +47,7 @@ export function ContactSection({ copy, onCopyEmail }: { copy: Copy; onCopyEmail:
               <Button
                 variant="quiet"
                 size="sm"
+                className="needs-script"
                 icon={<Icon name="copy" size={14} />}
                 onClick={onCopyEmail}
               >

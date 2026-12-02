@@ -52,7 +52,7 @@ export function ExperienceSection({ copy, openId, onToggle, onOpenProject }: Pro
             </PanelBlock>
 
             {item.related.length > 0 ? (
-              <PanelBlock label={copy.labels.relatedWork}>
+              <PanelBlock label={copy.labels.relatedWork} className="needs-script">
                 <div className="flex flex-wrap gap-2">
                   {item.related.map((id) => (
                     <Button

@@ -186,7 +186,7 @@ export function DisclosureRow({
         aria-controls={panelId}
         onClick={() => onToggle(id)}
         className={
-          'no-copy hit-y mt-3 flex h-8 items-center gap-1.5 text-body-14 font-medium transition-colors duration-fast ease-out hover:text-ink ' +
+          'no-copy hit-y needs-script mt-3 flex h-8 items-center gap-1.5 text-body-14 font-medium transition-colors duration-fast ease-out hover:text-ink ' +
           (open ? 'text-ink' : 'text-ink-3')
         }
       >
@@ -233,9 +233,18 @@ export function DisclosureRow({
  * subhead in sentence case, not an eyebrow: with no rules on the page, an
  * uppercase label inside a panel reads as the start of another section.
  */
-export function PanelBlock({ label, children }: { label: string; children: ReactNode }) {
+export function PanelBlock({
+  label,
+  className,
+  children,
+}: {
+  label: string;
+  /** For a block that is only a control, which goes where no script runs. */
+  className?: string;
+  children: ReactNode;
+}) {
   return (
-    <div>
+    <div className={className}>
       <div className="text-body-14 font-medium text-ink">{label}</div>
       <div className="mt-1.5">{children}</div>
     </div>

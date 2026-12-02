@@ -29,7 +29,12 @@ export function Intro({
           <ButtonLink href={resumeHref} internal icon={<Icon name="file-text" size={16} />}>
             {copy.resume}
           </ButtonLink>
-          <Button variant="secondary" icon={<Icon name="copy" size={16} />} onClick={onCopyEmail}>
+          <Button
+            variant="secondary"
+            className="needs-script"
+            icon={<Icon name="copy" size={16} />}
+            onClick={onCopyEmail}
+          >
             {copy.copyEmail}
           </Button>
           <ButtonLink
