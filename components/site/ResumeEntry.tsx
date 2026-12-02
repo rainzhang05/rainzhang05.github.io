@@ -1,3 +1,4 @@
+import { BulletList } from '@/components/ui/BulletList';
 import type { ResumeEntry as Entry, ResumePart } from '@/lib/types';
 
 /** A middle-dot separated line. Only the parts carrying an href are links. */
@@ -47,11 +48,7 @@ export function ResumeEntry({ entry, meta }: { entry: Entry; meta: 'org' | 'stac
         <span className="tabular flex-none text-caption text-ink-3">{entry.dates}</span>
       </div>
 
-      <ul className="m-0 mt-2.5 grid list-disc gap-1.5 pl-[18px] text-body-15 text-ink-2">
-        {entry.bullets.map((bullet) => (
-          <li key={bullet}>{bullet}</li>
-        ))}
-      </ul>
+      <BulletList items={entry.bullets} className="mt-2.5" />
     </li>
   );
 }

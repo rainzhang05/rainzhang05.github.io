@@ -4,6 +4,7 @@ import { DisclosureRow, PanelBlock } from '@/components/site/DisclosureRow';
 import { CompanyMark } from '@/components/site/CompanyMark';
 import { SectionHeading } from '@/components/site/SectionHeading';
 import { TechTagList } from '@/components/ui/TechTag';
+import { BulletList } from '@/components/ui/BulletList';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import type { Copy } from '@/lib/types';
@@ -42,11 +43,7 @@ export function ExperienceSection({ copy, openId, onToggle, onOpenProject }: Pro
           >
             {item.groups.map((group) => (
               <PanelBlock key={group.label} label={group.label}>
-                <ul className="m-0 grid max-w-[62ch] list-disc gap-1.5 pl-[18px] text-body-15 text-ink-2">
-                  {group.items.map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-                </ul>
+                <BulletList items={group.items} className="max-w-[62ch]" />
               </PanelBlock>
             ))}
 
