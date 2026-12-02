@@ -85,6 +85,46 @@ describe('forced colours', () => {
   });
 });
 
+/**
+ * With scripting off nothing can open a row, and a panel's content is the
+ * detail the page exists to show. So it is all simply open, as it is on paper,
+ * and the controls a script would have answered are not drawn in either place.
+ */
+describe('where no script runs', () => {
+  const noScript = blocks('@media (scripting: none)').join('\n');
+  const print = blocks('@media print').join('\n');
+
+  it('opens every panel, the way paper does', () => {
+    for (const sheet of [noScript, print]) {
+      expect(sheet).toContain('.disclosure-panel');
+      expect(sheet).toMatch(/grid-template-rows:\s*1fr/);
+      expect(sheet).toMatch(/visibility:\s*visible/);
+    }
+  });
+
+  it('draws no control that only a script can answer, there or on paper', () => {
+    expect(noScript).toMatch(/\.needs-script\s*\{\s*display:\s*none;/);
+    expect(print).toMatch(/\.needs-script\s*\{\s*display:\s*none;/);
+  });
+
+  it('marks every such control', () => {
+    const marked = sources.filter((file) =>
+      readFileSync(join(root, file), 'utf8').includes('needs-script')
+    );
+
+    expect(marked.sort()).toEqual(
+      [
+        'components/site/ContactSection.tsx',
+        'components/site/DisclosureRow.tsx',
+        'components/site/ExperienceSection.tsx',
+        'components/site/Intro.tsx',
+        'components/site/SiteHeader.tsx',
+        'components/site/ThemeSwitch.tsx',
+      ].map((file) => join(...file.split('/')))
+    );
+  });
+});
+
 describe('print', () => {
   it('leaves the viewport-fixed pieces off the paper', () => {
     const print = blocks('@media print').join('\n');

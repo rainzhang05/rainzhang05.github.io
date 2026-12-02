@@ -217,6 +217,22 @@ test.describe("theme", () => {
     }
   });
 
+  test("prints no control that only does something on a screen", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("#button-exp-mnt")).toBeVisible();
+
+    await page.emulateMedia({ media: "print" });
+    for (const selector of ["#button-exp-mnt", "#button-work-webauthn"]) {
+      const display = await page.locator(selector).evaluate((el) => getComputedStyle(el).display);
+      expect(display, selector).toBe("none");
+    }
+    // By selector, not by role: a control that is not drawn has no role to find.
+    const theme = await page
+      .locator('[role="radiogroup"].needs-script')
+      .evaluate((el) => getComputedStyle(el).display);
+    expect(theme).toBe("none");
+  });
+
   test("prints on ivory whatever the screen is showing", async ({ page }) => {
     await page.goto("/resume");
     await themeSwitch(page).getByRole("radio", { name: "Dark" }).click();
