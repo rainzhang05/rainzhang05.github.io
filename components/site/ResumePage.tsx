@@ -3,6 +3,7 @@ import { Icon } from '@/components/ui/Icon';
 import { SectionHeading } from '@/components/site/SectionHeading';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { SiteFooter } from '@/components/site/SiteFooter';
+import { SkipLink } from '@/components/site/SkipLink';
 import { MetaLine, ResumeEntry } from '@/components/site/ResumeEntry';
 import { localeHome, resumeFile, resumePage, site, type Locale } from '@/lib/site';
 import type { Copy, ResumeCopy } from '@/lib/types';
@@ -35,12 +36,7 @@ export function ResumePage({
       id="top"
       className="mx-auto box-border w-full max-w-container px-gutter-mobile sm:px-gutter"
     >
-      <a
-        href="#main"
-        className="resume-chrome sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-sheet focus:px-4 focus:py-2 focus:text-body-14 focus:text-ink focus:no-underline focus:shadow-toast"
-      >
-        {copy.labels.skipToContent}
-      </a>
+      <SkipLink label={copy.labels.skipToContent} className="resume-chrome" />
 
       <div className="resume-chrome">
         <SiteHeader

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SectionDock } from '@/components/site/SectionDock';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { SiteFooter } from '@/components/site/SiteFooter';
+import { SkipLink } from '@/components/site/SkipLink';
 import { Intro } from '@/components/site/Intro';
 import { ExperienceSection } from '@/components/site/ExperienceSection';
 import { WorkSection } from '@/components/site/WorkSection';
@@ -262,12 +263,7 @@ export function PortfolioPage({ copy, locale }: { copy: Copy; locale: Locale }) 
         tabIndex={-1}
         className="mx-auto box-border w-full max-w-container px-gutter-mobile sm:px-gutter"
       >
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-sheet focus:px-4 focus:py-2 focus:text-body-14 focus:text-ink focus:no-underline focus:shadow-toast"
-        >
-          {copy.labels.skipToContent}
-        </a>
+        <SkipLink label={copy.labels.skipToContent} />
         <SiteHeader
           name={site.name}
           links={copy.nav}
