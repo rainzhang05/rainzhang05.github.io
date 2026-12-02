@@ -26,6 +26,17 @@ describe('ContactSection', () => {
     expect(screen.getByRole('link', { name: /github\.com/ })).toHaveAttribute('href', site.github);
   });
 
+  it('writes each address out as it is read, with no scheme and no www', () => {
+    render(<ContactSection copy={en} onCopyEmail={() => {}} />);
+
+    const text = (href: string) =>
+      screen.getAllByRole('link').find((link) => link.getAttribute('href') === href)?.textContent;
+
+    // Derived from the address itself, so the two cannot come apart.
+    expect(text(site.linkedin)).toBe('linkedin.com/in/rainzhang05');
+    expect(text(site.github)).toBe('github.com/rainzhang05');
+  });
+
   it('hands the copy action back to the page', async () => {
     const onCopyEmail = vi.fn();
     const user = userEvent.setup();
