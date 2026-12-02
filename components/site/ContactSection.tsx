@@ -9,7 +9,14 @@ import { TextLink } from '@/components/ui/TextLink';
 import { site } from '@/lib/site';
 import type { Copy } from '@/lib/types';
 
-/** One labelled row of the contact list, on the same label column as the page. */
+/** An address as it is written out to be read: no scheme, and no "www". */
+const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '');
+
+/**
+ * One labelled row of the contact list. The label column is its own and a
+ * narrow one — three short words — not the page's date column, which would
+ * take half of this half-width block.
+ */
 function Channel({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="grid gap-x-4 gap-y-0.5 sm:grid-cols-[76px_minmax(0,1fr)] sm:items-baseline">
@@ -48,12 +55,12 @@ export function ContactSection({ copy, onCopyEmail }: { copy: Copy; onCopyEmail:
             </Channel>
             <Channel label={channels.linkedin}>
               <TextLink href={site.linkedin} external>
-                linkedin.com/in/rainzhang05
+                {bare(site.linkedin)}
               </TextLink>
             </Channel>
             <Channel label={channels.github}>
               <TextLink href={site.github} external>
-                github.com/rainzhang05
+                {bare(site.github)}
               </TextLink>
             </Channel>
           </dl>
