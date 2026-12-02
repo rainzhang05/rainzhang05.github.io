@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { LabelRow } from '@/components/site/LabelRow';
 import { Icon } from '@/components/ui/Icon';
 import { panelMotion, panelTokens, supportsLinearEasing, unseenCloseMs } from '@/lib/panelMotion';
 import { useBeforePaint } from '@/lib/useBeforePaint';
@@ -160,76 +161,70 @@ export function DisclosureRow({
   }, [open, motion]);
 
   return (
-    <li id={'row-' + id} className="flex flex-wrap items-start gap-x-8 gap-y-2">
-      <span className="tabular w-full flex-none pt-0.5 text-body-14 text-ink-3 sm:w-label">
-        {meta}
-      </span>
+    <LabelRow as="li" id={'row-' + id} label={meta} tabular>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+        <Heading
+          id={titleId}
+          className="m-0 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-heading font-medium text-ink"
+        >
+          {leading}
+          {title}
+        </Heading>
+        {badge}
+      </div>
+      {subtitle ? <p className="mt-0.5 text-body-15 text-ink-2">{subtitle}</p> : null}
+      <p className="mt-2.5 max-w-measure text-body-15 text-ink-2">{summary}</p>
 
-      <div className="min-w-0 flex-1 basis-[420px]">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          <Heading
-            id={titleId}
-            className="m-0 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-heading font-medium text-ink"
-          >
-            {leading}
-            {title}
-          </Heading>
-          {badge}
-        </div>
-        {subtitle ? <p className="mt-0.5 text-body-15 text-ink-2">{subtitle}</p> : null}
-        <p className="mt-2.5 max-w-measure text-body-15 text-ink-2">{summary}</p>
+      {footer ? (
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">{footer}</div>
+      ) : null}
 
-        {footer ? (
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">{footer}</div>
-        ) : null}
-
-        <button
-          id={buttonId}
-          type="button"
-          aria-expanded={open}
-          aria-controls={panelId}
-          onClick={() => onToggle(id)}
+      <button
+        id={buttonId}
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => onToggle(id)}
+        className={
+          'no-copy mt-3 flex h-8 items-center gap-1.5 text-body-14 font-medium transition-colors duration-fast ease-out hover:text-ink ' +
+          (open ? 'text-ink' : 'text-ink-3')
+        }
+      >
+        <span
           className={
-            'no-copy mt-3 flex h-8 items-center gap-1.5 text-body-14 font-medium transition-colors duration-fast ease-out hover:text-ink ' +
-            (open ? 'text-ink' : 'text-ink-3')
+            'inline-flex transition-transform duration-panel-fade ease-out' +
+            (open ? ' rotate-180' : '')
           }
         >
-          <span
-            className={
-              'inline-flex transition-transform duration-panel-fade ease-out' +
-              (open ? ' rotate-180' : '')
-            }
-          >
-            <Icon name="chevron-down" size={16} />
-          </span>
-          {open ? labels.collapse : labels.expand}
-          <span className="sr-only"> {title}</span>
-        </button>
+          <Icon name="chevron-down" size={16} />
+        </span>
+        {open ? labels.collapse : labels.expand}
+        <span className="sr-only"> {title}</span>
+      </button>
 
-        <div
-          ref={panelRef}
-          id={panelId}
-          role="region"
-          aria-labelledby={titleId}
-          data-open={open}
-          className="disclosure-panel"
-          style={
-            motion === null
-              ? undefined
-              : ({
-                  '--panel-duration': motion.durationMs + 'ms',
-                  '--panel-ease': motion.easing ?? undefined,
-                } as CSSProperties)
-          }
-        >
-          <div className="min-h-0 overflow-hidden">
-            <div ref={contentRef} className="disclosure-content grid gap-5 pt-6">
-              {children}
-            </div>
+      <div
+        ref={panelRef}
+        id={panelId}
+        role="region"
+        aria-labelledby={titleId}
+        data-open={open}
+        className="disclosure-panel"
+        style={
+          motion === null
+            ? undefined
+            : ({
+                '--panel-duration': motion.durationMs + 'ms',
+                '--panel-ease': motion.easing ?? undefined,
+              } as CSSProperties)
+        }
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div ref={contentRef} className="disclosure-content grid gap-5 pt-6">
+            {children}
           </div>
         </div>
       </div>
-    </li>
+    </LabelRow>
   );
 }
 
