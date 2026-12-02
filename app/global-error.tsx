@@ -6,6 +6,7 @@ import { ThemeMemory } from '@/components/site/ThemeMemory';
 import { Button } from '@/components/ui/Button';
 import { TextLink } from '@/components/ui/TextLink';
 import { errorCopy } from '@/lib/content/error';
+import { site } from '@/lib/site';
 import { albert, albertExt } from '@/app/fonts';
 import '@/app/globals.css';
 
@@ -35,7 +36,7 @@ export default function GlobalError({
   return (
     <html lang="en" className={albert.variable + ' ' + albertExt.variable} suppressHydrationWarning>
       <body>
-        <title>{'Error — Rain Zhang'}</title>
+        <title>{'Error — ' + site.name}</title>
         <ThemeMemory />
         <FullPageMessage label={copy.label} heading={copy.heading} body={copy.body}>
           <Button onClick={reset}>{copy.retry}</Button>
