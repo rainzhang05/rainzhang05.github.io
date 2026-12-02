@@ -11,9 +11,10 @@ import type { Copy, ResumeCopy } from '@/lib/types';
 /**
  * The resume, as a page rather than a download.
  *
- * Everything on it is the PDF's own text (see lib/content/resume.en.ts). It is
- * a server component all the way down: no state, no handlers, nothing to
- * hydrate — which is also why it does not reuse PortfolioPage.
+ * Everything on it is the PDF's own text (see lib/content/resume.en.ts). Apart
+ * from the header it shares with the home page, it is server components all
+ * the way down: no state, no handlers, nothing of its own to hydrate — which
+ * is also why it does not reuse PortfolioPage.
  *
  * The header and footer are the site's, but every in-page link on them points
  * at a section of the *home* page, so they are given that page's address to

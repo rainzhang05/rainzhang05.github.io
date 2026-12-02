@@ -23,8 +23,9 @@ import type { NavLink } from '@/lib/types';
 import { useBeforePaint } from '@/lib/useBeforePaint';
 
 /** The rail appears this far past the header's bottom edge and leaves again
- *  16px earlier. The band is wide because a flip now restarts a 540ms sequence,
- *  so it has to dwarf a momentum tail and an iOS toolbar reflow. */
+ *  16px earlier. The band is wide because a flip restarts a 600ms sequence
+ *  (--duration-dock-all), so it has to dwarf a momentum tail and an iOS
+ *  toolbar reflow. */
 const SHOW_AT = 24;
 const HIDE_AT = 8;
 
@@ -101,11 +102,13 @@ const EMPTY: Landmarks = {
  * transition reverses itself. Nothing here is scroll-scrubbed, which is what
  * keeps the motion at its own speed rather than the trackpad's.
  *
- * JavaScript owns five things and no more: data-shown on the rail, data-active
- * and data-open on each button, aria-current beside data-active, and the
- * magnifying scale() on each dot. Every property those drive is declared in
- * the stylesheet; aria-current drives none, and is there for whoever cannot
- * see the dot.
+ * Frame by frame, JavaScript writes five things and no more: data-shown on the
+ * rail, data-active and data-open on each button, aria-current beside
+ * data-active, and the magnifying scale() on each dot. Every property those
+ * drive is declared in the stylesheet; aria-current drives none, and is there
+ * for whoever cannot see the dot. Two more are set outside the loop, once
+ * each: the stagger order (--dock-d, --dock-d-out) on render, and
+ * data-immediate for the first frame.
  *
  * Below 640px this never renders: the gate is a media query, not a width read
  * here, so nothing about it depends on hydration.

@@ -96,10 +96,11 @@ export function BootGate() {
     };
 
     /**
-     * Three states, not two. The entrance stays paused through `leaving`, so
-     * its 620ms plays after the sheet has gone rather than through the last of
-     * it. transitionend does the handoff, with a timer behind it because a
-     * backgrounded tab never fires one.
+     * Three states, not two. At `leaving` the sheet starts to fade and the
+     * entrance is let go in the same moment, so the first screen comes up
+     * through the last of the sheet; `done` is the sheet out of the page.
+     * transitionend does the handoff between them, with a timer behind it
+     * because a backgrounded tab never fires one.
      */
     const finish = () => {
       if (cancelled) return;

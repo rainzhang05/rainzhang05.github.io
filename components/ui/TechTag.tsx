@@ -7,7 +7,7 @@ import { MARK_ON_DARK, techIcon, type TechName } from '@/lib/tech';
  * with explicit dimensions — sized, and no layout shift.
  *
  * They load eagerly rather than lazily. Each file is a few kilobytes and the
- * whole set is under 80KB, so there is nothing to defer; more to the point the
+ * whole set about 128KB, so there is nothing to defer; more to the point the
  * boot gate waits for them, and it can only wait for a request that exists.
  */
 export function TechTag({ name, size = 'sm' }: { name: TechName; size?: 'sm' | 'md' }) {

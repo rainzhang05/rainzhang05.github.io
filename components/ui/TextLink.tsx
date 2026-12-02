@@ -9,7 +9,8 @@ interface TextLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
 }
 
 /**
- * Text link. The accent colour lives here and nowhere else.
+ * Text link, in the accent or — `tone="ink"` — in the quiet ink of the text
+ * around it.
  *
  * The underline is always drawn and only its colour changes: transparent at
  * rest, faded in with the text on hover and out again on leave. Switching the

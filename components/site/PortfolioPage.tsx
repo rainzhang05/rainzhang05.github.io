@@ -225,9 +225,9 @@ export function PortfolioPage({ copy, locale }: { copy: Copy; locale: Locale }) 
   const dockLinks = useMemo(() => sectionLinks(copy), [copy]);
 
   /**
-   * Jump to a section from the dock. Same window.scrollTo idiom as the two row
-   * nudges above, but with no offset: scroll-padding-top is 0, so a jump is
-   * meant to land on the section's own top edge.
+   * Jump to a section from the dock. Same window.scrollTo idiom as
+   * revealProject above, but with no offset: scroll-padding-top is 0, so a
+   * jump is meant to land on the section's own top edge.
    *
    * The dock is made of buttons rather than anchors, and a button does not move
    * the sequential focus navigation starting point the way an anchor does — so
