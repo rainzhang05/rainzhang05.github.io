@@ -136,12 +136,14 @@
   --radius-button: var(--radius-pill);
   --shadow-toast: 0 8px 24px -12px rgba(43, 42, 39, 0.2), 0 0 0 1px var(--rule);
 
-  /* Motion — every transition on the site resolves to these three values.
+  /* Motion — every transition and animation on the site resolves to a token
+     here or in one of the blocks below.
      --duration-fast: colour and border changes
-     --duration-base: the language pill; a panel's fallback before it is measured
+     --duration-base: the two header pills, the toast, the dock's label and the
+                      boot sheet; a panel's fallback before it is measured
      --duration-slow: the section dock's active fill
-     --duration-enter: the first-screen entrance
-     prefers-reduced-motion zeroes all of them (see bottom of this file). */
+     The panels, the entrance and the dock each have a block of their own.
+     prefers-reduced-motion zeroes all of them (see the foot of this file). */
   --ease-out: cubic-bezier(0.2, 0.6, 0.2, 1);
   --duration-fast: 150ms;
   --duration-base: 220ms;
@@ -156,17 +158,18 @@
      browser without linear(), and the dock's ring. --panel-fade is the time
      a panel's content takes to fade, to settle --panel-rise down into place,
      and the time its chevron takes to turn.
-     All three are 15% slower than they were (2800, 400ms and the 320ms of
-     --duration-slow), which is what made the rows read as smooth rather than
-     quick once the rules between them had gone. */
+     All three are about 15% slower than they were (2800, 400ms and the 320ms
+     of --duration-slow), which is what made the rows read as smooth rather
+     than quick once the rules between them had gone. */
   --panel-speed: 2435;
   --panel-settle: 460ms;
   --panel-fade: 370ms;
   --panel-rise: 8px;
   --ease-panel: cubic-bezier(0.3, 0.45, 0.15, 1);
 
-  /* Entrance — the one-off reveal of the first screen, and the cross-fade the
-     language switch plays over the page while the other locale loads. */
+  /* Entrance — the one-off reveal of the first screen, a beat (--enter-step)
+     apart, and the arrival of a section that a link went straight to. A change
+     of language replaces the tree, so the same reveal plays again there. */
   --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-enter: 620ms;
   --enter-step: 60ms;
@@ -179,10 +182,11 @@
      --dock-hit is the collapsed button's width, the dot's track; the label
      opens to its right. --dock-inset holds the column off the viewport edge
      and is what the spine measures its x from.
-     The pair steps at 1176px, which is where the container stops growing
-     (1080 + 2 x 48) and the gutter starts widening. Below it the content
-     column begins at exactly 48px, so the rail's box has to end there:
-     12 + 36 = 48. Above it there is room for a 44px target and 4px more
+     The pair steps at 1176px. The container is 1080px wide with its two 48px
+     gutters inside it, so up to a 1080px window the content column begins at
+     exactly 48px and the rail's box has to end there: 12 + 36 = 48. Past 1080
+     the space beside the column grows by half of every pixel the window
+     gains, and by 1176 it is 96px — room for a 44px target and 4px more
      inset: 16 + 44 = 60, dot centre 38. A media query and not a width read in
      JavaScript, for the same reason the 640px gate is one.
      --dock-rise is how far a bubble travels on its way in — the same 10px the
@@ -449,7 +453,7 @@ html[data-locale='ja'] {
     font-family: var(--font-mono);
   }
 
-  /* Dates and figures that align in the label column */
+  /* Dates and figures, so the digits of one row sit under the next row's */
   .tabular {
     font-variant-numeric: tabular-nums;
   }
@@ -524,9 +528,10 @@ html[data-locale='ja'] {
 }
 
 /* One thing arrives per navigation: the first screen, or the section the
-   reader came for. `data-entrance` on the page root says which, and
-   PortfolioPage sets it before paint (see lib/entrance.ts), so nothing is ever
-   seen animating that the reader did not arrive at.
+   reader came for. `data-entrance` on <html> says which. The inline script in
+   lib/boot.ts sets it before anything is parsed and EntranceRouter keeps it
+   right on every navigation after, both before paint, so nothing is ever seen
+   animating that the reader did not arrive at.
 
    The four sections below the first screen have no animation of their own by
    default — on an ordinary visit they are simply already there, below the
@@ -647,10 +652,12 @@ html[data-entrance='contact'] :is(.enter, .enter-fade) {
    its menu sheet.
    The entrance is entirely CSS: crossing the threshold flips one attribute and
    the transitions below do the rest, so reversal is whatever an interrupted
-   transition naturally does and there is no second code path. JavaScript
-   writes exactly five things — data-shown on the rail, data-active,
-   aria-current and data-open on each button, and scale() on each dot — and
-   owns none of the properties declared here. */
+   transition naturally does and there is no second code path. Frame by
+   frame, JavaScript writes exactly five things — data-shown on the rail,
+   data-active, aria-current and data-open on each button, and scale() on each
+   dot — and owns none of the properties declared here. It sets two more
+   outside the frame loop, once each: the stagger order (--dock-d and
+   --dock-d-out) when it renders, and data-immediate for the first frame. */
 @layer components {
   .section-dock {
     position: fixed;
@@ -791,8 +798,8 @@ html[data-entrance='contact'] :is(.enter, .enter-fade) {
      :hover is kept alongside the attribute rather than replaced by it. It is
      the distance-zero case of the same test, so it adds nothing while the
      script runs, and it is the entire behaviour before hydration, with
-     JavaScript off, and under prefers-reduced-motion, where the frame loop
-     never starts and nothing ever writes data-open. */
+     JavaScript off, and under prefers-reduced-motion, where the proximity
+     test is skipped with the lens and no script ever opens a capsule. */
   @media (hover: hover) and (pointer: fine) {
     .dock-item:hover,
     .dock-item[data-open='true'] {
@@ -836,7 +843,7 @@ html[data-entrance='contact'] :is(.enter, .enter-fade) {
        this touches no layout. */
     box-shadow: inset 0 0 0 0 var(--sage);
     /* The resting size, and the only size a reduced-motion visitor ever sees:
-       the frame loop does not run under `reduce`, so nothing overwrites it.
+       the lens is skipped under `reduce`, so nothing overwrites it.
        transform here has exactly one writer — the frame loop, which writes a
        complete scale() every frame. No state selector may add a second
        transform to this element, and there is deliberately no
@@ -848,9 +855,10 @@ html[data-entrance='contact'] :is(.enter, .enter-fade) {
       border-color var(--duration-slow) var(--ease-panel);
   }
 
-  /* Filled disc against hollow ring, so the current section is not signalled by
-     colour alone — and because --rule-strong on --paper is 1.48:1, well under
-     the 3:1 a control's own shape has to clear. */
+  /* Filled disc against hollow ring, so the current section is not signalled
+     by colour alone: the shape changes with the hue, and both the ring
+     (--ink-3) and the disc (--sage) clear the 3:1 a control's own shape has
+     to. */
   .dock-item[data-active='true'] .dock-dot {
     border-color: var(--sage);
     box-shadow: inset 0 0 0 calc(var(--dock-dot) / 2) var(--sage);
@@ -893,7 +901,7 @@ html[data-entrance='contact'] :is(.enter, .enter-fade) {
      resolution is a before-change style, and every transition would run.
      So the layout effect renders the rail with data-immediate, paints the
      correct state, and clears it on the next frame.
-     This block must stay last in the layer: it ties with
+     This block must stay after the rest of the dock's rules: it ties with
      .section-dock[data-shown='true'] on specificity, so source order is what
      makes it win. */
   .section-dock[data-immediate='true'],
@@ -983,9 +991,11 @@ html[data-entrance='contact'] :is(.enter, .enter-fade) {
 /* A change of theme lands in one frame. Without this the background swaps at
    once while every link and control fades its colour over --duration-fast, so
    for 150ms the page is half in one theme and half in the other — sage on
-   charcoal passing through the contrast of sage on ivory. applyTheme() raises
-   the attribute for exactly one frame around the swap. The theme pill is the
-   one thing exempt: its slide is the confirmation that the choice was made. */
+   charcoal passing through the contrast of sage on ivory. chooseTheme() in
+   lib/theme.ts raises the attribute around the swap and flushes style before
+   taking it away again, so every colour has already arrived by the time
+   transitions return. The theme pill is the one thing exempt: its slide is
+   the confirmation that the choice was made. */
 html[data-theme-switching] *:not(.theme-pill),
 html[data-theme-switching] *::before,
 html[data-theme-switching] *::after {
@@ -1030,8 +1040,9 @@ html[data-theme-switching] *::after {
 
   /* Fixed to the viewport, so on paper they would be stamped onto every sheet:
      the dock, a confirmation that happened to be up, the loading sheet.
-     !important because the dock and the sheet are each shown by a rule with
-     an attribute on it, which a plain selector here would lose to. */
+     !important because the sheet is raised by a rule with an attribute and
+     an id on it, which a plain selector here would lose to — and on the other
+     two so that nothing written later can bring them back. */
   .section-dock,
   .toast-region,
   #boot {
@@ -1072,11 +1083,12 @@ html[data-theme-switching] *::after {
 
 /* Forced colours — Windows High Contrast, and anything else that swaps the
    palette for the reader's own. Every author background is replaced and every
-   box-shadow dropped, which takes three pieces of state with it, because each
+   box-shadow dropped, which takes four pieces of state with it, because each
    was drawn with nothing else: the pill behind the chosen language and theme,
-   the fill in the dock's current dot, and the edge of the toast. They are put
-   back in system colours, which a forced palette leaves alone. Everything
-   else on the page is text or a border and survives by itself. */
+   the fill in the dock's current dot, the edge of the toast, and the line
+   that fills across the boot sheet. They are put back in system colours,
+   which a forced palette leaves alone. Everything else on the page is text or
+   a border and survives by itself. */
 @media (forced-colors: active) {
   .locale-pill,
   .theme-pill {
@@ -1130,8 +1142,9 @@ html[data-boot='leaving'] #boot {
   display: grid;
 }
 
-/* Fading, but the entrance is still held: see the pause rule at the foot of
-   this file. Pointer events go first, so the page is live before it is seen. */
+/* Fading. The entrance is released at this same moment (see the hold at the
+   foot of this file), so the first screen comes up through the last of the
+   sheet. Pointer events go first, so the page is live before it is seen. */
 html[data-boot='leaving'] #boot {
   opacity: 0;
   pointer-events: none;
@@ -1140,8 +1153,8 @@ html[data-boot='leaving'] #boot {
 /* The mark waits out --boot-reveal before it fades in, so a boot that takes no
    time at all is a blank sheet of the same paper and never a wordmark blinking
    on and off. Nothing is behind it — the first screen is held at opacity 0
-   until the sheet has gone (see the foot of this file) — so an empty sheet
-   looks exactly like the page about to arrive on it. */
+   for as long as the sheet is up (see the foot of this file) — so an empty
+   sheet looks exactly like the page about to arrive on it. */
 .boot-inner {
   display: grid;
   justify-items: center;
@@ -1156,8 +1169,9 @@ html[data-boot='leaving'] #boot {
   color: var(--ink);
 }
 
-/* Determinate, and a transition rather than an animation — an animation would
-   be caught by the pause rule along with the entrance. */
+/* Determinate: BootGate sets --boot-progress as each font and image arrives
+   and the line eases to it. A transition, then, not an animation — there is a
+   value to move towards, not a sequence to play. */
 .boot-rule {
   display: block;
   width: 132px;
@@ -1197,11 +1211,11 @@ html[data-boot='leaving'] #boot {
   }
 }
 
-/* The first screen is held until the sheet has gone, so its 620ms plays when
-   the reader can actually see it rather than finishing underneath it. Written
-   unlayered and last on purpose: `.enter` sits in a Tailwind @layer directive,
-   which is not a real cascade layer, so what wins here is order and
-   specificity rather than layering.
+/* The first screen is held for as long as the sheet is up, so its 620ms plays
+   when the reader can actually see it rather than finishing underneath it.
+   Written unlayered and last on purpose: `.enter` sits in a Tailwind @layer
+   directive, which is not a real cascade layer, so what wins here is order
+   and specificity rather than layering.
 
    `animation: none` and not `animation-play-state: paused`, which is the
    obvious way to write this and does not work: an animation held from before
