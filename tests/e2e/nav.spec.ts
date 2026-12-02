@@ -49,6 +49,31 @@ test.describe("navigation", () => {
     await expect(page.locator("section#contact")).toBeInViewport();
   });
 
+  test("opens the sheet with its top row where the header's was", async ({ page }) => {
+    // The sheet covers the header with a row of its own: the wordmark again,
+    // and a close button where the menu button was. Both rows hang off one
+    // token (--header-pad), so opening the menu must not move either of them.
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto("/");
+
+    const trigger = page.getByRole("button", { name: "Menu", exact: true });
+    const wordmark = page.locator("header").getByRole("link", { name: "Rain Zhang" });
+    const header = {
+      trigger: (await trigger.boundingBox())!,
+      wordmark: (await wordmark.boundingBox())!,
+    };
+
+    await trigger.click();
+    const sheet = page.getByRole("dialog", { name: "Menu" });
+    const close = (await sheet.getByRole("button", { name: "Close menu" }).boundingBox())!;
+    const inSheet = (await sheet.getByRole("link", { name: "Rain Zhang" }).boundingBox())!;
+
+    expect(close.y).toBeCloseTo(header.trigger.y, 0);
+    expect(close.height).toBeCloseTo(header.trigger.height, 0);
+    expect(inSheet.y).toBeCloseTo(header.wordmark.y, 0);
+    expect(inSheet.x).toBeCloseTo(header.wordmark.x, 0);
+  });
+
   test("does not scroll sideways at any width", async ({ page }) => {
     // Resized rather than reloaded, for the reason i18n.spec.ts gives: the
     // layout is CSS, and four navigations in one worker is what times this
