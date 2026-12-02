@@ -1,4 +1,5 @@
 # Personal Portfolio Website
+
 Website URL: https://rainzhang.me/
 
 ## Purpose
@@ -32,7 +33,7 @@ system, so everything a recruiter sees from me comes from one hand.
 - **React**: For building the user interface with reusable components
 - **TypeScript**: For type-safe development across the codebase
 - **Tailwind CSS**: For styling and layout, with colour, type, spacing and motion bound to design tokens
-- **Albert Sans**: Self-hosted through `next/font/local`, subset and preloaded
+- **Albert Sans**: Self-hosted through `next/font/local`, in two subsets — the latin one preloaded, latin-ext fetched only if a character needs it
 - **Formspree**: For handling contact form submissions
 - **Vitest and Playwright**: For unit and end-to-end tests
 - **Vercel**: For website deployment
@@ -43,13 +44,14 @@ system, so everything a recruiter sees from me comes from one hand.
 npm install
 npm run dev        # http://localhost:3000
 npm run build      # both languages are prerendered
-npm run lint && npm run typecheck && npm run test
+npm run lint && npm run format:check && npm run typecheck && npm run test
 npm run test:e2e
 ```
 
 ## Contact
 
 If you're a potential employer or collaborator, please feel free to:
+
 - Reach out through the contact form on the website
-- Connect with me on [Linkedin](https://www.linkedin.com/in/rainzhang05/)
+- Connect with me on [LinkedIn](https://www.linkedin.com/in/rainzhang05/)
 - Email me at rainzhang.zty@gmail.com
