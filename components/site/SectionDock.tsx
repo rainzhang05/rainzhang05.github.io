@@ -18,7 +18,7 @@ import {
   railDistance,
 } from '@/lib/dockMotion';
 import { targetId } from '@/lib/sectionLinks';
-import { prefersReducedMotion } from '@/lib/useReducedMotion';
+import { prefersReducedMotion } from '@/lib/reducedMotion';
 import type { NavLink } from '@/lib/types';
 
 /** The rail appears this far past the header's bottom edge and leaves again

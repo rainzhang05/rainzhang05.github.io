@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { bootDeadlineMs, bootFadeMs, bootFlag, bootImageMs, bootReducedMotionMs } from '@/lib/boot';
-import { prefersReducedMotion } from '@/lib/useReducedMotion';
+import { prefersReducedMotion } from '@/lib/reducedMotion';
 
 /**
  * Waits for the page's own assets, then lifts the sheet. See lib/boot.ts for

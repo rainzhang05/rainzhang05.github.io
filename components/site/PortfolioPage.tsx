@@ -11,7 +11,7 @@ import { BackgroundSection } from '@/components/site/BackgroundSection';
 import { ContactSection } from '@/components/site/ContactSection';
 import { Toast } from '@/components/ui/Toast';
 import { sectionLinks } from '@/lib/sectionLinks';
-import { prefersReducedMotion } from '@/lib/useReducedMotion';
+import { prefersReducedMotion } from '@/lib/reducedMotion';
 import { resumePage, site, type Locale } from '@/lib/site';
 import type { Copy } from '@/lib/types';
 
