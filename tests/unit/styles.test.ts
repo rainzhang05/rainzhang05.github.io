@@ -245,6 +245,40 @@ describe('the type stack', () => {
     }
   );
 
+  it('sets Japanese in the pinned Hiragino family before the system gets a say', () => {
+    const japanese = stack('--font-sans-jp');
+    const pinned = japanese.indexOf("'Hiragino Sans Pinned'");
+
+    expect(pinned).toBeGreaterThan(japanese.indexOf('var(--font-albert)'));
+    expect(pinned).toBeLessThan(japanese.indexOf('system-ui'));
+    // English has no use for it, and must not start asking the system for it.
+    expect(stack('--font-sans')).not.toContain('Hiragino');
+  });
+
+  it('pins the three weights the site sets, each ending on a face every Apple device has', () => {
+    const faces = [...css.matchAll(/@font-face\s*\{([^}]*)\}/g)]
+      .map((match) => match[1])
+      .filter((body) => body.includes("'Hiragino Sans Pinned'"))
+      .map((body) => ({
+        weight: body.match(/font-weight:\s*(\d+)/)?.[1],
+        sources: [...body.matchAll(/local\('([^']+)'\)/g)].map((m) => m[1]),
+      }));
+
+    expect(faces.map((face) => face.weight)).toEqual(['400', '500', '600']);
+    for (const face of faces) {
+      // A face that cannot load sends its text to the next family, not to a
+      // neighbouring weight, so the last word has to be one that always can.
+      expect(face.sources.at(-1), face.weight).toMatch(/W[36]$/);
+      // Nothing is ever fetched for Japanese.
+      expect(face.sources.length).toBeGreaterThan(0);
+    }
+    expect(faces.map((face) => face.sources[0])).toEqual([
+      'HiraginoSans-W3',
+      'HiraginoSans-W4',
+      'HiraginoSans-W5',
+    ]);
+  });
+
   it('leaves the generic families to the stack, not to next/font', () => {
     const fonts = readFileSync(join(root, 'app/fonts.ts'), 'utf8');
 

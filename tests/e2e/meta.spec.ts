@@ -145,6 +145,37 @@ test.describe("typeface", () => {
   });
 });
 
+test.describe("Japanese typeface", () => {
+  test("names the pinned Hiragino family ahead of the system's own", async ({ page }) => {
+    await page.goto("/ja");
+
+    const family = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
+    expect(family).toContain("Hiragino Sans Pinned");
+    expect(family.indexOf("Hiragino Sans Pinned")).toBeLessThan(family.indexOf("system-ui"));
+    expect(family.indexOf("Hiragino Sans Pinned")).toBeGreaterThan(family.indexOf("albert"));
+  });
+
+  test("draws medium with a face of its own on a Mac", async ({ page }) => {
+    // Hiragino Sans is an Apple system font: on any other machine none of the
+    // three faces can load, the family does not exist, and the reader's own
+    // Japanese face is used instead — which is what CI's Linux runners see.
+    test.skip(process.platform !== "darwin", "Hiragino Sans ships with macOS only");
+    await page.goto("/ja");
+    await expect(page.locator("h1")).toBeVisible();
+
+    const pinned = () =>
+      page.evaluate(() =>
+        [...document.fonts]
+          .filter((face) => face.family.includes("Hiragino Sans Pinned"))
+          .map((face) => `${face.weight}:${face.status}`)
+      );
+
+    // Regular for the prose, medium for the titles and labels: both in use on
+    // this page, so both have to have been found on the machine.
+    await expect.poll(pinned).toEqual(expect.arrayContaining(["400:loaded", "500:loaded"]));
+  });
+});
+
 test.describe("skip link", () => {
   test("is the first thing in the tab order", async ({ page }) => {
     await page.goto("/");
