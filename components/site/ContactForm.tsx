@@ -173,7 +173,12 @@ export function ContactForm({ copy }: { copy: Copy['contact']['form'] }) {
         className="absolute left-[-9999px] h-px w-px opacity-0"
       />
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      {/* Side by side while the form has the page to itself, and again once
+          its half of the page is wide enough. In between — 768 to 1023px,
+          where ContactSection puts the form beside the contact list — the
+          pair would be 146px each, too little for an address to be read back
+          in, so there they stack. */}
+      <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
         <TextField
           label={copy.name}
           name="name"
