@@ -1,4 +1,3 @@
-/** @type {import('next').NextConfig} */
 const isDev = process.env.NODE_ENV !== 'production';
 
 /*
@@ -67,6 +66,7 @@ const guessedAddresses = [
   { source: '/ja/cv', destination: '/ja/resume', permanent: false },
 ];
 
+/** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
