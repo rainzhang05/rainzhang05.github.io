@@ -123,6 +123,28 @@ test.describe("404", () => {
   });
 });
 
+test.describe("typeface", () => {
+  test("draws a latin-ext character in Albert Sans rather than the fallback", async ({ page }) => {
+    await page.goto("/");
+
+    // The file is fetched only when a character asks for it, and for years none
+    // could: it sat behind a fallback face that has every Latin glyph.
+    await page.evaluate(() => {
+      const probe = document.createElement("span");
+      probe.textContent = "Łódź";
+      document.body.append(probe);
+    });
+
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () => [...document.fonts].find((face) => /albertExt/.test(face.family))?.status
+        )
+      )
+      .toBe("loaded");
+  });
+});
+
 test.describe("skip link", () => {
   test("is the first thing in the tab order", async ({ page }) => {
     await page.goto("/");

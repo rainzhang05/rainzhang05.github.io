@@ -224,3 +224,32 @@ describe('the entrance cascade', () => {
     expect(declared).toEqual(beats);
   });
 });
+
+/**
+ * A font-family list is read left to right, per character, and stops at the
+ * first family that has the glyph. next/font's metric-matched fallback is cut
+ * from local Arial, which has every Latin glyph, and a generic family has
+ * everything: whatever is listed after either is never asked. For a long time
+ * the latin-ext file was, and so was every Japanese family the stack named.
+ */
+describe('the type stack', () => {
+  const stack = (name: string) =>
+    css.match(new RegExp(name + ':\\s*([^;]+);'))?.[1].replace(/\s+/g, ' ') ?? '';
+
+  it.each(['--font-sans', '--font-sans-jp'])(
+    'puts the latin-ext file first in %s and the generic family last',
+    (name) => {
+      expect(stack(name)).toMatch(/^var\(--font-albert-ext\), var\(--font-albert\), /);
+      expect(stack(name)).toMatch(/, sans-serif$/);
+      expect(stack(name).match(/sans-serif/g)).toHaveLength(1);
+    }
+  );
+
+  it('leaves the generic families to the stack, not to next/font', () => {
+    const fonts = readFileSync(join(root, 'app/fonts.ts'), 'utf8');
+
+    // A `fallback` list is written into --font-albert, ahead of everything
+    // that follows it in the stack.
+    expect(fonts).not.toMatch(/^\s*fallback:/m);
+  });
+});
