@@ -25,7 +25,7 @@ export function Intro({
           {copy.heading}
         </h1>
         <p className="enter enter-3 mt-6 max-w-[58ch] text-body-lg text-ink-2">{copy.body}</p>
-        <div className="enter enter-5 mt-8 flex flex-wrap gap-3">
+        <div className="enter enter-4 mt-8 flex flex-wrap gap-3">
           <ButtonLink href={resumeHref} internal icon={<Icon name="file-text" size={16} />}>
             {copy.resume}
           </ButtonLink>

@@ -461,10 +461,6 @@ html[data-locale='ja'] {
   .enter-5 {
     animation-delay: calc(var(--enter-step) * 5);
   }
-
-  .enter-6 {
-    animation-delay: calc(var(--enter-step) * 6);
-  }
 }
 
 /* The copy confirmation rises into place the way the first screen does, only
@@ -497,7 +493,7 @@ html[data-entrance='contact'] #contact {
 }
 
 /* Arriving at a section means the first screen is not what is being read, so
-   its cascade does not play — including the sixth beat on #experience, which
+   its cascade does not play — including the last beat, on #experience, which
    exists to carry the intro's rhythm into the top of the page and is exactly
    the delay that made an arrival there look like a stall. */
 html[data-entrance='experience'] :is(.enter, .enter-fade),
