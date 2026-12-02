@@ -186,7 +186,7 @@ export function DisclosureRow({
         aria-controls={panelId}
         onClick={() => onToggle(id)}
         className={
-          'no-copy mt-3 flex h-8 items-center gap-1.5 text-body-14 font-medium transition-colors duration-fast ease-out hover:text-ink ' +
+          'no-copy hit-y mt-3 flex h-8 items-center gap-1.5 text-body-14 font-medium transition-colors duration-fast ease-out hover:text-ink ' +
           (open ? 'text-ink' : 'text-ink-3')
         }
       >
