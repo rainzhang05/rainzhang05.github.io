@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import {
   ACTIVE_LINE,
   AMPLITUDE,
@@ -20,6 +20,7 @@ import {
 import { targetId } from '@/lib/sectionLinks';
 import { prefersReducedMotion } from '@/lib/reducedMotion';
 import type { NavLink } from '@/lib/types';
+import { useBeforePaint } from '@/lib/useBeforePaint';
 
 /** The rail appears this far past the header's bottom edge and leaves again
  *  16px earlier. The band is wide because a flip now restarts a 540ms sequence,
@@ -53,8 +54,6 @@ function offsetLeft(el: HTMLElement): number {
   }
   return x;
 }
-
-const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 interface Landmarks {
   ready: boolean;
@@ -137,7 +136,7 @@ export function SectionDock({
 
   useEffect(() => setMounted(true), []);
 
-  useIsoLayoutEffect(() => {
+  useBeforePaint(() => {
     const nav = navRef.current;
     if (!mounted || !nav || links.length === 0) return;
 

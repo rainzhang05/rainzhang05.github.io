@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useLayoutEffect } from 'react';
 import { readTheme, showTheme } from '@/lib/theme';
+import { useBeforePaint } from '@/lib/useBeforePaint';
 
 /**
  * Keeps the chosen theme on <html> across a change of language. Renders
@@ -17,8 +17,6 @@ import { readTheme, showTheme } from '@/lib/theme';
  * Mounted in the layout rather than inside the switch, for the reason
  * LocaleMemory is: the theme is a fact about the page, not about the control.
  */
-const useBeforePaint = typeof window === 'undefined' ? useEffect : useLayoutEffect;
-
 export function ThemeMemory() {
   useBeforePaint(() => {
     showTheme(readTheme());

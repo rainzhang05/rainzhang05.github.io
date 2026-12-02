@@ -1,15 +1,9 @@
 'use client';
 
-import {
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-} from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Icon } from '@/components/ui/Icon';
 import { panelMotion, panelTokens, supportsLinearEasing, unseenCloseMs } from '@/lib/panelMotion';
+import { useBeforePaint } from '@/lib/useBeforePaint';
 
 interface DisclosureRowProps {
   id: string;
@@ -33,8 +27,6 @@ interface DisclosureRowProps {
   /** Panel content. Always rendered, so opening is instant. */
   children: ReactNode;
 }
-
-const useBeforePaint = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 /** A panel's measured motion; `easing` is null where the browser has no linear(). */
 interface MeasuredMotion {

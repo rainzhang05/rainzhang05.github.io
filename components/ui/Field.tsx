@@ -1,13 +1,7 @@
 'use client';
 
-import {
-  useEffect,
-  useId,
-  useLayoutEffect,
-  useRef,
-  type ChangeEvent,
-  type FocusEvent,
-} from 'react';
+import { useId, useRef, type ChangeEvent, type FocusEvent } from 'react';
+import { useBeforePaint } from '@/lib/useBeforePaint';
 
 interface FieldProps {
   label: string;
@@ -23,8 +17,6 @@ interface FieldProps {
   /** Optional: the contact form validates on submit, not on blur. */
   onBlur?: (e: FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
 }
-
-const useBeforePaint = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 /**
  * The box is the frame; the control inside it has no border of its own. The
