@@ -309,6 +309,69 @@ test.describe("disclosure rows", () => {
     );
   });
 
+  test("keeps the clicked row in place when the panel closing above it is off screen", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const above = page.locator("#panel-work-mnt-platform");
+    await expect(above).toHaveAttribute("style", /--panel-ease/);
+
+    await page.locator("#button-work-mnt-platform").click();
+    await expect
+      .poll(() =>
+        above.evaluate(
+          (el) => el.getBoundingClientRect().height - el.firstElementChild!.scrollHeight
+        )
+      )
+      .toBeGreaterThan(-1);
+
+    const result = await page.evaluate(async () => {
+      const frame = () => new Promise((r) => requestAnimationFrame(r));
+      const panel = document.getElementById("panel-work-mnt-platform")!;
+      // The row after next: the next one starts just under the panel, off screen too.
+      const row = document.getElementById("row-work-webauthn")!;
+      // The closing panel's bottom edge 150px above the top of the screen. Here
+      // the browser's own anchoring would give back the same height the hold does.
+      window.scrollTo({
+        top: window.scrollY + panel.getBoundingClientRect().bottom + 150,
+        behavior: "instant",
+      });
+      // At rest before the click: two frames without movement.
+      for (let still = 0, y = -1; still < 2; y = window.scrollY) {
+        await frame();
+        still = window.scrollY === y ? still + 1 : 0;
+      }
+      const anchor = [document.documentElement, document.body].map((el) => el.style.overflowAnchor);
+      const start = row.getBoundingClientRect().top;
+
+      document.getElementById("button-work-webauthn")!.click();
+      let worst = 0;
+      const t0 = performance.now();
+      while (performance.now() - t0 < 1000) {
+        await frame();
+        worst = Math.max(worst, Math.abs(row.getBoundingClientRect().top - start));
+      }
+      return { start, worst, anchor, closed: panel.getBoundingClientRect().height === 0 };
+    });
+
+    // On screen when clicked, and still where it was on every frame until the panel had closed.
+    expect(result.start).toBeGreaterThan(0);
+    expect(result.closed).toBe(true);
+    expect(result.worst).toBeLessThanOrEqual(3);
+    await expect(page.locator("#button-work-webauthn")).toHaveAttribute("aria-expanded", "true");
+
+    // Anchoring is given back on both elements once the hold ends.
+    await expect
+      .poll(
+        () =>
+          page.evaluate(() =>
+            [document.documentElement, document.body].map((el) => el.style.overflowAnchor)
+          ),
+        { timeout: 5000 }
+      )
+      .toEqual(result.anchor);
+  });
+
   test("is operable from the keyboard", async ({ page }) => {
     await page.goto("/");
 

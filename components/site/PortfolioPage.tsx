@@ -57,17 +57,18 @@ export function PortfolioPage({ copy, locale }: { copy: Copy; locale: Locale }) 
   /**
    * Scroll anchoring, switched off for as long as a panel takes to close.
    *
-   * revealProject aims a scroll at where a row is going to be. A browser that
-   * anchors — Chrome, Firefox, and WebKit on a phone — may also move the page
-   * to keep what is on screen still while the panel above it shrinks, and the
-   * two corrections add: the row then stops short of its place by however much
-   * the browser gave back, which depends on what was at the top of the screen
-   * that frame. With anchoring off there is one correction, and it is exact.
+   * holdBelow and revealProject both correct the scroll for a panel closing
+   * above a row. A browser that anchors — Chrome, Firefox and WebKit — may
+   * also move the page to keep what is on screen still while that panel
+   * shrinks, and the two corrections add: the row is off by however much the
+   * browser gave back. With anchoring off there is one correction, and it is
+   * exact. It goes on body as well as html: Chrome keeps anchoring with html
+   * alone, and picks a worse anchor.
    *
-   * The value it puts back is the one from before the first hold, so a second
-   * jump made inside the first one's two seconds does not restore "none".
+   * The values it puts back are the ones from before the first hold, so a
+   * second hold made inside the first one's two seconds does not restore "none".
    */
-  const anchorHold = useRef<{ timer: ReturnType<typeof setTimeout>; previous: string } | null>(
+  const anchorHold = useRef<{ timer: ReturnType<typeof setTimeout>; previous: string[] } | null>(
     null
   );
 
@@ -75,15 +76,17 @@ export function PortfolioPage({ copy, locale }: { copy: Copy; locale: Locale }) 
     const held = anchorHold.current;
     if (!held) return;
     clearTimeout(held.timer);
-    document.documentElement.style.overflowAnchor = held.previous;
+    [document.documentElement, document.body].forEach(
+      (el, i) => (el.style.overflowAnchor = held.previous[i])
+    );
     anchorHold.current = null;
   }, []);
 
   const suspendAnchoring = useCallback(() => {
-    const root = document.documentElement;
-    const previous = anchorHold.current?.previous ?? root.style.overflowAnchor;
+    const both = [document.documentElement, document.body];
+    const previous = anchorHold.current?.previous ?? both.map((el) => el.style.overflowAnchor);
     if (anchorHold.current) clearTimeout(anchorHold.current.timer);
-    root.style.overflowAnchor = 'none';
+    both.forEach((el) => (el.style.overflowAnchor = 'none'));
     anchorHold.current = { previous, timer: setTimeout(releaseAnchoring, HOLD_LIMIT_MS) };
   }, [releaseAnchoring]);
 
@@ -96,7 +99,9 @@ export function PortfolioPage({ copy, locale }: { copy: Copy; locale: Locale }) 
    * out of reach. So while the panel above closes, the page gives back exactly
    * the height it loses, frame by frame, and the row stays under the pointer
    * that opened it. The browser's own scroll anchoring cannot do this: it
-   * anchors to the closing panel's content, which never moves.
+   * anchors to the closing panel's content, which never moves. Nor can it be
+   * left on: while that panel is above the screen it gives the height back as
+   * well, and the row would slide down by both, so the hold suspends it.
    *
    * The compensation is the panel's change in height, never the row's change
    * in position, so a reader who scrolls at the same time is not fought. And it
@@ -105,29 +110,33 @@ export function PortfolioPage({ copy, locale }: { copy: Copy; locale: Locale }) 
    * scroll to the pixel grid, and forty frames of dropped fractions left the
    * row 20px from where it was clicked.
    */
-  const holdBelow = useCallback((closingId: string, id: string) => {
-    const panel = document.getElementById('panel-' + closingId);
-    const row = document.getElementById('row-' + id);
-    if (!panel || !row) return;
-    if (!(panel.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+  const holdBelow = useCallback(
+    (closingId: string, id: string) => {
+      const panel = document.getElementById('panel-' + closingId);
+      const row = document.getElementById('row-' + id);
+      if (!panel || !row) return;
+      if (!(panel.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+      suspendAnchoring();
 
-    const from = panel.getBoundingClientRect().height;
-    let given = 0;
-    const until = performance.now() + HOLD_LIMIT_MS;
-    const hold = () => {
-      // Reopened before it finished: the hold has nothing left to give back.
-      if (panel.dataset.open === 'true') return;
-      const height = panel.getBoundingClientRect().height;
-      const owed = from - height - given;
-      if (owed > 0) {
-        const before = window.scrollY;
-        window.scrollBy({ top: -owed, behavior: 'instant' });
-        given += before - window.scrollY;
-      }
-      if (height > 0 && performance.now() < until) requestAnimationFrame(hold);
-    };
-    requestAnimationFrame(hold);
-  }, []);
+      const from = panel.getBoundingClientRect().height;
+      let given = 0;
+      const until = performance.now() + HOLD_LIMIT_MS;
+      const hold = () => {
+        // Reopened before it finished: the hold has nothing left to give back.
+        if (panel.dataset.open === 'true') return;
+        const height = panel.getBoundingClientRect().height;
+        const owed = from - height - given;
+        if (owed > 0) {
+          const before = window.scrollY;
+          window.scrollBy({ top: -owed, behavior: 'instant' });
+          given += before - window.scrollY;
+        }
+        if (height > 0 && performance.now() < until) requestAnimationFrame(hold);
+      };
+      requestAnimationFrame(hold);
+    },
+    [suspendAnchoring]
+  );
 
   const toggleExperience = useCallback(
     (id: string) => {
