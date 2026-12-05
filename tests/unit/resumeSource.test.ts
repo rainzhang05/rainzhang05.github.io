@@ -12,9 +12,9 @@ import type { ResumeCopy } from '@/lib/types';
  * rewording one and forgetting the other fails here rather than shipping a
  * download that contradicts the page.
  *
- * It compares text only. Everything about how the PDF is *set* — its geometry,
- * its line breaks, its one-page budget — lives in resume/ and is checked by
- * resume/compare.py against the shipped file.
+ * It compares text only. Whether the shipped PDF was printed from this source,
+ * and holds one page, is resumePrinted.test.ts's; its geometry and line breaks
+ * live in resume/ and are checked by resume/compare.py against the shipped file.
  */
 
 /*

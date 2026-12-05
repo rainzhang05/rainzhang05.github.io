@@ -16,6 +16,7 @@
  * system font: regenerate on a Mac, the way the originals were made.
  */
 import { chromium } from 'playwright';
+import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -40,6 +41,22 @@ const FONTS = [
       'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF',
   },
 ];
+
+// What tests/unit/resumePrinted.test.ts recomputes, so a forgotten reprint or a
+// PDF replaced by hand fails the unit tests.
+async function record(locale, pdf) {
+  const files = ['resume/resume.css', `resume/resume.${locale}.html`, ...FONTS.map((f) => f.file)];
+  const inputs = createHash('sha256');
+  for (const file of files) inputs.update(await readFile(resolve(root, file)));
+  const path = resolve(here, 'printed.json');
+  const printed = JSON.parse(await readFile(path, 'utf8').catch(() => '{}'));
+  printed[locale] = {
+    inputs: inputs.digest('hex'),
+    pdf: createHash('sha256').update(pdf).digest('hex'),
+  };
+  const sorted = Object.entries(printed).sort(([a], [b]) => a.localeCompare(b));
+  await writeFile(path, JSON.stringify(Object.fromEntries(sorted), null, 2) + '\n');
+}
 
 async function fontFaces() {
   const faces = [];
@@ -87,6 +104,7 @@ async function build(locale, outPath) {
   const target = resolve(root, outPath ?? out);
   await writeFile(target, pdf);
   console.log(`${locale} -> ${target} (${pdf.length} bytes)`);
+  if (!outPath) await record(locale, pdf);
 }
 
 const args = process.argv.slice(2);
