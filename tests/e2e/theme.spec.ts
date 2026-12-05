@@ -117,6 +117,9 @@ test.describe("theme", () => {
   test("changes in one frame, with nothing fading behind the new ground", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/");
+    // The click is made inside the page, so nothing waits for it to be heard,
+    // and before hydration it reaches no handler. The dock is client-only.
+    await page.locator(".section-dock").waitFor({ state: "attached" });
 
     const colourTransitions = await page.evaluate(() => {
       (document.querySelector('[data-theme-option="dark"]') as HTMLElement).click();
