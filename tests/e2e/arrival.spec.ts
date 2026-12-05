@@ -13,14 +13,28 @@ const sections = [
   { id: "contact", link: /^Contact$/ },
 ] as const;
 
-/** Samples the section's opacity every frame from just before the click. */
+/**
+ * The section's opacity the moment it enters the document, then once a frame
+ * from just before the click.
+ */
 async function arrivalOf(page: import("@playwright/test").Page, id: string, linkName: RegExp) {
   await page.goto("/resume");
   await page.evaluate((sel) => {
-    (window as unknown as { __o: number[] }).__o = [];
+    const w = window as unknown as { __o: number[]; __in: number };
+    w.__o = [];
+    // A slow runner can draw its first frame after the arrival is half over,
+    // so also read the section as it is inserted: after React's commit and its
+    // layout effects, before any frame.
+    const mo = new MutationObserver(() => {
+      const el = document.querySelector(sel);
+      if (!el) return;
+      mo.disconnect();
+      w.__in = +getComputedStyle(el).opacity;
+    });
+    mo.observe(document, { childList: true, subtree: true });
     const tick = () => {
       const el = document.querySelector(sel);
-      if (el) (window as unknown as { __o: number[] }).__o.push(+getComputedStyle(el).opacity);
+      if (el) w.__o.push(+getComputedStyle(el).opacity);
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -34,13 +48,17 @@ async function arrivalOf(page: import("@playwright/test").Page, id: string, link
     return samples[samples.length - 1] === 1;
   });
 
-  return page.evaluate(() => (window as unknown as { __o: number[] }).__o);
+  return page.evaluate(() => {
+    const w = window as unknown as { __o: number[]; __in: number };
+    return { inserted: w.__in, frames: w.__o };
+  });
 }
 
 test.describe("arriving at a section", () => {
   for (const { id, link } of sections) {
     test(`animates ${id} in, and never dims it on the way`, async ({ page }) => {
-      const samples = await arrivalOf(page, id, link);
+      const { inserted, frames } = await arrivalOf(page, id, link);
+      const samples = [inserted, ...frames];
 
       await expect(page.locator("html")).toHaveAttribute("data-entrance", id);
 
@@ -50,14 +68,20 @@ test.describe("arriving at a section", () => {
 
       const drops = samples.filter((v, i) => i > 0 && v < samples[i - 1] - 0.001);
       expect(drops, `${id} dimmed after it had begun arriving`).toEqual([]);
+      // Nor would it jump from nothing to whole: however late the first frame
+      // comes, an arrival is still part-way through when it is drawn.
+      expect(
+        frames.some((v) => v > 0 && v < 1),
+        `${id} appeared without arriving`
+      ).toBe(true);
     });
   }
 
   test("starts on the first beat, not the last", async ({ page }) => {
     // #experience carries the last beat of the first screen's cascade. Playing
     // that on arrival left it invisible for five steps, which read as a stall.
-    const samples = await arrivalOf(page, "experience", /^Experience$/);
-    const firstVisible = samples.findIndex((v) => v > 0.02);
+    const { frames } = await arrivalOf(page, "experience", /^Experience$/);
+    const firstVisible = frames.findIndex((v) => v > 0.02);
 
     expect(firstVisible).toBeGreaterThanOrEqual(0);
     // Five beats is 300ms, 18 frames at 60Hz. One beat is nearer four.
