@@ -61,6 +61,7 @@ test.describe("arriving at a section", () => {
       const samples = [inserted, ...frames];
 
       await expect(page.locator("html")).toHaveAttribute("data-entrance", id);
+      await expect(page.locator("#" + id)).toBeFocused();
 
       // It moved: a section that simply appeared would be 1 from the first frame.
       expect(Math.min(...samples), `${id} never animated in`).toBeLessThan(0.5);
@@ -76,6 +77,25 @@ test.describe("arriving at a section", () => {
       ).toBe(true);
     });
   }
+
+  test("leaves focus alone on Back and Forward", async ({ page }) => {
+    // After a language switch, because that remounts the layout: a listener
+    // added on mount would then run after the router's own, too late in
+    // Chromium. Below 768px the switch is in the menu sheet, so go wide.
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/resume");
+    await page.getByRole("radio", { name: "日本語" }).first().click();
+    await page.waitForURL((url) => url.pathname === "/ja/resume");
+    await page.locator('footer a[href="/ja#work"]').click();
+    await expect(page.locator("#work")).toBeFocused();
+
+    await page.goBack();
+    await expect(page.locator("#work")).toHaveCount(0);
+    await page.goForward();
+    await expect(page.locator("#work")).toBeVisible();
+
+    expect(await page.evaluate(() => document.activeElement?.tagName)).toBe("BODY");
+  });
 
   test("starts on the first beat, not the last", async ({ page }) => {
     // #experience carries the last beat of the first screen's cascade. Playing

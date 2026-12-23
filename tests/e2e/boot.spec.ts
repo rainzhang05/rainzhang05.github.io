@@ -93,7 +93,8 @@ test.describe("boot gate", () => {
     // invisible site. The inline script raises it, so the inline script's own
     // timer is what lowers it again when React never turns up — and the
     // entrance is not left frozen underneath.
-    await page.route("**/_next/static/chunks/**", (route) => route.abort());
+    // Scripts only: Turbopack serves the stylesheet from chunks/ as well.
+    await page.route("**/_next/static/chunks/**/*.js", (route) => route.abort());
     await page.goto("/", { waitUntil: "commit" });
 
     const heading = page.getByRole("heading", { level: 1 });
@@ -101,6 +102,8 @@ test.describe("boot gate", () => {
     await expect(page.locator("html")).toHaveAttribute("data-boot", "done", { timeout: 10_000 });
     await expect(page.locator(sheet)).toBeHidden();
     await expect.poll(() => heading.evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
+    // React lifts the sheet too, so this is what says the timer did it.
+    expect(await page.evaluate(() => (window as { __bootLive?: boolean }).__bootLive)).toBe(false);
   });
 
   test("stays down when a locale change replaces the tree", async ({ page }) => {

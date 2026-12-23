@@ -73,9 +73,9 @@ export async function generateMetadata({
  *
  * data-scroll-behavior tells the App Router that html has scroll-behavior:
  * smooth, so it turns it off for the length of a route transition and a
- * cross-route jump to a section lands rather than flying. Next 15 assumes it;
- * Next 16 reads this attribute, and without it every "#work" from the resume
- * page becomes a long smooth scroll down the whole document.
+ * cross-route jump to a section lands rather than flying. Without it, every
+ * "#work" from the resume page becomes a long smooth scroll down the whole
+ * document.
  */
 export default async function LocaleLayout({
   children,

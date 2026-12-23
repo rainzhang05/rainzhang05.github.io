@@ -1,8 +1,22 @@
 'use client';
 
+import { useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { entranceFor } from '@/lib/entrance';
 import { useBeforePaint } from '@/lib/useBeforePaint';
+
+/**
+ * The page a Back or Forward step is on its way to. Listened for here, once,
+ * rather than in an effect: the router can commit from inside its own popstate
+ * listener, so this one has to be registered first. The router ignores an
+ * entry with no state.
+ */
+let steppedTo: string | null = null;
+if (typeof window !== 'undefined') {
+  window.addEventListener('popstate', (event) => {
+    steppedTo = event.state === null ? null : window.location.pathname;
+  });
+}
 
 /**
  * Keeps `data-entrance` on <html> right across client navigations. Renders
@@ -20,15 +34,29 @@ import { useBeforePaint } from '@/lib/useBeforePaint';
  * behind it — otherwise a stale value would suppress the resume page's own
  * entrance.
  *
+ * A followed link also moves focus into the section it named: the router
+ * leaves focus on the body, and in Safari and Firefox the next Tab from there
+ * goes back to the top of the page. Back and Forward move none, because they
+ * can restore a scroll position far from the section in the address.
+ *
  * Nothing after the attribute needs JavaScript: the arrival is a CSS animation
  * with `animation-fill-mode: both`, so it finishes on its own whatever happens
  * to the bundle.
  */
 export function EntranceRouter() {
   const pathname = usePathname();
+  const shown = useRef(pathname);
 
   useBeforePaint(() => {
-    document.documentElement.dataset.entrance = entranceFor(pathname, window.location.hash);
+    const entrance = entranceFor(pathname, window.location.hash);
+    document.documentElement.dataset.entrance = entrance;
+
+    const followed = pathname !== shown.current && pathname !== steppedTo;
+    shown.current = pathname;
+    steppedTo = null;
+    if (followed && entrance !== 'intro') {
+      document.getElementById(entrance)?.focus({ preventScroll: true });
+    }
   }, [pathname]);
 
   return null;

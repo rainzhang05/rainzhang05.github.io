@@ -99,12 +99,14 @@ test.describe("404", () => {
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   });
 
-  test("answers a deeper unknown path the same way", async ({ page }) => {
-    const response = await page.goto("/no/such/page");
+  for (const path of ["/no/such/page", "/index"]) {
+    test(`answers ${path} the same way`, async ({ page }) => {
+      const response = await page.goto(path);
 
-    expect(response?.status()).toBe(404);
-    await expect(page.getByRole("heading", { name: "This page does not exist." })).toBeVisible();
-  });
+      expect(response?.status()).toBe(404);
+      await expect(page.getByRole("heading", { name: "This page does not exist." })).toBeVisible();
+    });
+  }
 
   test("looks like the rest of the site", async ({ page }) => {
     await page.goto("/no-such-page");

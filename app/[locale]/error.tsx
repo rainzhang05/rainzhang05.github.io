@@ -10,8 +10,8 @@ import { isLocale, localeHome } from '@/lib/site';
 
 /**
  * What a reader sees if a page throws while it renders. Without this file the
- * answer is Next's own "Application error: a client-side exception has
- * occurred" on a blank document — no way back, and nothing of the site.
+ * answer is Next's own "This page couldn’t load" on an otherwise blank
+ * document, with nothing of the site.
  *
  * It replaces the page, not the layout, so the fonts, the theme and the
  * language on <html> are all still in place. The language comes from the

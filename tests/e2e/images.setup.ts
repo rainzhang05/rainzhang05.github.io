@@ -3,8 +3,8 @@ import { expect, test } from "@playwright/test";
 test("finishes cold image transforms before browsers can abort them", async ({ request }) => {
   test.setTimeout(120_000);
 
-  // next start can permanently wedge an uncached transform when its first
-  // client disconnects (https://github.com/vercel/next.js/issues/96538).
+  // next start on Next 15 could permanently wedge an uncached transform when
+  // its first client disconnected (https://github.com/vercel/next.js/issues/96538).
   // Early arrival tests close pages with image requests still in flight.
   // Finish every srcset candidate first, including widths selected on resize.
   // Use HTTP only: opening a browser here would introduce the same abort race.

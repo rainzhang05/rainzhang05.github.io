@@ -70,14 +70,26 @@ const guessedAddresses = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // AGENTS.md is written by hand; next dev would otherwise add its own blocks
+  // to it on every start and leave the tree dirty.
+  agentRules: false,
+  // Playwright browses 127.0.0.1; next dev serves its own assets only to
+  // localhost unless told otherwise, and the page then never hydrates.
+  allowedDevOrigins: ['127.0.0.1'],
   experimental: {
     globalNotFound: true,
+    // No upgrade reminders: they write a second block into AGENTS.md, and
+    // under a coding agent they stop next dev and next build.
+    agentUpgrade: false,
   },
   images: {
     // Only the project screenshots go through next/image. Technology marks
     // and company logos stay inline <img> with explicit sizes (12-26px,
     // several are SVG), so SVG handling stays off here.
     formats: ['image/webp'],
+    // The default is four hours; 60 seconds lets a replaced screenshot show
+    // within a minute.
+    minimumCacheTTL: 60,
   },
   async rewrites() {
     // English lives at "/" while sharing one [locale] tree with Japanese. The
@@ -86,6 +98,9 @@ const nextConfig = {
     return [
       { source: '/', destination: '/en' },
       { source: '/resume', destination: '/en/resume' },
+      // Next reads "/index" as "/" and answers with its own bare 404. No page
+      // is at "/en/index", so this gets the site's.
+      { source: '/index', destination: '/en/index' },
     ];
   },
   async redirects() {
