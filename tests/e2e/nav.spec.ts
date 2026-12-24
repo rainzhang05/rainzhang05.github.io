@@ -93,6 +93,45 @@ test.describe("navigation", () => {
   });
 });
 
+test.describe("Back after an in-page link", () => {
+  test("returns to the home page", async ({ page }) => {
+    await page.goto("/");
+    // Before hydration a link to the other page is a document load, and Back from it another.
+    await page.locator(".section-dock").waitFor({ state: "attached" });
+    const footer = page.locator("footer");
+    await footer.getByRole("link", { name: "Projects" }).click();
+    await expect(page).toHaveURL("/#work");
+    // Again, with its address already showing: Firefox drops the entry's state.
+    await footer.getByRole("link", { name: "Projects" }).click();
+    await footer.getByRole("link", { name: "Resume" }).click();
+    await expect(page.locator("#work")).toHaveCount(0);
+
+    await page.goBack();
+
+    await expect(page.locator("#work")).toBeVisible();
+    await expect(page).toHaveURL("/#work");
+  });
+
+  test("returns to the resume after a reload in between", async ({ page }) => {
+    await page.goto("/resume");
+    // The resume has no dock; the router writes its state as it hydrates.
+    await page.waitForFunction(() => window.history.state !== null);
+    await page.locator('a[href="#main"]').press("Enter");
+    await expect(page).toHaveURL("/resume#main");
+    await page.locator("footer").getByRole("link", { name: "Projects" }).click();
+    await expect(page.locator("#work")).toBeVisible();
+    // Not page.reload(), which adds a history entry in Firefox.
+    await Promise.all([page.waitForEvent("load"), page.evaluate(() => window.location.reload())]);
+    await page.locator(".section-dock").waitFor({ state: "attached" });
+
+    await page.goBack();
+
+    await expect(page.locator("#work")).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Download PDF" })).toBeVisible();
+    await expect(page).toHaveURL("/resume#main");
+  });
+});
+
 test.describe("modal navigation", () => {
   test.use({ viewport: { width: 375, height: 800 } });
 

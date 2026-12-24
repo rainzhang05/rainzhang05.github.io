@@ -1,20 +1,22 @@
 'use client';
 
 import { useRef } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { entranceFor } from '@/lib/entrance';
 import { useBeforePaint } from '@/lib/useBeforePaint';
 
 /**
- * The page a Back or Forward step is on its way to. Listened for here, once,
+ * The address a Back or Forward step is on its way to. Listened for here, once,
  * rather than in an effect: the router can commit from inside its own popstate
  * listener, so this one has to be registered first. The router ignores an
  * entry with no state.
  */
 let steppedTo: string | null = null;
+/** The router's own history state for each page it has shown, by path. */
+const states = new Map<string, unknown>();
 if (typeof window !== 'undefined') {
   window.addEventListener('popstate', (event) => {
-    steppedTo = event.state === null ? null : window.location.pathname;
+    steppedTo = event.state === null ? null : window.location.href;
   });
 }
 
@@ -44,16 +46,35 @@ if (typeof window !== 'undefined') {
  * to the bundle.
  */
 export function EntranceRouter() {
+  const router = useRouter();
   const pathname = usePathname();
   const shown = useRef(pathname);
+
+  // A plain in-page link leaves an entry with no state, and the router ignores
+  // a step onto one: from the other page, only the address would change. The
+  // step is announced again with the state that page had, or, if this document
+  // has not shown it yet, taken as a navigation. Next does not document that it
+  // restores from the event's state; nav.spec.ts fails if it stops.
+  useBeforePaint(() => {
+    const step = (event: PopStateEvent) => {
+      const path = window.location.pathname;
+      if (event.state !== null || path === shown.current) return;
+      const state = states.get(path);
+      if (state) window.dispatchEvent(new PopStateEvent('popstate', { state }));
+      else router.replace(window.location.href);
+    };
+    window.addEventListener('popstate', step);
+    return () => window.removeEventListener('popstate', step);
+  }, [router]);
 
   useBeforePaint(() => {
     const entrance = entranceFor(pathname, window.location.hash);
     document.documentElement.dataset.entrance = entrance;
 
-    const followed = pathname !== shown.current && pathname !== steppedTo;
+    const followed = pathname !== shown.current && window.location.href !== steppedTo;
     shown.current = pathname;
     steppedTo = null;
+    states.set(window.location.pathname, window.history.state);
     if (followed && entrance !== 'intro') {
       document.getElementById(entrance)?.focus({ preventScroll: true });
     }

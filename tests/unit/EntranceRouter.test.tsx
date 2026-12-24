@@ -3,7 +3,11 @@ import { render } from '@testing-library/react';
 import { EntranceRouter } from '@/components/site/EntranceRouter';
 
 const pathname = vi.hoisted(() => ({ current: '/' }));
-vi.mock('next/navigation', () => ({ usePathname: () => pathname.current }));
+const router = vi.hoisted(() => ({ replace: vi.fn() }));
+vi.mock('next/navigation', () => ({
+  usePathname: () => pathname.current,
+  useRouter: () => router,
+}));
 
 const root = document.documentElement;
 
@@ -106,5 +110,50 @@ describe('EntranceRouter focus', () => {
     arriveAtWork(rerender);
 
     expect(work).toHaveFocus();
+  });
+
+  it('follows a link while a step back is still unfinished', () => {
+    const { rerender } = render(<EntranceRouter />);
+    window.history.replaceState({}, '', '/');
+    window.dispatchEvent(new PopStateEvent('popstate', { state: {} }));
+    arriveAtWork(rerender);
+
+    expect(work).toHaveFocus();
+  });
+});
+
+describe('EntranceRouter history', () => {
+  const home = { of: 'home' };
+  const own = { of: 'the entry' };
+
+  afterEach(() => {
+    router.replace.mockClear();
+    window.history.replaceState(null, '', '/');
+  });
+
+  // Remembered states outlive a test, so no other test here may show /ja.
+  it.each([
+    ['takes a step to a page shown before again, with its state', '/#work', null, [null, home], []],
+    ['navigates to a page not shown yet', '/ja#work', null, [null], ['/ja#work']],
+    ['leaves a step within the page alone', '/resume#main', null, [null], []],
+    ['leaves a step the router handles alone', '/#work', own, [own], []],
+  ])('%s', (_, address, state, announced, navigated) => {
+    const heard = vi.fn();
+    const listen = (event: PopStateEvent) => heard(event.state);
+    window.addEventListener('popstate', listen);
+    window.history.replaceState(home, '', '/');
+    const { rerender } = render(<EntranceRouter />);
+    window.history.replaceState({ of: 'resume' }, '', '/resume');
+    pathname.current = '/resume';
+    rerender(<EntranceRouter />);
+
+    window.history.replaceState(state, '', address);
+    window.dispatchEvent(new PopStateEvent('popstate', { state }));
+    window.removeEventListener('popstate', listen);
+
+    expect(heard.mock.calls.flat()).toEqual(announced);
+    expect(router.replace.mock.calls.flat()).toEqual(
+      navigated.map((path) => new URL(path, window.location.origin).href)
+    );
   });
 });
