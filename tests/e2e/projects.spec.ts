@@ -113,7 +113,8 @@ test.describe("a pair of projects", () => {
     );
     for (const [i, box] of boxes.entries()) {
       expect(box.height, `panel ${i}`).toBeGreaterThan(200);
-      if (i > 0) expect(box.top, `panel ${i}`).toBeGreaterThanOrEqual(boxes[i - 1].bottom);
+      // Within a pixel: Firefox reports edges that touch as a hair apart.
+      if (i > 0) expect(box.top, `panel ${i}`).toBeGreaterThanOrEqual(boxes[i - 1].bottom - 1);
     }
     await context.close();
   });
