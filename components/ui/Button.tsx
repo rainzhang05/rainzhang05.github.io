@@ -17,10 +17,10 @@ const WRAPS = {
 } as const;
 
 const VARIANTS = {
-  primary: 'bg-ink text-paper border-transparent hover:bg-ink-hover active:bg-ink',
+  /** On paper the fill is not printed, so there it is an outline like the rest. */
+  primary:
+    'bg-ink text-paper border-transparent hover:bg-ink-hover active:bg-ink print:border-rule print:text-ink',
   secondary: 'bg-transparent text-ink border-rule hover:border-ink-3 active:bg-surface',
-  quiet:
-    'bg-transparent text-ink-2 border-transparent hover:bg-surface hover:text-ink active:bg-surface-2',
 } as const;
 
 interface CommonProps {
@@ -35,7 +35,7 @@ interface CommonProps {
 }
 
 const base =
-  'no-copy inline-flex items-center justify-center rounded-button border font-medium no-underline transition-colors duration-fast ease-out disabled:pointer-events-none disabled:opacity-45 hover:no-underline';
+  'no-copy hit-y inline-flex items-center justify-center rounded-button border font-medium no-underline transition-colors duration-fast ease-out disabled:pointer-events-none disabled:opacity-45 hover:no-underline';
 
 function classes({
   variant = 'primary',

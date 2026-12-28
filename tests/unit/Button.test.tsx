@@ -14,7 +14,7 @@ describe('Button', () => {
 
   it('applies the requested variant and size', () => {
     render(
-      <Button variant="quiet" size="sm">
+      <Button variant="secondary" size="sm">
         Copy
       </Button>
     );
