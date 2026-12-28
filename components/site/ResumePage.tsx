@@ -1,5 +1,7 @@
 import { ButtonLink } from '@/components/ui/Button';
+import { DotLine } from '@/components/ui/DotLine';
 import { Icon } from '@/components/ui/Icon';
+import { Prose } from '@/components/ui/Prose';
 import { SectionHeading } from '@/components/site/SectionHeading';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { SiteFooter } from '@/components/site/SiteFooter';
@@ -15,6 +17,11 @@ import type { Copy, ResumeCopy } from '@/lib/types';
  * from the header it shares with the home page, it is server components all
  * the way down: no state, no handlers, nothing of its own to hydrate — which
  * is also why it does not reuse PortfolioPage.
+ *
+ * It is set like the printed document — a masthead, rules, a second column —
+ * between the same two edges as the header above it and the footer below. The
+ * download is part of the masthead: the button is the one thing here that is
+ * not in the PDF, and it is not on paper either.
  *
  * The header and footer are the site's, but every in-page link on them points
  * at a section of the *home* page, so they are given that page's address to
@@ -52,30 +59,41 @@ export function ResumePage({
         />
       </div>
 
-      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-resume pb-4 pt-hero">
-        <header className="enter enter-1 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-b border-rule pb-6">
-          <div className="min-w-0 flex-1 basis-content-min">
+      <main id="main" tabIndex={-1} className="resume-sheet pb-4 pt-hero">
+        <header className="resume-masthead enter enter-1 grid gap-x-10 gap-y-6 border-b border-rule pb-8 md:grid-cols-[minmax(0,1fr)_auto]">
+          <div className="min-w-0">
             <h1 className="m-0 text-display-2 font-normal">{site.name}</h1>
-            {/* break-keep so the Japanese tagline wraps at its middle dots
-                rather than through a name, the way its PDF sets it. It does
-                nothing to English, which has spaces to break at. */}
-            <p className="mt-1.5 break-keep text-body-lg text-ink-2">{resume.tagline}</p>
+            <p className="mt-1.5 text-body-lg text-ink-2">
+              <DotLine>{resume.tagline}</DotLine>
+            </p>
           </div>
 
-          <div className="grid flex-none gap-0.5 text-caption text-ink-2 sm:justify-items-end sm:text-right">
+          {/* Lines of 24px, because three of the four are links stacked on one
+              another: that is the least a target may be, and a phone gets a
+              little air between them as well. */}
+          <div className="resume-contact grid content-start gap-1 text-caption text-ink-2 md:row-span-2 md:justify-items-end md:gap-0 md:pt-1.5 md:text-right">
             {resume.contact.map((line) => (
-              <MetaLine key={line[0].text} parts={line} className="text-caption text-ink-2" />
+              <MetaLine
+                key={line[0].text}
+                parts={line}
+                className="text-caption leading-6 text-ink-2"
+                linkClassName="h-6"
+              />
             ))}
+          </div>
+
+          <div className="resume-chrome self-end">
+            <ButtonLink
+              href={resumeFile[locale]}
+              download
+              icon={<Icon name="download" size={16} />}
+            >
+              {resume.download}
+            </ButtonLink>
           </div>
         </header>
 
-        <div className="enter enter-2 mt-6">
-          <ButtonLink href={resumeFile[locale]} download icon={<Icon name="download" size={16} />}>
-            {resume.download}
-          </ButtonLink>
-        </div>
-
-        <div className="resume-columns enter enter-3 mt-12 grid gap-y-12 md:grid-cols-[minmax(0,1fr)_var(--resume-aside)] md:gap-x-8 md:gap-y-0">
+        <div className="resume-columns enter enter-2 mt-12 grid gap-y-12 md:grid-cols-[minmax(0,1fr)_var(--resume-aside)] md:gap-x-10 md:gap-y-0">
           <div className="min-w-0">
             <section aria-labelledby="resume-experience">
               <SectionHeading id="resume-experience" rule>
@@ -100,7 +118,7 @@ export function ResumePage({
             </section>
           </div>
 
-          <aside className="resume-aside min-w-0 md:border-l md:border-rule md:pl-8">
+          <aside className="resume-aside min-w-0 md:border-l md:border-rule md:pl-10">
             <section aria-labelledby="resume-skills">
               <SectionHeading id="resume-skills" rule>
                 {resume.headings.skills}
@@ -109,7 +127,9 @@ export function ResumePage({
                 {resume.skills.map((group) => (
                   <div key={group.id}>
                     <dt className="text-body-14 font-medium text-ink">{group.label}</dt>
-                    <dd className="m-0 mt-0.5 text-body-14 text-ink-2">{group.items}</dd>
+                    <dd className="m-0 mt-0.5 text-body-14 text-ink-2">
+                      <Prose>{group.items}</Prose>
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -129,7 +149,7 @@ export function ResumePage({
                 <div className="mt-2 grid gap-0.5">
                   {resume.education.notes.map((note) => (
                     <p key={note} className="m-0 text-caption text-ink-3">
-                      {note}
+                      <DotLine>{note}</DotLine>
                     </p>
                   ))}
                 </div>

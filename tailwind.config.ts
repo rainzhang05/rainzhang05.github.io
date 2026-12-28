@@ -114,7 +114,6 @@ const config: Config = {
         measure: 'var(--measure)',
         'measure-wide': 'var(--measure-wide)',
         reading: 'var(--reading-col)',
-        resume: 'var(--resume-col)',
       },
       borderRadius: {
         sm: 'var(--radius-sm)',

@@ -21,7 +21,7 @@ describe('ResumePage', () => {
     // repeated under Education, so ask the masthead rather than the page.
     const masthead = within(container.querySelector('main > header')!);
 
-    expect(screen.getByText(resumeEn.tagline)).toBeInTheDocument();
+    expect(container.querySelector('main > header')).toHaveTextContent(resumeEn.tagline);
     resumeEn.contact.flat().forEach((part) => {
       const line = masthead.getByText(part.text);
       if (part.href) expect(line.closest('a')).toHaveAttribute('href', part.href);
@@ -68,17 +68,26 @@ describe('ResumePage', () => {
     renderEn();
 
     resumeEn.skills.forEach((group) => {
-      expect(screen.getByText(group.label)).toBeInTheDocument();
-      expect(screen.getByText(group.items)).toBeInTheDocument();
+      // The whole block, not one element: a name that must not be cut in half,
+      // and each fact of a dotted line, is a span of its own.
+      const term = screen.getByText(group.label);
+      expect(term.parentElement).toHaveTextContent(group.items);
     });
 
-    const education = within(
-      screen.getByRole('heading', { name: resumeEn.headings.education }).closest('section')!
+    const education = screen
+      .getByRole('heading', { name: resumeEn.headings.education })
+      .closest('section')!;
+    [resumeEn.education.school, ...resumeEn.education.lines, ...resumeEn.education.notes].forEach(
+      (line) => expect(education).toHaveTextContent(line)
     );
-    expect(education.getByText(resumeEn.education.school)).toBeInTheDocument();
-    [...resumeEn.education.lines, ...resumeEn.education.notes].forEach((line) => {
-      expect(education.getByText(line)).toBeInTheDocument();
-    });
+  });
+
+  it('keeps the download off a printed page, where nothing can be pressed', () => {
+    renderEn();
+
+    expect(screen.getByRole('link', { name: resumeEn.download }).parentElement).toHaveClass(
+      'resume-chrome'
+    );
   });
 
   it('downloads the PDF for its own language, in place', () => {
@@ -91,14 +100,14 @@ describe('ResumePage', () => {
   });
 
   it('reads the Japanese resume on the Japanese route', () => {
-    render(<ResumePage copy={ja} resume={resumeJa} locale="ja" />);
+    const { container } = render(<ResumePage copy={ja} resume={resumeJa} locale="ja" />);
 
     expect(screen.getByRole('link', { name: resumeJa.download })).toHaveAttribute(
       'href',
       resumeFile.ja
     );
-    expect(screen.getByText(resumeJa.tagline)).toBeInTheDocument();
-    expect(screen.queryByText(resumeEn.tagline)).toBeNull();
+    expect(container).toHaveTextContent(resumeJa.tagline);
+    expect(container).not.toHaveTextContent(resumeEn.tagline);
   });
 
   it('sends the header and footer back to the home page, not to itself', () => {

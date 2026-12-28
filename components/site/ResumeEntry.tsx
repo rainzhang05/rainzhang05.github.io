@@ -1,26 +1,38 @@
 import { BulletList } from '@/components/ui/BulletList';
+import { DotLine } from '@/components/ui/DotLine';
+import { TextLink } from '@/components/ui/TextLink';
 import type { ResumeEntry as Entry, ResumePart } from '@/lib/types';
 
 /** A middle-dot separated line. Only the parts carrying an href are links. */
-export function MetaLine({ parts, className }: { parts: ResumePart[]; className: string }) {
+export function MetaLine({
+  parts,
+  className,
+  linkClassName,
+}: {
+  parts: ResumePart[];
+  className: string;
+  /** For a line that is an address and nothing else, whose links need a height of their own. */
+  linkClassName?: string;
+}) {
   return (
     <p className={'m-0 min-w-0 ' + className}>
-      {parts.map((part, index) => (
-        <span key={part.text}>
-          {index > 0 ? <span aria-hidden="true"> · </span> : null}
-          {part.href ? (
-            <a
+      <DotLine>
+        {parts.map((part) =>
+          part.href ? (
+            <TextLink
+              key={part.text}
               href={part.href}
-              target={part.href.startsWith('http') ? '_blank' : undefined}
-              rel={part.href.startsWith('http') ? 'noreferrer' : undefined}
+              external={part.href.startsWith('http')}
+              arrow={false}
+              className={linkClassName}
             >
               {part.text}
-            </a>
+            </TextLink>
           ) : (
             part.text
-          )}
-        </span>
-      ))}
+          )
+        )}
+      </DotLine>
     </p>
   );
 }

@@ -121,12 +121,11 @@
   --heading-space: 28px;
   --row-space: 48px;
 
-  /* The resume sheet. Its PDF is a 710px column split 485 / rule / 167; the
-     web type runs about 1.185x larger, so the geometry is scaled with it and
-     the line lengths stay the ones the document was set for. --resume-aside
-     is the skills and education track. */
-  --resume-col: 840px;
-  --resume-aside: 216px;
+  /* The resume's second column: skills and education, with the gutter and the
+     hairline that set it off. It takes a third of the page and no more than it
+     has a use for, and it narrows with the page so the first column, which is
+     the one that is read, keeps its line length. */
+  --resume-aside: clamp(216px, 32%, 320px);
 
   /* Radius and shadow */
   --radius-sm: 4px;
