@@ -19,7 +19,8 @@
     "resume": "node resume/build.mjs",
     "resume:measure": "node resume/measure.mjs",
     "resume:solve": "node resume/solve.mjs",
-    "icon": "node icon/build.mjs"
+    "icon": "node icon/build.mjs",
+    "card": "node share/build.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

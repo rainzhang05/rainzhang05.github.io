@@ -11,7 +11,7 @@ export const en: Copy = {
     description:
       'Fourth-year computer science student at Simon Fraser University. I build and maintain web applications and developer tools, mostly in Python, TypeScript, and Rust.',
     ogAlt:
-      'Portfolio card for Rain Zhang, software engineer in Vancouver, BC, who builds web systems with Python, TypeScript, Rust, Next.js and React.',
+      'Rain Zhang, Full-Stack Developer in Vancouver, BC, above two projects, the WebAuthn Developer Platform and the FIDO2 Software Authenticator.',
   },
   nav: [
     {

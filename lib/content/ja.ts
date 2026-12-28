@@ -12,7 +12,7 @@ export const ja: Copy = {
     description:
       'サイモンフレーザー大学でコンピュータサイエンスを学ぶ4年生です。主に Python・TypeScript・Rust で、Web アプリケーションや開発者向けツールを開発・保守しています。',
     ogAlt:
-      'Rain Zhang のポートフォリオカード。バンクーバー（BC州）のソフトウェアエンジニアで、Python・TypeScript・Rust・Next.js・React を使って Web システムを作っています。',
+      'バンクーバーのフルスタックエンジニア、Rain Zhang の名前の下に、WebAuthn 開発者向けプラットフォームと FIDO2 ソフトウェア認証器が並んでいます。',
   },
   nav: [
     {
