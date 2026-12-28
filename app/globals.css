@@ -337,6 +337,53 @@
   }
 }
 
+/* More contrast, for a reader who has asked their system for it and for no one
+   else. The palette is quiet on purpose — a field's border is 1.5:1 against
+   the page — and this is what makes that a choice the reader can undo: text
+   goes past 7:1 and every line that is drawn past 3:1, on either ground. The
+   hues stay where they are. The dark pair is one set of values written twice,
+   for the reason the palette above is. */
+@media screen and (prefers-contrast: more) {
+  :root {
+    --ink-2: #45423d;
+    --ink-3: #54514b;
+    --rule: #918c82;
+    --rule-strong: #78736a;
+    --sage: #46574a;
+    --sage-strong: #37453a;
+    --clay: #77443e;
+  }
+}
+
+@media screen and (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --ink-2: #c9c5bb;
+    --ink-3: #b3aea3;
+    --rule: #6f6b62;
+    --rule-strong: #87827a;
+    --sage: #a9bcad;
+    --sage-strong: #c0cfc3;
+    --clay: #dcaea7;
+  }
+}
+
+@media screen and (prefers-contrast: more) {
+  :root[data-theme='dark'] {
+    --ink-2: #c9c5bb;
+    --ink-3: #b3aea3;
+    --rule: #6f6b62;
+    --rule-strong: #87827a;
+    --sage: #a9bcad;
+    --sage-strong: #c0cfc3;
+    --clay: #dcaea7;
+  }
+
+  /* The edge of a project's sheet, which is otherwise only light. */
+  .work-sheet {
+    outline-color: var(--rule-strong);
+  }
+}
+
 html[data-locale='ja'] {
   --font-sans: var(--font-sans-jp);
   /* ー and the small kana belong to the character before them. Unless told, a

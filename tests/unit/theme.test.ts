@@ -207,3 +207,53 @@ describe('the dark palette in app/globals.css', () => {
     expect(css).toContain("@media screen {\n  :root[data-theme='dark']");
   });
 });
+
+/**
+ * A reader can ask their system for more contrast, and the quiet palette gives
+ * it to them. Measured, not listed: the point of the block is the ratios.
+ */
+describe('the palette for a reader who asked for more contrast', () => {
+  const css = readFileSync(resolve(__dirname, '../../app/globals.css'), 'utf8');
+  const MORE = '@media screen and (prefers-contrast: more)';
+
+  function values(selector: string, from = 0): Record<string, string> {
+    const start = css.indexOf(selector + ' {', from);
+    expect(start, `${selector} is missing`).toBeGreaterThan(-1);
+    const body = css.slice(css.indexOf('{', start) + 1, css.indexOf('}', start));
+    return Object.fromEntries(
+      [...body.matchAll(/(--[\w-]+):\s*(#[0-9a-f]{6});/g)].map((match) => [match[1], match[2]])
+    );
+  }
+
+  const luminance = (hex: string) =>
+    [1, 3, 5]
+      .map((at) => parseInt(hex.slice(at, at + 2), 16) / 255)
+      .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+      .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+  const contrast = (a: string, b: string) => {
+    const [dim, bright] = [luminance(a), luminance(b)].sort((x, y) => x - y);
+    return (bright + 0.05) / (dim + 0.05);
+  };
+
+  const more = css.indexOf(MORE);
+  const grounds = {
+    light: [values(':root'), values(':root', more)],
+    dark: [values(":root[data-theme='dark']"), values(":root[data-theme='dark']", more)],
+  };
+
+  it.each(Object.entries(grounds))('takes text past 7:1 and lines past 3:1 on %s', (_, pair) => {
+    const [base, raised] = pair;
+
+    expect(Object.keys(raised).filter((name) => !(name in base))).toEqual([]);
+    for (const [name, value] of Object.entries(raised)) {
+      const least = name.startsWith('--rule') ? 3 : 7;
+      for (const ground of ['--paper', '--sheet']) {
+        expect(contrast(value, base[ground]), `${name} on ${ground}`).toBeGreaterThanOrEqual(least);
+      }
+    }
+  });
+
+  it('gives System and an explicit Dark the same values', () => {
+    expect(values(":root:not([data-theme='light'])", more)).toEqual(grounds.dark[1]);
+  });
+});
