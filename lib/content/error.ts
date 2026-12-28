@@ -24,7 +24,7 @@ export const errorCopy: Record<Locale, ErrorCopy> = {
   en: {
     label: 'Error',
     heading: 'This page failed to load.',
-    body: 'An error stopped it part-way. Try again, or go back to the home page.',
+    body: 'Something went wrong while it was loading. Try again, or go back to the home page.',
     retry: 'Try again',
     home: 'Back to ' + site.name,
   },
