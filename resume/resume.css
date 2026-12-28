@@ -446,14 +446,18 @@ html[lang='ja'] {
  * Same skeleton and the same horizontal anchors as English — the columns, the
  * rules and the text edges are identical in both PDFs. What differs is the type
  * scale (Japanese sets a little smaller), its line pitches, and the family:
- * Japanese runs fall to Hiragino Sans, a macOS system face, whose W3/W4/W5
- * weights are what the shipped PDF embeds. Latin runs stay in Albert Sans.
+ * Japanese runs fall to Hiragino Sans, a macOS system face, in its W3/W4/W5
+ * weights, and to Noto Sans CJK JP where there is no Hiragino: every kana and
+ * kanji is one em wide in both, so the lines fall in the same places. Latin
+ * runs stay in Albert Sans.
  *
  * Offsets live in resume/solve.mjs's sibling block below and are solved the
  * same way, against the Japanese PDF's own baselines.
  */
 html[lang='ja'] body {
-  font-family: 'Albert Sans', 'Hiragino Sans', sans-serif;
+  font-family: 'Albert Sans', 'Hiragino Sans', 'Noto Sans CJK JP', sans-serif;
+  /* An opening bracket that starts a line loses the blank half it carries. */
+  text-spacing-trim: trim-start;
 }
 
 html[lang='ja'] .tagline {

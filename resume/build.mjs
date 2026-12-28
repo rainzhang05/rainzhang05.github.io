@@ -12,8 +12,9 @@
  *   node resume/build.mjs en --out /tmp/check.pdf
  *
  * Albert Sans is inlined from app/fonts as a data URI, so the print needs no
- * server and no network. Japanese falls to Hiragino Sans, which is a macOS
- * system font: regenerate on a Mac, the way the originals were made.
+ * server and no network. Japanese is meant for Hiragino Sans, a macOS system
+ * font, so print it on a Mac, the way the originals were made. Anywhere else it
+ * is set in Noto Sans CJK JP, which has to be installed.
  */
 import { chromium } from 'playwright';
 import { createHash } from 'node:crypto';

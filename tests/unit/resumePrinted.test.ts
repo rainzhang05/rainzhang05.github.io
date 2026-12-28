@@ -8,7 +8,8 @@ import { describe, expect, it } from 'vitest';
  * records what it printed from and what it wrote in resume/printed.json. This
  * recomputes both with the same recipe as resume/build.mjs, so rewording the
  * source without reprinting, or replacing a PDF by hand, fails here. Printing
- * itself needs macOS and Hiragino Sans, so it cannot happen in a test.
+ * itself needs a browser and, for the Japanese face, a Mac, so it is not done in
+ * a test.
  */
 
 const read = (file: string) => readFileSync(resolve(process.cwd(), file));

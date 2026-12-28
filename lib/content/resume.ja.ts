@@ -15,11 +15,11 @@ export const resumeJa: ResumeCopy = {
   meta: {
     title: '履歴書 — Rain Zhang',
     description:
-      'バンクーバーでコンピュータサイエンスを学ぶフルスタックデベロッパー、Rain Zhang の履歴書です。このページで読めるほか、PDF もダウンロードできます。',
+      'バンクーバーでコンピュータサイエンスを学ぶフルスタックエンジニア、Rain Zhang の履歴書です。このページで読めるほか、PDF もダウンロードできます。',
   },
-  tagline: 'フルスタックデベロッパー · サイモンフレーザー大学 · コンピュータサイエンス学士',
+  tagline: 'フルスタックエンジニア · サイモンフレーザー大学',
   contact: [
-    [{ text: 'バンクーバー、BC州、カナダ' }],
+    [{ text: 'カナダ・バンクーバー' }],
     [
       { text: '+1 (236) 333-7191', href: 'tel:+12363337191' },
       { text: 'rainzhang.zty@gmail.com', href: 'mailto:rainzhang.zty@gmail.com' },
@@ -38,41 +38,41 @@ export const resumeJa: ResumeCopy = {
   download: 'PDF をダウンロード',
   headings: {
     experience: '経歴',
-    projects: '主な制作物',
-    skills: '技術',
+    projects: '制作物',
+    skills: 'スキル',
     education: '学歴',
   },
   experience: [
     {
       id: 'resume-mnt',
       title: 'ソフトウェア・IT システム担当',
-      meta: [{ text: 'MNT Realty' }, { text: 'バンクーバー、BC州、カナダ' }],
+      meta: [{ text: 'MNT Realty' }, { text: 'カナダ・バンクーバー' }],
       dates: '2026年8月 – 11月',
       bullets: [
-        '不動産・ストラータ管理会社の社内システムを担当し、要件の整理と設計からホスティング、デプロイ、保守までを行いました。',
-        'MNT Realty のプラットフォームを一から作り直し、公開ウェブサイト・居住者向けオーナーポータル・社内向け管理コンソールの3つのサイトを1つのアプリケーションにまとめました。',
-        '事務所で使う別々のツールを一つにまとめる社内プラットフォーム「MNT Control Center」を、Next.js・Node.js・PostgreSQL で設計・開発しました。',
-        'Microsoft Entra ID・Graph API・OAuth 2.0 を使い、組織アカウントでのサインインと権限管理を整えました。',
-        '繰り返しの事務作業を自動化する仕組みを作りました。受信メールの振り分け、所有者情報の照会、社内文書をもとに社員の質問へ答える社内アシスタントなどです。',
+        '不動産・マンション管理会社の社内システムを担当し、要件の整理と設計から、ホスティングと保守までを行いました。',
+        'MNT Realty のプラットフォームの再構築を企画し、公開ウェブサイト、居住者向けポータル、スタッフ向け管理コンソールを1つのアプリケーションにまとめました。',
+        '別々の業務ツールを一か所にまとめる社内プラットフォーム「MNT Control Center」を、Next.js・Node.js・PostgreSQL で設計・開発しました。',
+        'Microsoft Entra ID・Graph API・OAuth 2.0 を使い、組織アカウントでのサインインと、役割に応じたアクセス権限を設定しました。',
+        '受信メールの振り分け、所有者情報の照会、社内文書をもとにしたスタッフへの回答など、定型的な事務作業を自動化しました。',
       ],
     },
     {
       id: 'resume-feitian',
       title: 'フルスタックエンジニア（インターン）',
-      meta: [{ text: '飛天（FEITIAN Technologies）' }, { text: '国際部' }, { text: '北京、中国' }],
+      meta: [{ text: 'FEITIAN Technologies' }, { text: '国際部' }, { text: '中国・北京' }],
       dates: '2025年9月 – 12月',
       bullets: [
-        '耐量子計算機暗号（PQC）対応の FIDO2 に向けて、公開用の WebAuthn 開発者向けプラットフォーム、Rust によるソフトウェアセキュリティキー、顧客向けデモサイトの3つを開発から運用まで担当しました。',
-        'Rust で CTAP2 認証器を実装し、Linux 上で仮想 USB セキュリティキーとして見えるようにしました。ハードウェアが完成する前から ML-DSA の資格情報を試せます。',
-        'Linux サーバーと Google Cloud Run 上に Docker でデプロイし、テスト・ビルド・FIDO メタデータの日次更新を GitHub Actions で自動化しました。',
-        '社内のハードウェアエンジニアやセキュリティエンジニアと相談しながら実機に合う形に仕上げ、インターン終了後も3つとも保守を続けています。',
+        'FIDO2 の耐量子計算機暗号（PQC）対応に向けて、WebAuthn 開発者向けプラットフォーム、Rust で実装したソフトウェア認証器、顧客向けデモサイトの企画・開発・運用を担当しました。',
+        'Rust で CTAP2.1 認証器を実装しました。Linux から仮想 USB セキュリティキーとして認識されるため、ハードウェアの完成前からブラウザで ML-DSA を試せました。',
+        'Docker を使い、Linux サーバーと Google Cloud Run にデプロイしました。テスト、ビルド、FIDO メタデータの毎日の更新は GitHub Actions で実行しています。',
+        'ハードウェアとセキュリティのエンジニアと相談し、ツールの動作を実機に合わせました。インターン終了後も、開発者向けプラットフォームと認証器を保守しています。',
       ],
     },
   ],
   projects: [
     {
       id: 'resume-mnt-platform',
-      title: 'MNT Realty Platform（不動産管理プラットフォーム）',
+      title: 'MNT Realty プラットフォーム',
       meta: [
         { text: 'Next.js' },
         { text: 'TypeScript' },
@@ -82,9 +82,9 @@ export const resumeJa: ResumeCopy = {
       ],
       dates: '2026年8月 – 11月',
       bullets: [
-        '公開ウェブサイト、居住者向けのオーナーポータル、社内向けの管理コンソールという3つのサイトを、3つのサブドメイン・1つのビルドで作りました。',
-        'ホスト名でサイトを振り分け、サイトごとに独自のレイアウトとセッション Cookie を持ちます。読み書きはすべて1つのデータストアのインターフェースを通ります。',
-        'ナビゲーション、ページのガード、ファイル配信はすべて同じ表を読み、権限外のセクションは「禁止」ではなく「存在しない」として扱います。',
+        '公開ウェブサイト、居住者向けポータル、スタッフ向け管理コンソールを、サブドメインで分けた1つのアプリケーションとして作りました。',
+        'ホスト名でサイトを振り分け、レイアウトとセッション Cookie もサイトごとに分けました。読み書きはすべて1つのデータストアのインターフェースを通ります。',
+        'ナビゲーション、ページのアクセス制御、ファイルの配信がすべて同じ権限表を参照し、ほかの役割の権限は見えないようにしています。',
       ],
     },
     {
@@ -103,16 +103,16 @@ export const resumeJa: ResumeCopy = {
       ],
       dates: '2025年9月 – 現在',
       bullets: [
-        'FIDO2 を使って開発する人のための公開ツール。PQC に対応したツールが手元になかったため自作しました。実機または仮想の認証器で登録・サインインし、返ってきたデータを読み解き、FIDO Alliance のメタデータを調べられます。',
-        'Yubico の python-fido2 に手を入れ、liboqs 経由で ML-DSA-44・-65・-87 を追加しました。従来のアルゴリズムもそのまま使えます。',
-        'サーバー側の約120のテストファイルに加え、フロントエンドと PQC のテストが CI で動きます。日次の GitHub Action がメタデータを再検証しています。',
+        'FIDO2 を扱う開発者のための公開ツールです。既存のツールでは PQC の認証情報を表示できなかったため、自分で作りました。実機または仮想の認証器での登録とサインイン、レスポンスのデコード、FIDO Alliance のメタデータの検索ができます。',
+        'Yubico の python-fido2 をフォークし、liboqs で ML-DSA-44/65/87 を追加しました。従来のアルゴリズムもそのまま使えます。',
+        'CI では、サーバー側の約120のテストファイルに加えて、フロントエンドと PQC のテストを実行しています。メタデータは GitHub Actions が毎日検証し直します。',
       ],
     },
   ],
   skills: [
     {
       id: 'languages',
-      label: '言語',
+      label: 'プログラミング言語',
       items: 'Python, TypeScript, JavaScript, Rust, C, C++, Java',
     },
     {
@@ -122,14 +122,14 @@ export const resumeJa: ResumeCopy = {
     },
     {
       id: 'data',
-      label: '基盤・ツール',
+      label: 'データ・クラウド',
       items: 'PostgreSQL, Docker, Google Cloud, Vercel, GitHub Actions, Git, Linux',
     },
     {
       id: 'security',
-      label: '認証・セキュリティ',
+      label: 'セキュリティ',
       items:
-        'WebAuthn / FIDO2, CTAP2.1, OAuth 2.0, Microsoft Entra ID, 耐量子計算機暗号（ML-DSA, liboqs）',
+        'WebAuthn, FIDO2, CTAP2.1, OAuth 2.0, Microsoft Entra ID, 耐量子計算機暗号（ML-DSA, liboqs）',
     },
     {
       id: 'testing',
@@ -139,11 +139,13 @@ export const resumeJa: ResumeCopy = {
   ],
   education: {
     school: 'サイモンフレーザー大学',
-    lines: ['コンピュータサイエンス学士', 'バンクーバー、BC州、カナダ'],
+    lines: ['コンピュータサイエンス専攻', 'カナダ・バンクーバー'],
     notes: [
-      '2023年9月 – 2027年12月卒業見込み',
-      'CGPA 3.44 / 4.33',
-      '2024年秋学期と2025年夏学期に Dean’s Honour Roll',
+      '2023年9月入学（学士課程）',
+      '2027年12月卒業見込み',
+      '累積 GPA 3.44 / 4.33',
+      '成績優秀者（Dean’s Honour Roll）',
+      '2024年秋学期、2025年夏学期',
     ],
   },
 };
