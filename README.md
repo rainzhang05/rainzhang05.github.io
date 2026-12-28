@@ -17,15 +17,16 @@ As a university student actively seeking internship opportunities and profession
 Two pages, each in two languages:
 
 - `/` and `/ja` — one scrolling page:
-  intro → Experience → Projects → Background → Contact.
+  intro → Projects → Experience → Background → Contact. The projects lead, each with
+  its picture showing.
 - `/resume` and `/ja/resume` — my resume, readable in the page, with the PDF a
   download away.
 
-It is built on a small design system of my own: one typeface, one accent, no
-borders or shadows, on ivory paper or — for a reader who prefers it — the same
-palette on charcoal. There are two interactions: rows that open in place, and a
-section dock down the left edge. My resume and cover letter use the same
-system, so everything a recruiter sees from me comes from one hand.
+It is built on a small design system of my own: one typeface and one accent, on
+ivory paper or — for a reader who prefers it — the same palette on charcoal.
+There are two interactions: details that open in place, and a section dock down
+the left edge. My resume and cover letter use the same system, so everything a
+recruiter sees from me comes from one hand.
 
 ## Technologies Used
 
