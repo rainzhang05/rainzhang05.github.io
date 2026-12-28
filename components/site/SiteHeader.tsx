@@ -9,15 +9,19 @@ import { localeHome, type Locale } from '@/lib/site';
 import type { Copy, NavLink } from '@/lib/types';
 
 /**
- * Static header: never sticky, no background, no border. Under 768px the
+ * Static header: never sticky, no background, no border. It stands on the
+ * page's two lines like everything under it: the wordmark in the label column,
+ * the links on the content line, and at the far end the two switches, which
+ * are about how the page is read and not where to go in it. Under 768px the
  * links and the language switch move into a full-page sheet. A link to another
  * route goes through next/link so that route is prefetched.
  *
+ * The full row needs about 830px to stand on both lines. Between 768 and there
+ * the wordmark's column gives way, down to the wordmark itself, so the links
+ * start a little short of the content line and nothing in the row ever wraps.
+ *
  * The theme switch stays in the top-right corner at every width — last in the
- * row on a wide screen, and beside the menu button on a narrow one. It is why
- * the sheet takes over at 768 rather than 640: at 640 the links and the
- * language switch already fill all but 15px of the row, and the full row needs
- * about 740.
+ * row on a wide screen, and beside the menu button on a narrow one.
  *
  * `homeHref` is what an in-page hash hangs off. It is empty on the home page,
  * where "#work" means this page, and the home page's address anywhere else.
@@ -112,7 +116,7 @@ export function SiteHeader({
   }, [open]);
 
   const wordmarkClass =
-    'no-copy text-body-14 font-medium tracking-heading text-ink no-underline transition-colors duration-fast ease-out hover:text-ink-2 hover:no-underline';
+    'no-copy hit-y rounded-sm text-body-14 font-medium tracking-heading text-ink no-underline transition-colors duration-fast ease-out hover:text-ink-2 hover:no-underline';
 
   const wordmark = (onClick?: () => void) =>
     homeHref ? (
@@ -151,19 +155,23 @@ export function SiteHeader({
 
   return (
     <>
-      <header className="enter-fade flex items-center justify-between gap-6 pt-header">
-        {wordmark()}
+      <header className="enter-fade flex items-center gap-x-lines pt-header">
+        <div className="mr-auto flex min-w-max md:mr-0 md:w-label">{wordmark()}</div>
 
-        <div className="flex items-center gap-4 md:gap-7">
-          <div className="hidden items-center gap-7 md:flex">
-            <nav aria-label={navigationLabels.primary} className="flex gap-7">
-              {links.map((link) =>
-                navLink(
-                  link,
-                  'no-copy text-body-14 text-ink-2 no-underline transition-colors duration-fast ease-out hover:text-ink hover:no-underline aria-[current]:text-ink'
-                )
-              )}
-            </nav>
+        <nav
+          aria-label={navigationLabels.primary}
+          className="hidden flex-none gap-5 whitespace-nowrap md:flex lg:gap-7 print:hidden"
+        >
+          {links.map((link) =>
+            navLink(
+              link,
+              'no-copy hit-y rounded-sm text-body-14 text-ink-2 no-underline transition-colors duration-fast ease-out hover:text-ink hover:no-underline aria-[current]:text-ink'
+            )
+          )}
+        </nav>
+
+        <div className="flex flex-none items-center gap-4 md:ml-auto">
+          <div className="hidden md:block print:hidden">
             <LocaleSwitch current={locale} label={navigationLabels.language} hrefs={localeHrefs} />
           </div>
 
