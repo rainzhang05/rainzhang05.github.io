@@ -5,6 +5,9 @@ interface TextLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   href: string;
   tone?: 'accent' | 'ink';
   external?: boolean;
+  /** The outbound glyph on an external link. A line of several addresses reads
+   *  better without one after each; it still opens in a new tab. */
+  arrow?: boolean;
   children: ReactNode;
 }
 
@@ -23,6 +26,7 @@ export function TextLink({
   href,
   tone = 'accent',
   external,
+  arrow = true,
   children,
   className = '',
   ...rest
@@ -38,14 +42,14 @@ export function TextLink({
       target={external ? '_blank' : undefined}
       rel={external ? 'noreferrer' : undefined}
       className={
-        'inline-flex items-center gap-0.5 underline decoration-transparent decoration-1 underline-offset-2 transition-colors duration-fast ease-out hover:decoration-1 hover:underline-offset-2 ' +
+        'inline-flex items-center gap-0.5 rounded-sm underline decoration-transparent decoration-1 underline-offset-2 transition-colors duration-fast ease-out hover:decoration-1 hover:underline-offset-2 ' +
         colour +
         (className ? ' ' + className : '')
       }
       {...rest}
     >
       <span>{children}</span>
-      {external ? <Icon name="arrow-up-right" size={14} /> : null}
+      {external && arrow ? <Icon name="arrow-up-right" size={14} /> : null}
     </a>
   );
 }

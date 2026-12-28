@@ -25,6 +25,17 @@ describe('TextLink', () => {
     expect(container.querySelector('svg')).toBeInTheDocument();
   });
 
+  it('can leave the glyph off, and still opens in a new tab', () => {
+    const { container } = render(
+      <TextLink href="https://example.com" external arrow={false}>
+        Example
+      </TextLink>
+    );
+
+    expect(screen.getByRole('link', { name: 'Example' })).toHaveAttribute('target', '_blank');
+    expect(container.querySelector('svg')).toBeNull();
+  });
+
   it('can drop to the quiet ink tone', () => {
     render(
       <TextLink href="#x" tone="ink">
