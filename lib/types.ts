@@ -41,13 +41,26 @@ export interface ProjectSection {
 }
 
 /**
- * A project screenshot. No dimensions: it is drawn with `fill` inside a frame
- * of a fixed ratio (see WorkSection), so nothing ever read them — and the
- * figures that were here matched none of the files.
+ * A project screenshot. No dimensions: it is drawn with `fill` on a sheet of a
+ * fixed ratio (see ProjectTile), so nothing ever read them — and the figures
+ * that were here matched none of the files.
  */
 export interface ProjectImage {
   src: string;
   alt: string;
+  /**
+   * How much larger than the others to draw it. A sheet shows a whole window at
+   * a quarter of its size, and a product that is all small type is a grey field
+   * there; closer in, less of it shows and it can be read. Pick a number that
+   * puts the sheet's edges between two things and through neither.
+   */
+  scale?: number;
+}
+
+/** One step of a drawn project: what the part is, and a word on what it does. */
+export interface DiagramStep {
+  part: string;
+  note: string;
 }
 
 export interface Project {
@@ -61,9 +74,11 @@ export interface Project {
   primary: TechName[];
   sections: ProjectSection[];
   image?: ProjectImage;
+  /** In place of a screenshot, where there is nothing to photograph. The last step is the project. */
+  diagram?: DiagramStep[];
   stack: TechName[];
   status: string;
-  /** Live site and repository, at the end of the collapsed row. */
+  /** Live site and repository, beside the row's toggle. */
   links: { label: string; href: string }[];
 }
 

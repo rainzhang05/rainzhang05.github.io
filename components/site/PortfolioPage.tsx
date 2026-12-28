@@ -11,6 +11,7 @@ import { WorkSection } from '@/components/site/WorkSection';
 import { BackgroundSection } from '@/components/site/BackgroundSection';
 import { ContactSection } from '@/components/site/ContactSection';
 import { Toast } from '@/components/ui/Toast';
+import { panelDistanceAt, panelTokens } from '@/lib/panelMotion';
 import { sectionLinks } from '@/lib/sectionLinks';
 import { prefersReducedMotion } from '@/lib/reducedMotion';
 import { resumePage, site, type Locale } from '@/lib/site';
@@ -22,8 +23,11 @@ const HOLD_LIMIT_MS = 2000;
 /** How long the copy confirmation stays up. */
 const TOAST_MS = 2200;
 
-/** The air left above a project a "Related work" button has scrolled to. */
+/** The air left above a project the page has scrolled to. */
 const REVEAL_OFFSET = 24;
+
+/** How far down the screen a project's details may start when its picture opens them. */
+const DETAILS_AT = 0.5;
 
 /** Long enough for the opened row to be committed and laid out before the scroll is aimed. */
 const REVEAL_DELAY_MS = 60;
@@ -57,7 +61,7 @@ export function PortfolioPage({ copy, locale }: { copy: Copy; locale: Locale }) 
   /**
    * Scroll anchoring, switched off for as long as a panel takes to close.
    *
-   * holdBelow and revealProject both correct the scroll for a panel closing
+   * follow and revealProject both correct the scroll for a panel closing
    * above a row. A browser that anchors — Chrome, Firefox and WebKit — may
    * also move the page to keep what is on screen still while that panel
    * shrinks, and the two corrections add: the row is off by however much the
@@ -95,63 +99,106 @@ export function PortfolioPage({ copy, locale }: { copy: Copy; locale: Locale }) 
   /**
    * Opening a row closes the one already open in its list, and when that one
    * sits above, its panel collapsing drags the row just clicked up the page —
-   * over 900px for a selected-work panel, clean off the top of the screen and
-   * out of reach. So while the panel above closes, the page gives back exactly
-   * the height it loses, frame by frame, and the row stays under the pointer
-   * that opened it. The browser's own scroll anchoring cannot do this: it
-   * anchors to the closing panel's content, which never moves. Nor can it be
-   * left on: while that panel is above the screen it gives the height back as
-   * well, and the row would slide down by both, so the hold suspends it.
+   * over 900px for a project's panel on a phone, clean off the top of the
+   * screen and out of reach. So while the panel above closes, the page gives
+   * back exactly the height it loses, frame by frame, and the row stays under
+   * the pointer that opened it. The browser's own scroll anchoring cannot do
+   * this: it anchors to the closing panel's content, which never moves. Nor can
+   * it be left on: while that panel is above the screen it gives the height
+   * back as well, and the row would slide down by both, so this suspends it.
    *
    * The compensation is the panel's change in height, never the row's change
    * in position, so a reader who scrolls at the same time is not fought. And it
-   * is kept as a running balance — what the panel has lost against what the
-   * page has actually given back — because Safari and Firefox round each
-   * scroll to the pixel grid, and forty frames of dropped fractions left the
-   * row 20px from where it was clicked.
+   * is kept as a running balance — what the page owes against how far it has
+   * actually gone — because Safari and Firefox round each scroll to the pixel
+   * grid, and forty frames of dropped fractions left the row 20px from where it
+   * was clicked.
+   *
+   * `lead` is how far the row is meant to rise on the way, for a press that
+   * asks to be shown something. It goes up along the panels' own motion, in the
+   * same balance, so there is only ever one thing scrolling the page. The next
+   * press, whatever it is, has its own idea of where the page should be: an
+   * earlier one still gliding stops where it has got to, and only goes on
+   * giving back what its closing panel loses.
    */
-  const holdBelow = useCallback(
-    (closingId: string, id: string) => {
-      const panel = document.getElementById('panel-' + closingId);
+  const latest = useRef(0);
+
+  const follow = useCallback(
+    (id: string, closingId: string | null, lead: number) => {
+      const press = ++latest.current;
       const row = document.getElementById('row-' + id);
-      if (!panel || !row) return;
-      if (!(panel.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+      if (!row) return;
+      const other = closingId === null ? null : document.getElementById('panel-' + closingId);
+      const above =
+        other && other.getBoundingClientRect().top < row.getBoundingClientRect().top ? other : null;
+      if (!above && lead <= 0) return;
       suspendAnchoring();
 
-      const from = panel.getBoundingClientRect().height;
-      let given = 0;
-      const until = performance.now() + HOLD_LIMIT_MS;
-      const hold = () => {
-        // Reopened before it finished: the hold has nothing left to give back.
-        if (panel.dataset.open === 'true') return;
-        const height = panel.getBoundingClientRect().height;
-        const owed = from - height - given;
-        if (owed > 0) {
+      const tokens = prefersReducedMotion() ? null : panelTokens(document.documentElement);
+      const from = above?.getBoundingClientRect().height ?? 0;
+      const start = performance.now();
+      let gone = 0;
+      let led = 0;
+      const step = () => {
+        // Reopened before it finished: there is nothing left to give back. Nor
+        // is there on a page that has been replaced.
+        if (above?.dataset.open === 'true' || !row.isConnected) return;
+        const ms = performance.now() - start;
+        const height = above?.getBoundingClientRect().height ?? 0;
+        const leading = press === latest.current && led < lead;
+        if (leading) led = tokens ? panelDistanceAt(lead, ms, tokens.speed, tokens.settleMs) : lead;
+        const due = led - (from - height) - gone;
+        if (due !== 0) {
           const before = window.scrollY;
-          window.scrollBy({ top: -owed, behavior: 'instant' });
-          given += before - window.scrollY;
+          window.scrollBy({ top: due, behavior: 'instant' });
+          gone += window.scrollY - before;
         }
-        if (height > 0 && performance.now() < until) requestAnimationFrame(hold);
+        if ((height > 0 || leading) && ms < HOLD_LIMIT_MS) requestAnimationFrame(step);
       };
-      requestAnimationFrame(hold);
+      requestAnimationFrame(step);
     },
     [suspendAnchoring]
   );
 
   const toggleExperience = useCallback(
     (id: string) => {
-      if (openExperience !== null && openExperience !== id) holdBelow(openExperience, id);
+      if (openExperience !== id) follow(id, openExperience, 0);
       setOpenExperience(openExperience === id ? null : id);
     },
-    [openExperience, holdBelow]
+    [openExperience, follow]
   );
 
   const toggleProject = useCallback(
     (id: string) => {
-      if (openProject !== null && openProject !== id) holdBelow(openProject, id);
+      if (openProject !== id) follow(id, openProject, 0);
       setOpenProject(openProject === id ? null : id);
     },
-    [openProject, holdBelow]
+    [openProject, follow]
+  );
+
+  /**
+   * A project opened from its picture. The toggle sits right above what it
+   * opens; the picture is a screenful away from it, so on a laptop as on a
+   * phone the details unfolded below the fold and the press looked as though it
+   * had done nothing. So the page rises until they start half-way down the
+   * screen — less, if that would take the project's own title off the top of
+   * it, and not at all if they already do.
+   */
+  const showProject = useCallback(
+    (id: string) => {
+      const title = document.getElementById('title-' + id);
+      const panel = document.getElementById('panel-' + id);
+      if (openProject === id || !title || !panel) return toggleProject(id);
+
+      const details = panel.getBoundingClientRect().top;
+      const lead = Math.min(
+        details - document.documentElement.clientHeight * DETAILS_AT,
+        title.getBoundingClientRect().top - REVEAL_OFFSET
+      );
+      follow(id, openProject, Math.max(0, lead));
+      setOpenProject(id);
+    },
+    [openProject, toggleProject, follow]
   );
 
   /**
@@ -180,7 +227,7 @@ export function PortfolioPage({ copy, locale }: { copy: Copy; locale: Locale }) 
       const isAbove = (panel: HTMLElement | null, row: HTMLElement | null) =>
         panel !== null &&
         row !== null &&
-        (panel.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+        panel.getBoundingClientRect().top < row.getBoundingClientRect().top;
 
       // Before the close begins, not once it is under way.
       if (
@@ -287,7 +334,12 @@ export function PortfolioPage({ copy, locale }: { copy: Copy; locale: Locale }) 
             copied={toast !== null}
             onCopyEmail={copyEmail}
           />
-          <WorkSection copy={copy} openId={openProject} onToggle={toggleProject} />
+          <WorkSection
+            copy={copy}
+            openId={openProject}
+            onToggle={toggleProject}
+            onShow={showProject}
+          />
           <ExperienceSection
             copy={copy}
             openId={openExperience}

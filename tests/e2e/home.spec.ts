@@ -7,7 +7,7 @@ test.describe("home", () => {
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator("h1")).toContainText("Hello, I’m Rain Zhang");
 
-    for (const id of ["experience", "work", "background", "contact"]) {
+    for (const id of ["work", "experience", "background", "contact"]) {
       await expect(page.locator(`section#${id}`)).toBeVisible();
     }
   });
@@ -45,8 +45,8 @@ test.describe("home", () => {
 
     await expect(page.locator("#panel-exp-mnt")).toBeVisible();
     await expect(page.locator("#panel-work-webauthn")).toBeVisible();
-    // The screenshot is the panel's first image; the rest are technology marks.
-    await expect(page.locator("#panel-work-webauthn img").first()).toBeVisible();
+    // The picture was never behind anything.
+    await expect(page.locator("#row-work-webauthn .work-tile img")).toBeVisible();
 
     await expect(page.locator("#button-exp-mnt")).toBeHidden();
     await expect(page.getByRole("radiogroup", { name: "Theme" })).toBeHidden();

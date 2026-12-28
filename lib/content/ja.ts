@@ -213,38 +213,6 @@ export const ja: Copy = {
       links: [],
     },
     {
-      id: 'work-authenticator',
-      dates: '2025年10月 – 現在',
-      title: 'FIDO2 ソフトウェア認証器',
-      maintained: true,
-      summary:
-        'ソフトウェアで動く CTAP2 セキュリティキー。Linux が USB 機器として見せるため、ハードウェアなしで耐量子計算機暗号の資格情報を試せます。',
-      primary: ['Rust', 'Linux'],
-      sections: [
-        {
-          label: '概要',
-          text: 'ソフトウェアで FIDO2 セキュリティキーとして動く Rust のワークスペースです。社内のエンジニアや取引先が、ハードウェアが揃う前から ML-DSA の資格情報を使うソフトウェアを開発・テストできるように作りました。自分のリポジトリから始まり、現在は FeitianTech の GitHub に移って、引き続き自分が保守しています。',
-        },
-        {
-          label: '仕組み',
-          text: '認証器の中核は、Trussed フレームワークと littlefs2 のストレージの上に CTAP2.1 を実装しています。資格情報の管理、PIN/UV プロトコル1と2、リセットに対応しています。ランナーが Linux の uhid で仮想 USB HID デバイスを作り、CTAPHID プロトコルでやり取りするため、Chrome・Firefox・libfido2 からは普通のセキュリティキーとして扱われます。ES256 と ML-DSA-44・-65・-87 に対応し、attach・detach・status・reset・pin を備えた小さなコマンドラインツール（バックグラウンドでの常駐も可能）が付いています。',
-        },
-        {
-          label: '技術的な課題',
-          text: 'ブラウザはプロトコルに厳密に従う機器しか受け付けないため、Chrome や Firefox で使えるようになるまで、HID 転送と CTAP のステートマシンを正確に作る必要がありました。CTAP と COSE の構造は従来の鍵を前提に作られていて、耐量子計算機暗号の鍵はそのままでは収まりません。最初の版は C の FFI 経由で liboqs を呼んでいましたが、のちに純 Rust の fips204 クレートに移し、秘密鍵は破棄時にゼロで消去しています。',
-        },
-      ],
-      stack: ['Rust', 'Linux UHID', 'Trussed', 'littlefs2', 'CTAP2.1', 'fips204', 'liboqs', 'clap'],
-      status:
-        'Linux 上で動作し、開発者向けプラットフォームと合わせて使われています。現在も開発を続けており、CI では rustfmt・clippy・テストを実行しています。',
-      links: [
-        {
-          label: 'リポジトリ',
-          href: 'https://github.com/feitiantech/fidosoftwareauthenticator',
-        },
-      ],
-    },
-    {
       id: 'work-webauthn',
       dates: '2025年9月 – 現在',
       title: 'WebAuthn 開発者向けプラットフォーム',
@@ -268,7 +236,8 @@ export const ja: Copy = {
       ],
       image: {
         src: '/projects/webauthn-platform.webp',
-        alt: 'WebAuthn 開発者向けプラットフォームの「Advanced Authentication」タブ。登録の設定項目と、credential 作成オプションを編集する JSON エディター',
+        alt: 'WebAuthn 開発者向けプラットフォームの「Advanced Authentication」タブと、登録の設定項目',
+        scale: 1.765,
       },
       stack: [
         'Python',
@@ -293,6 +262,43 @@ export const ja: Copy = {
         {
           label: 'リポジトリ',
           href: 'https://github.com/feitiantech/postquantum-webauthn-platform',
+        },
+      ],
+    },
+    {
+      id: 'work-authenticator',
+      dates: '2025年10月 – 現在',
+      title: 'FIDO2 ソフトウェア認証器',
+      maintained: true,
+      summary:
+        'ソフトウェアだけで動く CTAP2.1 セキュリティキーです。Linux から USB デバイスとして認識されるため、実機がなくても、耐量子計算機暗号の認証情報をブラウザで試せます。',
+      primary: ['Rust', 'Linux'],
+      sections: [
+        {
+          label: '概要',
+          text: 'Rust で書いた、ソフトウェア版の FIDO2 セキュリティキーです。FEITIAN のエンジニアやパートナーが、ハードウェアの完成を待たずに、ML-DSA の認証情報を使うソフトウェアを開発・テストできるように作りました。最初は個人のリポジトリで開発し、その後 FEITIAN の GitHub に移して、現在も保守しています。',
+        },
+        {
+          label: '仕組み',
+          text: '中核部分では、Trussed フレームワークと littlefs2 のストレージを使い、CTAP2.1（認証情報の管理、PIN/UV プロトコル1と2、リセット）を実装しています。これを動かすプログラムが Linux の uhid で仮想 USB HID デバイスを作り、CTAPHID プロトコルで通信するため、Chrome・Firefox・libfido2 からは通常のセキュリティキーとして扱われます。ES256 と ML-DSA-44/65/87 に対応しています。小さなコマンドラインツールが付属し、バックグラウンドでも動かせます。',
+        },
+        {
+          label: '技術的な課題',
+          text: 'ブラウザはプロトコルに厳密に従うデバイスしか受け付けないため、Chrome や Firefox で使えるようにするには、HID 通信と CTAP のステートマシンを正確に実装する必要がありました。また、CTAP と COSE の構造は従来の鍵を前提に設計されており、耐量子計算機暗号の鍵はそのままでは収まりません。最初の版では C の FFI で liboqs を呼び出していましたが、その後、Rust で書かれた fips204 クレートに移行しました。秘密鍵は、破棄するときにゼロで上書きします。',
+        },
+      ],
+      diagram: [
+        { part: 'Chrome・Firefox・libfido2', note: '通常のセキュリティキーとして認識' },
+        { part: '仮想 USB デバイス', note: 'Linux の uhid と CTAPHID' },
+        { part: '認証器の本体', note: 'CTAP2.1 と ML-DSA を Rust で実装' },
+      ],
+      stack: ['Rust', 'Linux UHID', 'Trussed', 'littlefs2', 'CTAP2.1', 'fips204', 'liboqs', 'clap'],
+      status:
+        'Linux で動作し、開発者向けプラットフォームとあわせて使われています。現在も開発を続けており、CI では rustfmt、clippy、テストを実行しています。',
+      links: [
+        {
+          label: 'リポジトリ',
+          href: 'https://github.com/feitiantech/fidosoftwareauthenticator',
         },
       ],
     },
@@ -347,6 +353,10 @@ export const ja: Copy = {
           text: '経歴と制作物の行はその場で開きます。ほかに、言語スイッチ、テーマの切り替え（システム・ライト・ダーク）、CSS だけで作った短い表示アニメーション、honeypot とタイムアウトを備えて Formspree に送信する問い合わせフォーム、メールアドレスをコピーするボタンがあります。JavaScript がなくてもページは表示され、リンクも使えます。アニメーションはすべて、閲覧者の「動きを減らす」設定に従います。',
         },
       ],
+      image: {
+        src: '/projects/portfolio.webp',
+        alt: 'rainzhang.me のトップページ。「Hello, I’m Rain Zhang.」という見出しと、制作物の一覧の始まり',
+      },
       stack: [
         'Next.js',
         'TypeScript',

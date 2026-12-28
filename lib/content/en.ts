@@ -213,38 +213,6 @@ export const en: Copy = {
       links: [],
     },
     {
-      id: 'work-authenticator',
-      dates: 'Oct 2025 – Present',
-      title: 'FIDO2 Software Authenticator',
-      maintained: true,
-      summary:
-        'A CTAP2 security key that runs in software. Linux presents it as a USB device, so browsers can test post-quantum credentials without real hardware.',
-      primary: ['Rust', 'Linux'],
-      sections: [
-        {
-          label: 'What it is',
-          text: 'A Rust workspace that works like a FIDO2 security key, but in software. FEITIAN’s engineers and partners needed to build and test software that uses ML-DSA credentials before the hardware was ready. It started in my own repository and has since moved to FEITIAN’s GitHub organization, where I still maintain it.',
-        },
-        {
-          label: 'How it works',
-          text: 'The authenticator core implements CTAP2.1 (credential management, PIN/UV protocols 1 and 2, and reset) on the Trussed framework with littlefs2 storage. A runner creates a virtual USB HID device through Linux uhid and uses the CTAPHID protocol, so Chrome, Firefox and libfido2 treat it as an ordinary security key. It supports ES256 and ML-DSA-44, -65 and -87, and comes with a small command-line tool (attach, detach, status, reset, pin) that can run in the background.',
-        },
-        {
-          label: 'Technical challenges',
-          text: 'Browsers only accept devices that follow the protocol closely, so the HID transport and the CTAP state machine had to be exact before Chrome or Firefox would use the key. CTAP and COSE structures were designed for classical keys, and post-quantum keys do not fit them easily. The first version called liboqs through a C FFI; it later moved to the pure-Rust fips204 crate, with secret keys zeroized when they are dropped.',
-        },
-      ],
-      stack: ['Rust', 'Linux UHID', 'Trussed', 'littlefs2', 'CTAP2.1', 'fips204', 'liboqs', 'clap'],
-      status:
-        'Works on Linux and is used alongside the developer platform. It is still in active development, and CI runs rustfmt, clippy and the test suite.',
-      links: [
-        {
-          label: 'Repository',
-          href: 'https://github.com/feitiantech/fidosoftwareauthenticator',
-        },
-      ],
-    },
-    {
       id: 'work-webauthn',
       dates: 'Sep 2025 – Present',
       title: 'WebAuthn Developer Platform',
@@ -268,7 +236,8 @@ export const en: Copy = {
       ],
       image: {
         src: '/projects/webauthn-platform.webp',
-        alt: 'The Advanced Authentication tab of the WebAuthn developer platform, with registration settings beside a JSON editor for the credential creation options',
+        alt: 'The Advanced Authentication tab of the WebAuthn developer platform, with the first of its registration settings',
+        scale: 1.765,
       },
       stack: [
         'Python',
@@ -293,6 +262,43 @@ export const en: Copy = {
         {
           label: 'Repository',
           href: 'https://github.com/feitiantech/postquantum-webauthn-platform',
+        },
+      ],
+    },
+    {
+      id: 'work-authenticator',
+      dates: 'Oct 2025 – Present',
+      title: 'FIDO2 Software Authenticator',
+      maintained: true,
+      summary:
+        'A CTAP2.1 security key that runs in software. Linux presents it as a USB device, so browsers can test post-quantum credentials without real hardware.',
+      primary: ['Rust', 'Linux'],
+      sections: [
+        {
+          label: 'What it is',
+          text: 'A FIDO2 security key in software, written in Rust. FEITIAN’s engineers and partners needed to build and test software that uses ML-DSA credentials before the hardware was ready. It started in my own repository and has since moved to FEITIAN’s GitHub organization, where I still maintain it.',
+        },
+        {
+          label: 'How it works',
+          text: 'The core implements CTAP2.1 (credential management, PIN/UV protocols 1 and 2, and reset) on the Trussed framework with littlefs2 storage. A runner creates a virtual USB HID device through Linux uhid and uses the CTAPHID protocol, so Chrome, Firefox, and libfido2 treat it as an ordinary security key. It supports ES256 and ML-DSA-44, -65, and -87, and comes with a small command-line tool that can run in the background.',
+        },
+        {
+          label: 'Technical challenges',
+          text: 'Browsers only accept devices that follow the protocol closely, so the HID transport and the CTAP state machine had to be exact before Chrome or Firefox would use the key. CTAP and COSE structures were designed for classical keys, and post-quantum keys do not fit them easily. The first version called liboqs through a C FFI. It later moved to the fips204 crate, which is written in Rust, and secret keys are zeroized when they are dropped.',
+        },
+      ],
+      diagram: [
+        { part: 'Chrome, Firefox, and libfido2', note: 'see an ordinary security key' },
+        { part: 'A virtual USB device', note: 'Linux uhid and CTAPHID' },
+        { part: 'The authenticator', note: 'CTAP2.1 and ML-DSA, in Rust' },
+      ],
+      stack: ['Rust', 'Linux UHID', 'Trussed', 'littlefs2', 'CTAP2.1', 'fips204', 'liboqs', 'clap'],
+      status:
+        'Works on Linux and is used alongside the developer platform. It is still in active development, and CI runs rustfmt, clippy, and the test suite.',
+      links: [
+        {
+          label: 'Repository',
+          href: 'https://github.com/feitiantech/fidosoftwareauthenticator',
         },
       ],
     },
@@ -347,6 +353,10 @@ export const en: Copy = {
           text: 'Experience and project rows expand in place. The site also has a language switch, a theme switch (System, Light and Dark), a short entrance animation in plain CSS, a contact form that sends through Formspree with a honeypot field and a request timeout, and a button that copies my email address. The pages still load and their links still work without JavaScript, and every animation follows the reader’s reduced-motion setting.',
         },
       ],
+      image: {
+        src: '/projects/portfolio.webp',
+        alt: 'The home page of rainzhang.me, with the headline Hello, I’m Rain Zhang and the start of the projects',
+      },
       stack: [
         'Next.js',
         'TypeScript',

@@ -87,6 +87,24 @@ describe('PortfolioPage', () => {
     expect(expanded(second.id)).toBe('true');
   });
 
+  it('opens a project from its picture, and closes it from there too', async () => {
+    const user = userEvent.setup();
+    render(<PortfolioPage copy={en} locale="en" />);
+    const [first, second] = en.projects;
+    const picture = (id: string) =>
+      document.getElementById(`row-${id}`)!.querySelector<HTMLElement>('.work-tile')!;
+
+    await user.click(picture(first.id));
+    expect(expanded(first.id)).toBe('true');
+
+    await user.click(picture(second.id));
+    expect(expanded(first.id)).toBe('false');
+    expect(expanded(second.id)).toBe('true');
+
+    await user.click(picture(second.id));
+    expect(expanded(second.id)).toBe('false');
+  });
+
   it('tracks experience and project rows independently', async () => {
     const user = userEvent.setup();
     render(<PortfolioPage copy={en} locale="en" />);

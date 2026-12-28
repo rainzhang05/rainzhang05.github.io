@@ -194,8 +194,9 @@ describe('the dark palette in app/globals.css', () => {
     expect(missing).toEqual([]);
   });
 
-  it('carries the toast shadow and tells the browser the ground is dark', () => {
+  it('carries both shadows and tells the browser the ground is dark', () => {
     expect(names(system)).toContain('--shadow-toast');
+    expect(names(system)).toContain('--shadow-sheet');
     expect(system).toMatch(/color-scheme:\s*dark;/);
   });
 

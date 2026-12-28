@@ -31,6 +31,9 @@
      ivory; see the dark blocks below and MARK_ON_DARK in lib/tech.ts. */
   --mark-invert: none;
   --mark-outline: none;
+  /* A screenshot of a white page is the brightest thing on charcoal by far.
+     It is turned down a little there, and left alone here. */
+  --shot-dim: none;
 
   /* Type — Albert Sans only; --font-albert* come from next/font in app/fonts.ts.
      The order is load-bearing. --font-albert is two families, the face itself
@@ -142,6 +145,7 @@
   --radius-control: var(--radius-md);
   --radius-button: var(--radius-pill);
   --shadow-toast: 0 8px 24px -12px rgba(43, 42, 39, 0.2), 0 0 0 1px var(--rule);
+  --shadow-sheet: 0 1px 2px rgba(43, 42, 39, 0.04), 0 20px 40px -18px rgba(43, 42, 39, 0.18);
 
   /* Motion — every transition and animation on the site resolves to a token
      here or in one of the blocks below.
@@ -298,8 +302,10 @@
     --ochre: #bba16f;
     --selection: #333f35;
     --shadow-toast: 0 8px 24px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--rule);
+    --shadow-sheet: 0 20px 40px -18px rgba(0, 0, 0, 0.6);
     --mark-invert: invert(1);
     --mark-outline: drop-shadow(0 0 0.5px var(--ink)) drop-shadow(0 0 0.5px var(--ink));
+    --shot-dim: brightness(0.9);
     color-scheme: dark;
   }
 }
@@ -323,8 +329,10 @@
     --ochre: #bba16f;
     --selection: #333f35;
     --shadow-toast: 0 8px 24px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--rule);
+    --shadow-sheet: 0 20px 40px -18px rgba(0, 0, 0, 0.6);
     --mark-invert: invert(1);
     --mark-outline: drop-shadow(0 0 0.5px var(--ink)) drop-shadow(0 0 0.5px var(--ink));
+    --shot-dim: brightness(0.9);
     color-scheme: dark;
   }
 }
@@ -604,6 +612,92 @@ html[data-entrance='contact'] :is(.enter, .enter-fade) {
     /* iOS paints a grey flash over anything tappable; these are already
        styled for their own pressed and hover states. */
     -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* The projects, two to a line. In the document each card is followed by its own
+   panel, and that is the whole layout on a phone. From 768px the list items
+   step aside and cards and panels are laid out together, a pair at a time: six
+   rows the two cards share, so that a longer title or summary on one side moves
+   what is under it on both, and then one row for the details, which both panels
+   of the pair open into. The numbers come from WorkSection. The air between
+   lines belongs to the cards, so a shut panel, a row of no height, adds none. */
+@layer components {
+  .work-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .work-item:not(:first-child) > .work-card {
+    padding-top: var(--card-space);
+  }
+
+  @media (min-width: 768px) {
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 32px;
+    }
+
+    .work-item {
+      display: contents;
+    }
+
+    .work-item:nth-child(2) > .work-card {
+      padding-top: 0;
+    }
+
+    .work-card {
+      grid-column: var(--card-column);
+      grid-row: var(--card-row) / span 6;
+      grid-template-rows: subgrid;
+    }
+
+    /* `start`, or the shorter of two panels would be stretched to the taller
+       and measure as tall as it. */
+    .work-panel {
+      grid-column: 1 / -1;
+      grid-row: var(--panel-row);
+      align-self: start;
+    }
+
+    .work-panel[data-beside='open'] {
+      --fade: var(--duration-fast);
+    }
+  }
+
+  /* What a project looks like: a sheet turned away from the reader by its left
+     side, and the open corner it comes out of. The corner is only page, so the
+     pointer goes through it. Turned any less than this it looks crooked rather
+     than turned. The outline cannot be seen: it smooths the turned edge, and is
+     there to be coloured in for whoever needs a line (see prefers-contrast,
+     which has one, and a forced palette, which brings its own). */
+  .work-tile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    /* The turn brings the near side out by the 1% that is left there for it, so
+       the sheet ends where its column does. */
+    padding: 6% 1% 5% 9%;
+    perspective: 1300px;
+    pointer-events: none;
+  }
+
+  .work-sheet {
+    outline: 1px solid transparent;
+    box-shadow: var(--shadow-sheet);
+    cursor: pointer;
+    pointer-events: auto;
+    transform: rotateY(-15deg) rotateX(6deg);
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+
+  /* Pressing it does something, and it turns to say so. It comes nearer as it
+     turns, so that no edge moves out from under the pointer that turned it. */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .work-sheet:hover {
+      transform: rotateY(-9deg) rotateX(4deg) scale(1.02);
+    }
   }
 }
 
@@ -995,6 +1089,10 @@ html[data-entrance='contact'] :is(.enter, .enter-fade) {
   img[data-on-dark='outline'] {
     filter: var(--mark-outline);
   }
+
+  .shot {
+    filter: var(--shot-dim);
+  }
 }
 
 /* A change of theme lands in one frame. Without this the background swaps at
@@ -1026,6 +1124,15 @@ html[data-theme-switching] *::after {
     grid-template-rows: 1fr;
     opacity: 1;
     visibility: visible;
+  }
+
+  /* Both of a pair at once, so the second goes under the first. */
+  .work-panel {
+    grid-row: var(--panel-row-alone);
+  }
+
+  .work-sheet {
+    pointer-events: none;
   }
 
   .disclosure-content {
