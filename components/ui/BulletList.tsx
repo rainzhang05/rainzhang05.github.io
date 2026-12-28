@@ -1,3 +1,5 @@
+import { Prose } from '@/components/ui/Prose';
+
 /**
  * A plain bulleted list in the body's quiet ink. The bullets of an experience
  * panel and of a resume entry are this one list, so the two documents read in
@@ -19,7 +21,9 @@ export function BulletList({
       }
     >
       {items.map((item) => (
-        <li key={item}>{item}</li>
+        <li key={item}>
+          <Prose>{item}</Prose>
+        </li>
       ))}
     </ul>
   );
