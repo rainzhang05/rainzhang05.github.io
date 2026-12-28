@@ -15,6 +15,17 @@ describe('SectionHeading', () => {
 
     expect(screen.getByRole('heading', { level: 2 })).toHaveAttribute('id', 'work');
   });
+
+  it('is title type on the home page, and the document’s ruled label on the resume', () => {
+    const { rerender } = render(<SectionHeading>経歴</SectionHeading>);
+    // Capitals are no help to a page that is also read in Japanese.
+    expect(screen.getByRole('heading')).toHaveClass('text-title');
+    expect(screen.getByRole('heading')).not.toHaveClass('uppercase');
+
+    rerender(<SectionHeading rule>Experience</SectionHeading>);
+    expect(screen.getByRole('heading')).toHaveClass('uppercase', 'text-label');
+    expect(screen.getByRole('heading').parentElement).toHaveClass('border-b');
+  });
 });
 
 describe('Eyebrow', () => {

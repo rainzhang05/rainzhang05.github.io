@@ -1,10 +1,11 @@
 import type { ElementType, ReactNode } from 'react';
 
 /**
- * The 12px tracked uppercase label that carries the whole layout: over the
- * first screen, at the head of every section, and above the footer's columns.
- * The only uppercase type in the system, apart from the section dock's labels,
- * which are drawn in the stylesheet.
+ * The 12px tracked uppercase label the printed resume opens each section with,
+ * and so the resume page does too (see SectionHeading). It is the only
+ * uppercase type on the site. The home page has none: Japanese has no capitals
+ * to set, and a page that is read in both languages needs a hierarchy that
+ * works in both.
  */
 export function Eyebrow({
   as: Tag = 'div',
