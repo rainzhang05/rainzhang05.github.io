@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import {
+  panelDistanceAt,
   panelMotion,
   panelTimeAt,
   panelTokens,
@@ -230,5 +231,37 @@ describe('supportsLinearEasing', () => {
   it('says no where there is no CSS object to ask', () => {
     globalThis.CSS = undefined as unknown as typeof CSS;
     expect(supportsLinearEasing()).toBe(false);
+  });
+});
+
+/** The page scrolls along the panels' own motion when a picture opens one. */
+describe('panelDistanceAt', () => {
+  const at = (h: number, ms: number) => panelDistanceAt(h, ms, SPEED, SETTLE);
+
+  it('is where the panel’s own easing puts it', () => {
+    for (const h of HEIGHTS) {
+      const motion = motionFor(h);
+      for (const ms of [0, 20, 80, 150, 300, 500, motion.durationMs]) {
+        // Within a pixel, as the easing is straight lines between samples.
+        expect(Math.abs(at(h, ms) - travelled(motion, h, ms))).toBeLessThan(1);
+      }
+    }
+  });
+
+  it('undoes panelTimeAt, for a panel taller than the settle and one shorter', () => {
+    for (const h of [90, 597, 1183]) {
+      for (const part of [0.1, 0.5, 0.9, 0.99]) {
+        expect(at(h, panelTimeAt(h, h * part, SPEED, SETTLE))).toBeCloseTo(h * part, 5);
+      }
+    }
+  });
+
+  it('starts at nothing, stays at the end, and moves nothing it cannot measure', () => {
+    expect(at(600, -50)).toBe(0);
+    expect(at(600, 0)).toBe(0);
+    expect(at(600, 60_000)).toBe(600);
+    expect(at(0, 100)).toBe(0);
+    expect(panelDistanceAt(600, 100, 0, SETTLE)).toBe(0);
+    expect(panelDistanceAt(600, 100, SPEED, 0)).toBe(0);
   });
 });

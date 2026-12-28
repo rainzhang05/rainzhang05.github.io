@@ -111,13 +111,33 @@ export function panelTimeAt(
 }
 
 /**
+ * How far a panel of `height` has travelled `ms` into its motion: the curve
+ * panelMotion draws, for a script that has to move something else along it.
+ */
+export function panelDistanceAt(
+  height: number,
+  ms: number,
+  pxPerSecond: number,
+  settleMs: number
+): number {
+  if (!(height > 0) || !(pxPerSecond > 0) || !(settleMs > 0)) return 0;
+
+  const { fullSettle, joinAt, cruiseMs } = shape(height, pxPerSecond, settleMs);
+  if (ms <= 0) return 0;
+  if (ms < cruiseMs) return (ms / 1000) * pxPerSecond;
+
+  const u = joinAt + (ms - cruiseMs) / settleMs;
+  return u >= 1 ? height : height - fullSettle * Math.pow(1 - u, SETTLE_POWER);
+}
+
+/**
  * How far into its close a panel can start without anyone being able to tell.
  *
  * Closing, a panel's bottom edge rises from `top + height` to `top`, and
  * everything below the panel rises with it. While that edge is below the fold,
  * so is everything it moves, and the time spent down there is time in which
  * nothing visibly happens. A short panel's edge starts on screen and there is
- * none; a selected-work panel opened from the top of the screen ends 600px
+ * none; a project's panel opened from the top of the screen ends 600px
  * below the fold, and the reader watched its text fade for a quarter of a
  * second before anything rose into view. Starting the close this many
  * milliseconds in puts the edge at the fold on the first frame, and what is
