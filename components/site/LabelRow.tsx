@@ -1,40 +1,73 @@
 import type { ReactNode } from 'react';
 
 /**
- * One row on the page's label column: a quiet label on the left — a date
- * range, or the name of a skill group — and what it labels beside it. Under
- * 640px the label sits above; from there up it holds the column, and the
- * content wraps under it only if it would otherwise be squeezed below its own
- * minimum.
+ * One row on the page's two lines: a quiet label in the label column, and what
+ * it labels beside it on the content line. Under 768px the label sits above,
+ * and the header and the first screen fold at the same width.
  *
- * Experience and project rows, the education entry and the skill groups are
- * all this one row, which is what keeps their two left edges on the same two
- * lines all the way down the page.
+ * Everything on the page is this one row — a date beside a role, "How it
+ * works" beside its paragraph, a skill group beside its technologies, "Email"
+ * beside the address, "Navigate" beside the footer's links. The header and the
+ * first screen stand on the same two lines, so there are only ever two left
+ * edges from the top of the page to the bottom.
+ *
+ * On a phone, where a label heads what it labels instead of standing beside it,
+ * it is set as the subhead it has become; a date stays quiet at either width,
+ * because the title under it is the heading.
+ *
+ * The label's line is 24px, which is a pill's height and within a pixel of a
+ * line of body text, so it lines up with either by starting where they do.
  */
 export function LabelRow({
   as: Tag = 'div',
+  pair = false,
   id,
   label,
+  mark,
   tabular = false,
+  className = '',
   children,
 }: {
   as?: 'div' | 'li';
+  /** Inside a <dl>: the label is its <dt> and the content its <dd>. */
+  pair?: boolean;
   id?: string;
-  label: string;
-  /** For dates, so the figures of one row sit under the next row's. */
+  /** Omit it and the content still stands on the content line. */
+  label?: string;
+  /** A company or school mark: under the label, or at the end of its line on a phone. */
+  mark?: ReactNode;
+  /** For a date beside a title: its figures sit under the next row's, and it
+   *  drops 2px to share the larger title's baseline. */
   tabular?: boolean;
+  className?: string;
   children: ReactNode;
 }) {
+  const Label = pair ? 'dt' : 'div';
+  const Content = pair ? 'dd' : 'div';
+
   return (
-    <Tag id={id} className="flex flex-wrap items-start gap-x-8 gap-y-2">
-      <span
+    <Tag
+      id={id}
+      className={'grid gap-x-lines gap-y-2 md:grid-cols-lines' + (className ? ' ' + className : '')}
+    >
+      <Label
         className={
-          (tabular ? 'tabular ' : '') + 'w-full flex-none pt-0.5 text-body-14 text-ink-3 sm:w-label'
+          'items-center justify-between gap-x-lines md:block ' + (label || mark ? 'flex' : 'hidden')
         }
       >
-        {label}
-      </span>
-      <div className="min-w-0 flex-1 basis-content-min">{children}</div>
+        <span
+          className={
+            'label block text-body-14 leading-6 ' +
+            (tabular
+              ? 'tabular text-ink-3 md:pt-0.5'
+              : 'font-medium text-ink md:font-normal md:text-ink-3')
+          }
+        >
+          {label}
+        </span>
+        {mark ? <span className="block flex-none md:mt-3">{mark}</span> : null}
+      </Label>
+      <Content className="min-w-0">{children}</Content>
     </Tag>
   );
 }

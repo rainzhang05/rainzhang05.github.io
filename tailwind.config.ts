@@ -87,6 +87,7 @@ const config: Config = {
       },
       spacing: {
         label: 'var(--label-col)',
+        lines: 'var(--label-gap)',
         dot: 'var(--dot-gap)',
         gutter: 'var(--gutter)',
         'gutter-mobile': 'var(--gutter-mobile)',
@@ -102,8 +103,9 @@ const config: Config = {
       height: {
         switch: 'var(--switch-height)',
       },
-      flexBasis: {
-        'content-min': 'var(--content-min)',
+      // The page's two lines: a label column, and the content line after it.
+      gridTemplateColumns: {
+        lines: 'var(--label-col) minmax(0, 1fr)',
       },
       padding: {
         bullet: 'var(--bullet-indent)',

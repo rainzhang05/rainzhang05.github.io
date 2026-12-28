@@ -93,10 +93,14 @@
   --container: 1080px;
   --gutter: 48px;
   --gutter-mobile: 24px;
-  --label-col: 160px;
-  /* The least a row's content takes beside its label before it wraps under it
-     instead (see LabelRow). */
-  --content-min: 420px;
+  /* The page stands on two lines, from the header to the footer: labels on
+     the first, everything they label on the second, 200px in. The column is as
+     wide as the longest label in either language needs on one line, which is
+     the education dates in Japanese. LabelRow draws every row on the pair, and
+     the header, the first screen and the full-page messages use the same two
+     tokens. They fold into one column at 768px, all together. */
+  --label-col: 176px;
+  --label-gap: 24px;
   --reading-col: 640px;
   --section-gap: 56px;
   --hero-pad: 96px;

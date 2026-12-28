@@ -11,24 +11,25 @@ describe('BackgroundSection', () => {
   });
 
   it('states the education entry in full', () => {
-    render(<BackgroundSection copy={en} />);
+    const { container } = render(<BackgroundSection copy={en} />);
 
     expect(screen.getByRole('heading', { name: en.education.school })).toBeInTheDocument();
     expect(screen.getByText(en.education.dates)).toBeInTheDocument();
-    expect(screen.getByText(en.education.meta)).toBeInTheDocument();
+    expect(container).toHaveTextContent(en.education.meta);
     expect(screen.getByText(en.education.detail)).toBeInTheDocument();
   });
 
   it('lists every skill group with its technologies', () => {
-    const { container } = render(<BackgroundSection copy={en} />);
+    render(<BackgroundSection copy={en} />);
 
     en.skills.forEach((group) => {
-      const label = screen.getByText(group.label);
-      const row = label.parentElement as HTMLElement;
+      // A list of terms and what each covers, and marked up as one.
+      const term = screen.getByText(group.label).closest('dt')!;
+      const row = term.parentElement as HTMLElement;
+      expect(row.parentElement?.tagName).toBe('DL');
       group.items.forEach((item) => {
-        expect(within(row).getByText(item)).toBeInTheDocument();
+        expect(within(row).getByText(item).closest('dd')).toBeInTheDocument();
       });
     });
-    expect(container).toBeTruthy();
   });
 });
