@@ -116,6 +116,7 @@ describe('where no script runs', () => {
       [
         'components/site/ContactSection.tsx',
         'components/site/DisclosureRow.tsx',
+        'components/site/DisclosureToggle.tsx',
         'components/site/ExperienceSection.tsx',
         'components/site/Intro.tsx',
         'components/site/SiteHeader.tsx',

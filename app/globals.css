@@ -625,7 +625,7 @@ html[data-entrance='contact'] :is(.enter, .enter-fade) {
     transition:
       grid-template-rows var(--panel-duration, var(--duration-base))
         var(--panel-ease, var(--ease-panel)),
-      opacity var(--panel-fade) var(--ease-out),
+      opacity var(--fade, var(--panel-fade)) var(--ease-out),
       visibility 0s linear var(--panel-duration, var(--duration-base));
   }
 
@@ -636,7 +636,7 @@ html[data-entrance='contact'] :is(.enter, .enter-fade) {
     transition:
       grid-template-rows var(--panel-duration, var(--duration-base))
         var(--panel-ease, var(--ease-panel)),
-      opacity var(--panel-fade) var(--ease-out),
+      opacity var(--fade, var(--panel-fade)) var(--ease-out),
       visibility 0s;
   }
 
