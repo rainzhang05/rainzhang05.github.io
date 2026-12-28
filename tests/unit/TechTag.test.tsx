@@ -43,6 +43,13 @@ describe('TechTag', () => {
     expect(container.querySelector('img')).toHaveAttribute('width', '14');
   });
 
+  it('gives a mark that is a word the width to be read at the height of the others', () => {
+    const { container } = render(<TechTag name="WebAuthn / FIDO2" />);
+
+    expect(container.querySelector('img')).toHaveAttribute('height', '12');
+    expect(container.querySelector('img')).toHaveAttribute('width', '24');
+  });
+
   it('lists every item it is given', () => {
     render(<TechTagList items={['Rust', 'Python', 'Docker']} />);
 

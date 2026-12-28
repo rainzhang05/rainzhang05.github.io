@@ -1,4 +1,4 @@
-import { MARK_ON_DARK, techIcon, type TechName } from '@/lib/tech';
+import { MARK_ON_DARK, WORD_MARK, techIcon, type TechName } from '@/lib/tech';
 
 /**
  * Pill with the technology's own mark, in its original colours — except the
@@ -13,6 +13,7 @@ import { MARK_ON_DARK, techIcon, type TechName } from '@/lib/tech';
 export function TechTag({ name, size = 'sm' }: { name: TechName; size?: 'sm' | 'md' }) {
   const src = techIcon(name);
   const px = size === 'sm' ? 12 : 14;
+  const width = px * (WORD_MARK[name] ?? 1);
 
   return (
     <span
@@ -26,14 +27,14 @@ export function TechTag({ name, size = 'sm' }: { name: TechName; size?: 'sm' | '
           src={src}
           alt=""
           aria-hidden="true"
-          width={px}
+          width={width}
           height={px}
           loading="eager"
           decoding="async"
           draggable={false}
           data-on-dark={MARK_ON_DARK[name]}
           className="no-copy block object-contain"
-          style={{ width: px, height: px }}
+          style={{ width, height: px }}
         />
       ) : null}
       {name}

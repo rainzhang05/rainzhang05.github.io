@@ -76,6 +76,13 @@ export const MARK_ON_DARK: Partial<Record<TechName, 'invert' | 'outline'>> = {
   PostgreSQL: 'outline',
 };
 
+/**
+ * The marks that are a word and not a glyph, and how much wider than tall each
+ * is drawn. Held to the square the others share, FIDO's was twelve pixels of
+ * yellow that said nothing.
+ */
+export const WORD_MARK: Partial<Record<TechName, number>> = { 'WebAuthn / FIDO2': 2 };
+
 export function techIcon(name: TechName): string | null {
   const file = TECH_ICONS[name];
   return file ? '/tech/' + file : null;
