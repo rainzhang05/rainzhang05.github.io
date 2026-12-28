@@ -36,11 +36,11 @@ export function Intro({
 
       <div className="min-w-0">
         <div className="enter enter-2">
-          <Headline className="max-w-[21ch] whitespace-pre-line break-keep text-balance">
+          <Headline className="max-w-[13.21em] whitespace-pre-line break-keep text-balance">
             {copy.heading}
           </Headline>
         </div>
-        <p className="enter enter-3 mt-6 max-w-[58ch] text-body-lg text-ink-2">{copy.body}</p>
+        <p className="enter enter-3 mt-6 max-w-[36.48em] text-body-lg text-ink-2">{copy.body}</p>
         {/* Two pairs, what is here and what is elsewhere, so that a row too
             narrow for all four breaks between them and never strands one. */}
         <div className="enter enter-4 mt-8 flex flex-wrap gap-3">

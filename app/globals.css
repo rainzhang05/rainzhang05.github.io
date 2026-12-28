@@ -87,10 +87,14 @@
   /* The words inside a pill: a technology tag, and the language switch. A
      step between the label and the caption, and never tracked. */
   --text-pill: 12.5px;
-  --measure: 60ch;
+  /* The length of a line of text: sixty of Albert Sans's own 0. In em and not
+     in ch, which is the 0 of the first font in the stack, and the first is the
+     latin-ext file, which has none. Chrome looks for one further down. Safari
+     may take half an em instead, and set every paragraph a fifth narrower. */
+  --measure: 37.74em;
   /* The measure with a bullet's indent added, so a list's text and the
      paragraph above it end on the same line. Panels and the first screen. */
-  --measure-wide: 62ch;
+  --measure-wide: 39em;
 
   /* Spacing and layout */
   --container: 1080px;

@@ -193,6 +193,13 @@ describe('values stay in the stylesheet', () => {
     ).toEqual([]);
   });
 
+  it('measures no line in ch, which Safari may read off a font with no 0', () => {
+    const inCh = /\d(?:\.\d+)?ch\b/;
+
+    expect(found(inCh)).toEqual([]);
+    expect(css.replace(/\/\*[\s\S]*?\*\//g, '')).not.toMatch(inCh);
+  });
+
   it('points every Tailwind name at a token the stylesheet declares', () => {
     const used = [...JSON.stringify(config.theme).matchAll(/var\((--[\w-]+)\)/g)].map((m) => m[1]);
     const missing = [...new Set(used)].filter((name) => !css.includes(name + ':'));
