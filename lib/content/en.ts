@@ -462,6 +462,7 @@ export const en: Copy = {
       email: 'Email',
       linkedin: 'LinkedIn',
       github: 'GitHub',
+      form: 'Form',
     },
     form: {
       name: 'Name',

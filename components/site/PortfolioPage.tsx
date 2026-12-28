@@ -295,7 +295,7 @@ export function PortfolioPage({ copy, locale }: { copy: Copy; locale: Locale }) 
           />
           <WorkSection copy={copy} openId={openProject} onToggle={toggleProject} />
           <BackgroundSection copy={copy} />
-          <ContactSection copy={copy} onCopyEmail={copyEmail} />
+          <ContactSection copy={copy} copied={toast !== null} onCopyEmail={copyEmail} />
         </main>
         <SiteFooter copy={copy} />
       </div>

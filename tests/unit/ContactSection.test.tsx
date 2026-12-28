@@ -47,6 +47,28 @@ describe('ContactSection', () => {
     expect(onCopyEmail).toHaveBeenCalledTimes(1);
   });
 
+  it('answers a copy on the button itself, without renaming it', () => {
+    const { rerender } = render(<ContactSection copy={en} onCopyEmail={() => {}} />);
+    const glyph = () =>
+      screen.getByRole('button', { name: en.contact.copy }).querySelector('svg')!.innerHTML;
+
+    const resting = glyph();
+    rerender(<ContactSection copy={en} copied onCopyEmail={() => {}} />);
+    expect(glyph()).not.toBe(resting);
+  });
+
+  it('labels each address, as a list of terms', () => {
+    render(<ContactSection copy={en} onCopyEmail={() => {}} />);
+
+    const terms = [...document.querySelectorAll('#contact dt')].map((term) => term.textContent);
+    expect(terms).toEqual([
+      en.contact.channels.email,
+      en.contact.channels.linkedin,
+      en.contact.channels.github,
+    ]);
+    expect(screen.getByText(en.contact.channels.form)).toBeInTheDocument();
+  });
+
   it('embeds the contact form', () => {
     render(<ContactSection copy={en} onCopyEmail={() => {}} />);
 

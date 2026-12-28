@@ -66,11 +66,11 @@ export function TextField({
   const id = useId();
 
   return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-caption font-medium text-ink-2">
+    <div className="flex flex-col gap-1">
+      <label htmlFor={id} className="text-caption font-medium leading-6 text-ink-2">
         {label}
       </label>
-      <div className={frame + ' h-10 ' + (error ? 'border-clay' : resting)}>
+      <div className={frame + ' h-11 ' + (error ? 'border-clay' : resting)}>
         <input
           id={id}
           name={name}
@@ -133,8 +133,8 @@ export function TextAreaField({
   }, [value]);
 
   return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-caption font-medium text-ink-2">
+    <div className="flex flex-col gap-1">
+      <label htmlFor={id} className="text-caption font-medium leading-6 text-ink-2">
         {label}
       </label>
       <div className={frame + ' ' + (error ? 'border-clay' : resting)}>

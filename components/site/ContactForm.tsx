@@ -128,7 +128,7 @@ export function ContactForm({ copy }: { copy: Copy['contact']['form'] }) {
 
   if (status === 'sent') {
     return (
-      <div role="status" aria-live="polite" className="py-2">
+      <div role="status" aria-live="polite">
         <div className="inline-flex h-10 w-10 items-center justify-center rounded-pill bg-sage-tint text-sage-strong">
           <Icon name="check" size={20} />
         </div>
@@ -138,7 +138,7 @@ export function ContactForm({ copy }: { copy: Copy['contact']['form'] }) {
         <p className="m-0 max-w-measure text-body-15 text-ink-2">{copy.sentBody}</p>
         <div className="mt-5">
           <Button
-            variant="quiet"
+            variant="secondary"
             size="sm"
             onClick={() => {
               setValues(EMPTY);
@@ -173,12 +173,9 @@ export function ContactForm({ copy }: { copy: Copy['contact']['form'] }) {
         className="absolute left-[-9999px] h-px w-px opacity-0"
       />
 
-      {/* Side by side while the form has the page to itself, and again once
-          its half of the page is wide enough. In between — 768 to 1023px,
-          where ContactSection puts the form beside the contact list — the
-          pair would be 146px each, too little for an address to be read back
-          in, so there they stack. */}
-      <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+      {/* Side by side wherever the form is wide enough to give each a field an
+          address can be read back in, which is everywhere but a phone. */}
+      <div className="grid gap-4 sm:grid-cols-2">
         <TextField
           label={copy.name}
           name="name"

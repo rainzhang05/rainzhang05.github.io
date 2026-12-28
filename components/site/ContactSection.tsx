@@ -1,9 +1,9 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { SectionHeading } from '@/components/site/SectionHeading';
 import { ContactForm } from '@/components/site/ContactForm';
-import { Button } from '@/components/ui/Button';
+import { LabelRow } from '@/components/site/LabelRow';
+import { SectionHeading } from '@/components/site/SectionHeading';
 import { Icon } from '@/components/ui/Icon';
 import { TextLink } from '@/components/ui/TextLink';
 import { site } from '@/lib/site';
@@ -13,20 +13,30 @@ import type { Copy } from '@/lib/types';
 const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '');
 
 /**
- * One labelled row of the contact list. The label column is its own and a
- * narrow one — three short words — not the page's date column, which would
- * take half of this half-width block.
+ * One way to get in touch: what it is, and the address. The address sits in a
+ * flex line and not in a line of text, so its 24px is the label's 24px and the
+ * two share a baseline whatever the text around them is set in.
  */
 function Channel({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="grid gap-x-4 gap-y-0.5 sm:grid-cols-[76px_minmax(0,1fr)] sm:items-baseline">
-      <dt className="text-body-14 text-ink-3">{label}</dt>
-      <dd className="m-0 flex flex-wrap items-center gap-x-3 gap-y-1">{children}</dd>
-    </div>
+    <LabelRow pair label={label}>
+      <span className="flex flex-wrap items-center gap-x-4 gap-y-1">{children}</span>
+    </LabelRow>
   );
 }
 
-export function ContactSection({ copy, onCopyEmail }: { copy: Copy; onCopyEmail: () => void }) {
+const address = 'hit-y h-6 text-body-15';
+
+export function ContactSection({
+  copy,
+  copied = false,
+  onCopyEmail,
+}: {
+  copy: Copy;
+  /** The address has just been copied: the button says so for as long as the toast does. */
+  copied?: boolean;
+  onCopyEmail: () => void;
+}) {
   const { channels } = copy.contact;
 
   return (
@@ -38,39 +48,41 @@ export function ContactSection({ copy, onCopyEmail }: { copy: Copy; onCopyEmail:
     >
       <SectionHeading id="contact-heading">{copy.sections.contact}</SectionHeading>
 
-      <div className="grid items-start gap-x-gutter gap-y-10 md:grid-cols-2">
-        <div className="min-w-0">
-          <p className="m-0 max-w-measure text-body-lg">{copy.contact.lead}</p>
-          <dl className="m-0 mt-6 grid gap-2.5 p-0 text-body-15">
-            <Channel label={channels.email}>
-              <TextLink href={'mailto:' + site.email}>{site.email}</TextLink>
-              <Button
-                variant="quiet"
-                size="sm"
-                className="needs-script"
-                icon={<Icon name="copy" size={14} />}
-                onClick={onCopyEmail}
-              >
-                {copy.contact.copy}
-              </Button>
-            </Channel>
-            <Channel label={channels.linkedin}>
-              <TextLink href={site.linkedin} external>
-                {bare(site.linkedin)}
-              </TextLink>
-            </Channel>
-            <Channel label={channels.github}>
-              <TextLink href={site.github} external>
-                {bare(site.github)}
-              </TextLink>
-            </Channel>
-          </dl>
-        </div>
+      <LabelRow>
+        <p className="m-0 max-w-measure text-body-lg">{copy.contact.lead}</p>
+      </LabelRow>
 
-        <div className="min-w-0">
+      <dl className="m-0 mt-8 grid gap-5">
+        <Channel label={channels.email}>
+          <TextLink href={'mailto:' + site.email} className={address}>
+            {site.email}
+          </TextLink>
+          <button
+            type="button"
+            onClick={onCopyEmail}
+            className="no-copy hit-y needs-script inline-flex h-6 items-center gap-1.5 rounded-sm text-body-14 font-medium text-ink-2 transition-colors duration-fast ease-out hover:text-ink"
+          >
+            <Icon name={copied ? 'check' : 'copy'} size={14} />
+            {copy.contact.copy}
+          </button>
+        </Channel>
+        <Channel label={channels.linkedin}>
+          <TextLink href={site.linkedin} external className={address}>
+            {bare(site.linkedin)}
+          </TextLink>
+        </Channel>
+        <Channel label={channels.github}>
+          <TextLink href={site.github} external className={address}>
+            {bare(site.github)}
+          </TextLink>
+        </Channel>
+      </dl>
+
+      <LabelRow label={channels.form} className="mt-10 print:hidden">
+        <div className="max-w-measure">
           <ContactForm copy={copy.contact.form} />
         </div>
-      </div>
+      </LabelRow>
     </section>
   );
 }

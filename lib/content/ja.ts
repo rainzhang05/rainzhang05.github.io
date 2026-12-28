@@ -462,6 +462,7 @@ export const ja: Copy = {
       email: 'メール',
       linkedin: 'LinkedIn',
       github: 'GitHub',
+      form: 'フォーム',
     },
     form: {
       name: 'お名前',

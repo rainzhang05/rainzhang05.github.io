@@ -152,8 +152,8 @@ export interface Copy {
     lead: string;
     copy: string;
     copied: string;
-    /** Row labels down the left of the contact list. */
-    channels: { email: string; linkedin: string; github: string };
+    /** The four ways to get in touch, one row each. */
+    channels: { email: string; linkedin: string; github: string; form: string };
     form: {
       name: string;
       email: string;
