@@ -287,13 +287,13 @@ export function PortfolioPage({ copy, locale }: { copy: Copy; locale: Locale }) 
             copied={toast !== null}
             onCopyEmail={copyEmail}
           />
+          <WorkSection copy={copy} openId={openProject} onToggle={toggleProject} />
           <ExperienceSection
             copy={copy}
             openId={openExperience}
             onToggle={toggleExperience}
             onOpenProject={revealProject}
           />
-          <WorkSection copy={copy} openId={openProject} onToggle={toggleProject} />
           <BackgroundSection copy={copy} />
           <ContactSection copy={copy} copied={toast !== null} onCopyEmail={copyEmail} />
         </main>

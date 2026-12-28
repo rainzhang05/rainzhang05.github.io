@@ -15,14 +15,14 @@ export const en: Copy = {
   },
   nav: [
     {
-      id: 'experience',
-      label: 'Experience',
-      href: '#experience',
-    },
-    {
       id: 'work',
       label: 'Projects',
       href: '#work',
+    },
+    {
+      id: 'experience',
+      label: 'Experience',
+      href: '#experience',
     },
     {
       id: 'contact',

@@ -23,8 +23,8 @@ import type { Copy, NavLink } from '@/lib/types';
 export function sectionLinks(copy: Copy): NavLink[] {
   return [
     { id: 'intro', label: copy.sections.intro, href: '#top' },
-    { id: 'experience', label: copy.sections.experience, href: '#experience' },
     { id: 'work', label: copy.sections.work, href: '#work' },
+    { id: 'experience', label: copy.sections.experience, href: '#experience' },
     { id: 'background', label: copy.sections.background, href: '#background' },
     { id: 'contact', label: copy.sections.contact, href: '#contact' },
   ];

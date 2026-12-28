@@ -35,7 +35,7 @@ const SCROLL_SETTLE_MS = 120;
 const SCROLL_CAP_MS = 1200;
 
 /** Layout-derived page position, immune to the .enter transform that leaves
- *  #experience reading 10px long for the first second after paint. */
+ *  #work reading 10px long for the first second after paint. */
 function offsetTop(el: HTMLElement): number {
   let y = 0;
   let node: HTMLElement | null = el;

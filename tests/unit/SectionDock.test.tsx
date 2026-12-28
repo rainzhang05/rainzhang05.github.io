@@ -30,8 +30,8 @@ describe('SectionDock', () => {
 
     expect(buttons.map((b) => b.textContent)).toEqual([
       'Introduction',
-      'Experience',
       'Projects',
+      'Experience',
       'Background',
       'Contact',
     ]);
@@ -123,8 +123,8 @@ describe('SectionDock', () => {
         .map((b) => b.textContent)
     ).toEqual([
       ja.sections.intro,
-      ja.sections.experience,
       ja.sections.work,
+      ja.sections.experience,
       ja.sections.background,
       ja.sections.contact,
     ]);

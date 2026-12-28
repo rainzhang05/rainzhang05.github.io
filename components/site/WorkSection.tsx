@@ -96,7 +96,12 @@ function ProjectRow({
 
 export function WorkSection({ copy, openId, onToggle }: Props) {
   return (
-    <section tabIndex={-1} id="work" aria-labelledby="work-heading" className="pt-section-space">
+    <section
+      tabIndex={-1}
+      id="work"
+      aria-labelledby="work-heading"
+      className="enter enter-5 pt-section-space-first"
+    >
       <SectionHeading id="work-heading">{copy.sections.work}</SectionHeading>
       <ul className="m-0 grid list-none gap-row-space p-0">
         {copy.projects.map((project) => (

@@ -110,8 +110,8 @@ describe.each(locales)('%s content', (locale) => {
   it('points the dock and the footer at every section, in document order', () => {
     expect(sectionLinks(copy).map((n) => n.id)).toEqual([
       'intro',
-      'experience',
       'work',
+      'experience',
       'background',
       'contact',
     ]);

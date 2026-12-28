@@ -23,7 +23,7 @@
  * parsed: the server never sees a fragment, so a deep-linked section would
  * otherwise be painted settled and then hidden again to animate in.
  */
-export const entranceSections: readonly string[] = ['experience', 'work', 'background', 'contact'];
+export const entranceSections: readonly string[] = ['work', 'experience', 'background', 'contact'];
 
 /** Set once the sheet has been shown, so the rest of the session skips it. */
 export const bootFlag = 'portfolio.booted';
