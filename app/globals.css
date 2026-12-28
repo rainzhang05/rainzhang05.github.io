@@ -339,6 +339,13 @@
 
 html[data-locale='ja'] {
   --font-sans: var(--font-sans-jp);
+  /* ー and the small kana belong to the character before them. Unless told, a
+     browser may start a line with one: ツ at the end of a line, ール at the
+     start of the next. */
+  line-break: strict;
+  /* An opening bracket is drawn in the right half of its square, so a line
+     that starts with one looks indented. Where the engine can, trim it. */
+  text-spacing-trim: trim-start;
 }
 
 /* Hiragino Sans, weight for weight.
@@ -468,6 +475,25 @@ html[data-locale='ja'] {
   kbd,
   pre {
     font-family: var(--font-mono);
+  }
+
+  /* Japanese is written without spaces, so a browser may end a line in the
+     middle of a word: カ at the end of one line and ナダ at the start of the
+     next. Where the engine can find the phrases (Chrome, for now) a heading
+     breaks between them, and anywhere else it breaks as it always has. */
+  html[data-locale='ja'] :is(h1, h2, h3, h4) {
+    word-break: auto-phrase;
+    text-wrap: balance;
+  }
+
+  /* Every kana is cast on the same square, which leaves holes around the
+     narrow ones and a gap after 、 as wide as a letter. In a paragraph that is
+     the texture of the language; in a line set large, or in a label, it reads
+     as loose spacing. The face carries its own proportional widths, and the
+     Latin tracking that tightens a headline is not added on top of them. */
+  html[data-locale='ja'] :is(h1, h2, h3, h4, .label) {
+    font-feature-settings: 'palt';
+    letter-spacing: 0;
   }
 
   /* Dates and figures, so the digits of one row sit under the next row's */
