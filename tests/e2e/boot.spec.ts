@@ -61,6 +61,32 @@ test.describe("boot gate", () => {
     expect(drops, "the first screen dimmed after it had begun arriving").toEqual([]);
   });
 
+  test("leaves the browser a record of when the page showed its content", async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(browserName !== "chromium", "only Chromium keeps the record");
+    // Chrome does not log what it paints at an opacity of exactly 0, and does
+    // not go back for it as the opacity rises. The whole page arrives that way,
+    // so for as long as the entrance started from 0 there was no largest
+    // contentful paint at all, and a speed report had nothing to score.
+    await page.addInitScript(() => {
+      const w = window as unknown as { __lcp?: string };
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          const { element } = entry as unknown as { element?: Element };
+          w.__lcp = element?.closest("main") ? "content" : "sheet";
+        }
+      }).observe({ type: "largest-contentful-paint", buffered: true });
+    });
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("data-boot", "done", { timeout: 10_000 });
+
+    await expect
+      .poll(() => page.evaluate(() => (window as unknown as { __lcp?: string }).__lcp))
+      .toBe("content");
+  });
+
   test("skips the sheet on a second load in the same session", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("data-boot", "done", { timeout: 10_000 });

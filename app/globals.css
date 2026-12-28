@@ -562,10 +562,16 @@ html[data-locale='ja'] {
 /* The first screen arrives instead of appearing. Pure CSS with `both`, so it
    needs no JavaScript, cannot leave content hidden if a script fails, and
    replays by itself when a locale change swaps the tree — which is what makes
-   the text settle into the other language rather than snapping to it. */
+   the text settle into the other language rather than snapping to it.
+
+   From 0.01 and not from 0. Nobody can see the difference, but Chrome keeps no
+   record of what it paints at exactly 0 and does not go back for it when the
+   opacity rises, so with the whole page arriving this way it had nothing to
+   call the largest thing on it: every speed report said the page showed no
+   content, and gave it no score. */
 @keyframes enter {
   from {
-    opacity: 0;
+    opacity: 0.01;
     transform: translate3d(0, 10px, 0);
   }
 
@@ -579,7 +585,7 @@ html[data-locale='ja'] {
    transformed ancestor would become its containing block mid-animation. */
 @keyframes enter-fade {
   from {
-    opacity: 0;
+    opacity: 0.01;
   }
 
   to {
