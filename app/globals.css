@@ -781,6 +781,26 @@ html[data-entrance='contact'] :is(.enter, .enter-fade) {
     transition: transform var(--duration-slow) var(--ease-out);
   }
 
+  /* A drawing's sheet is as tall as a screenshot's, or as tall as its words
+     where those need more: both stand in one cell, and the taller sets it.
+     aspect-ratio says that in a line, but there is a Safari that grew the sheet
+     by it and not the row, and left the drawing crowding its own title. */
+  .work-drawing {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .work-drawing::before,
+  .work-drawing > ol {
+    grid-area: 1 / 1;
+  }
+
+  .work-drawing::before {
+    padding-top: calc(100% * 907 / 1760);
+    content: '';
+  }
+
   /* Pressing it does something, and it turns to say so. It comes nearer as it
      turns, so that no edge moves out from under the pointer that turned it. */
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

@@ -71,35 +71,37 @@ export function ProjectTile({ project, onOpen }: { project: Project; onOpen: () 
       ) : null}
 
       {diagram ? (
-        <ol className="work-sheet m-0 flex aspect-[1760/907] list-none flex-col justify-center gap-3 rounded-lg bg-sheet py-4 pl-5 pr-4 lg:gap-4 lg:py-5 lg:pl-[9%]">
-          {diagram.map(({ part, note }, index) => {
-            const last = index === diagram.length - 1;
+        <div className="work-sheet work-drawing rounded-lg bg-sheet">
+          <ol className="m-0 flex list-none flex-col gap-3 py-4 pl-5 pr-4 lg:gap-4 lg:py-5 lg:pl-[9%]">
+            {diagram.map(({ part, note }, index) => {
+              const last = index === diagram.length - 1;
 
-            return (
-              <li key={part} className="relative flex items-start gap-4">
-                {/* From the foot of this ring to the head of the next: 17px of
-                    ring, 5px down, and the 12 or 16px between two steps. */}
-                {last ? null : (
+              return (
+                <li key={part} className="relative flex items-start gap-4">
+                  {/* From the foot of this ring to the head of the next: 17px of
+                      ring, 5px down, and the 12 or 16px between two steps. */}
+                  {last ? null : (
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-2 top-[22px] h-[calc(100%-5px)] border-l border-ink-3 lg:h-[calc(100%-1px)]"
+                    />
+                  )}
                   <span
                     aria-hidden="true"
-                    className="absolute left-2 top-[22px] h-[calc(100%-5px)] border-l border-ink-3 lg:h-[calc(100%-1px)]"
+                    className={
+                      'mt-[5px] h-[17px] w-[17px] flex-none rounded-pill ' +
+                      (last ? 'border-8 border-sage bg-sage' : 'border border-ink-3')
+                    }
                   />
-                )}
-                <span
-                  aria-hidden="true"
-                  className={
-                    'mt-[5px] h-[17px] w-[17px] flex-none rounded-pill ' +
-                    (last ? 'border-8 border-sage bg-sage' : 'border border-ink-3')
-                  }
-                />
-                <span className="min-w-0">
-                  <span className="block text-body text-ink">{part}</span>
-                  <span className="block text-body-14 text-ink-2">{note}</span>
-                </span>
-              </li>
-            );
-          })}
-        </ol>
+                  <span className="min-w-0">
+                    <span className="block text-body text-ink">{part}</span>
+                    <span className="block text-body-14 text-ink-2">{note}</span>
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
       ) : null}
     </div>
   );
