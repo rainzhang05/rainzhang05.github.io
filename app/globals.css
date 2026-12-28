@@ -103,7 +103,7 @@
   --label-gap: 24px;
   --reading-col: 640px;
   --section-gap: 56px;
-  --hero-pad: 96px;
+  --hero-pad: 64px;
   --bullet-indent: 18px;
   /* The space a middle dot stands in, between two facts on one line. */
   --dot-gap: 0.9em;
@@ -116,14 +116,16 @@
      rules between them, so these gaps carry the structure the hairlines used
      to. --section-space is the distance into each section after the first;
      --section-space-first is shorter, so the first screen still shows the top
-     of Experience. --heading-space runs from a section's label to its first
-     row, and --row-space from one row to the next. The phone values are here;
-     the wider ones are in the 640px block below. --section-gap is the
-     resume's, which keeps its rules. */
-  --section-space: 112px;
-  --section-space-first: 72px;
-  --heading-space: 28px;
+     of the work. --heading-space runs from a section's heading to its first
+     row, --row-space from one row to the next, and --card-space from one line of
+     projects to the next. The phone values are here;
+     the wider ones are in the 640px block below, with --hero-pad's.
+     --section-gap is the resume's, which keeps its rules. */
+  --section-space: 104px;
+  --section-space-first: 48px;
+  --heading-space: 24px;
   --row-space: 48px;
+  --card-space: 56px;
 
   /* The resume's second column: skills and education, with the gutter and the
      hairline that set it off. It takes a third of the page and no more than it
@@ -246,10 +248,12 @@
 
 @media (min-width: 640px) {
   :root {
-    --section-space: 168px;
-    --section-space-first: 104px;
+    --hero-pad: 80px;
+    --section-space: 144px;
+    --section-space-first: 32px;
     --heading-space: 36px;
-    --row-space: 60px;
+    --row-space: 56px;
+    --card-space: 72px;
   }
 }
 
