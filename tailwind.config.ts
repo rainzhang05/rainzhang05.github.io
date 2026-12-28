@@ -87,6 +87,7 @@ const config: Config = {
       },
       spacing: {
         label: 'var(--label-col)',
+        dot: 'var(--dot-gap)',
         gutter: 'var(--gutter)',
         'gutter-mobile': 'var(--gutter-mobile)',
         section: 'var(--section-gap)',

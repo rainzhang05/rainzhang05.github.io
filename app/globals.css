@@ -101,6 +101,8 @@
   --section-gap: 56px;
   --hero-pad: 96px;
   --bullet-indent: 18px;
+  /* The space a middle dot stands in, between two facts on one line. */
+  --dot-gap: 0.9em;
   /* The air above the header's row. The phone menu's sheet opens on the same
      figure, so its wordmark and its close button sit exactly where the header
      drew the wordmark and the menu button, and opening it moves neither. */
