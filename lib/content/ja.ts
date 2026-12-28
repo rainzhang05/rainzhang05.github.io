@@ -129,8 +129,8 @@ export const ja: Copy = {
       orgLine: '飛天ジャパン · 国際部 · 北京、中国',
       mark: {
         src: '/logos/feitian.png',
-        width: 588,
-        height: 144,
+        width: 294,
+        height: 72,
       },
       summary:
         '耐量子計算機暗号（PQC）対応の FIDO2 に向けて、3つのシステムを計画・開発し、運用しました。公開用の WebAuthn 開発者向けプラットフォーム、Rust によるソフトウェアセキュリティキー、顧客向けデモサイトです。',
@@ -423,8 +423,8 @@ export const ja: Copy = {
     school: 'サイモンフレーザー大学',
     mark: {
       src: '/logos/sfu.png',
-      width: 288,
-      height: 144,
+      width: 144,
+      height: 72,
     },
     meta: 'コンピュータサイエンス学士 · バンクーバー、BC州、カナダ · 2027年12月卒業見込み',
     detail: 'CGPA 3.44 / 4.33。2024年秋学期と2025年夏学期に Dean’s Honour Roll。',

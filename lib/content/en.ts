@@ -129,8 +129,8 @@ export const en: Copy = {
       orgLine: 'FEITIAN Technologies · International Department · Beijing, China',
       mark: {
         src: '/logos/feitian.png',
-        width: 588,
-        height: 144,
+        width: 294,
+        height: 72,
       },
       summary:
         'I planned, built and ran three systems for FEITIAN’s post-quantum FIDO2 work: a public WebAuthn developer platform, a software security key in Rust, and a customer demo site.',
@@ -423,8 +423,8 @@ export const en: Copy = {
     school: 'Simon Fraser University',
     mark: {
       src: '/logos/sfu.png',
-      width: 288,
-      height: 144,
+      width: 144,
+      height: 72,
     },
     meta: 'BSc, Computer Science · Vancouver, BC, Canada · Expected to graduate in December 2027',
     detail: 'CGPA 3.44 / 4.33. Dean’s Honour Roll in Fall 2024 and Summer 2025.',

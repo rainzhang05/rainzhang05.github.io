@@ -6,8 +6,8 @@ import { MARK_ON_DARK, techIcon, type TechName } from '@/lib/tech';
  * Marks are small (12-14px) and several are SVG, so they stay plain <img>
  * with explicit dimensions — sized, and no layout shift.
  *
- * They load eagerly rather than lazily. Each file is a few kilobytes and the
- * whole set about 128KB, so there is nothing to defer; more to the point the
+ * They load eagerly rather than lazily. Each file is two or three kilobytes
+ * and the whole set about 80KB, so there is nothing to defer; more to the point the
  * boot gate waits for them, and it can only wait for a request that exists.
  */
 export function TechTag({ name, size = 'sm' }: { name: TechName; size?: 'sm' | 'md' }) {
