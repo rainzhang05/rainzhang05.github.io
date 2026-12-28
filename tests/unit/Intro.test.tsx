@@ -15,10 +15,22 @@ describe('Intro', () => {
   });
 
   it('states the eyebrow and the body copy', () => {
+    const { container } = render(
+      <Intro copy={en.intro} resumeHref={resumePage.en} onCopyEmail={() => {}} />
+    );
+
+    expect(container).toHaveTextContent(en.intro.eyebrow);
+    expect(screen.getByText(en.intro.body)).toBeInTheDocument();
+  });
+
+  it('gives the label column one fact to a line, and says each of them once', () => {
     render(<Intro copy={en.intro} resumeHref={resumePage.en} onCopyEmail={() => {}} />);
 
-    expect(screen.getByText(en.intro.eyebrow)).toBeInTheDocument();
-    expect(screen.getByText(en.intro.body)).toBeInTheDocument();
+    for (const fact of en.intro.eyebrow.split(' · ')) {
+      // One element, laid out two ways, and not a copy for each width.
+      expect(screen.getAllByText(fact)).toHaveLength(1);
+      expect(screen.getByText(fact)).toHaveClass('md:block');
+    }
   });
 
   it('sends the resume button to the resume page, not the PDF', () => {
@@ -52,10 +64,13 @@ describe('Intro', () => {
       expect(link).toHaveAttribute('rel', expect.stringContaining('noreferrer'));
     }
 
-    const row = screen.getByRole('link', { name: en.intro.resume }).parentElement;
-    expect(row).toContainElement(screen.getByRole('button', { name: en.intro.copyEmail }));
-    expect(row).toContainElement(github);
-    expect(row).toContainElement(linkedin);
+    // Two pairs in one row, so that a row too narrow for four breaks between
+    // them: what is here, and what is elsewhere.
+    const here = screen.getByRole('link', { name: en.intro.resume }).parentElement!;
+    const elsewhere = github.parentElement!;
+    expect(here).toContainElement(screen.getByRole('button', { name: en.intro.copyEmail }));
+    expect(elsewhere).toContainElement(linkedin);
+    expect(here.nextElementSibling).toBe(elsewhere);
   });
 
   it('hands the copy-email action back to the page', async () => {
@@ -66,5 +81,18 @@ describe('Intro', () => {
     await user.click(screen.getByRole('button', { name: en.intro.copyEmail }));
 
     expect(onCopyEmail).toHaveBeenCalledTimes(1);
+  });
+
+  it('answers the press on the button itself, without renaming it', () => {
+    const draw = (copied: boolean) => (
+      <Intro copy={en.intro} resumeHref={resumePage.en} copied={copied} onCopyEmail={() => {}} />
+    );
+    const { rerender } = render(draw(false));
+    const glyph = () =>
+      screen.getByRole('button', { name: en.intro.copyEmail }).querySelector('svg')!.innerHTML;
+
+    const resting = glyph();
+    rerender(draw(true));
+    expect(glyph()).not.toBe(resting);
   });
 });
