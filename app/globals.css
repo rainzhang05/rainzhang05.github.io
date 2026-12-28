@@ -518,6 +518,16 @@ html[data-locale='ja'] {
     }
   }
 
+  /* A browser that fills a field in for the reader paints it its own blue or
+     yellow, over any background the page sets. A shadow cast inside the field
+     is painted above that, so a filled field stays the sheet it was; the text
+     is recoloured the same way, because `color` is overridden too. */
+  :is(input, textarea):autofill {
+    box-shadow: inset 0 0 0 100px var(--sheet);
+    -webkit-text-fill-color: var(--ink);
+    caret-color: var(--ink);
+  }
+
   code,
   kbd,
   pre {

@@ -232,6 +232,20 @@ describe('the two lines', () => {
 });
 
 /**
+ * A browser paints a field it has filled in its own blue or yellow, over
+ * whatever the page set. The name and the email are what it knows best, so
+ * most readers would meet the form that way.
+ */
+describe('a field the browser filled in', () => {
+  it('stays the sheet it was', () => {
+    const rule = blocks(':is(input, textarea):autofill')[0];
+
+    expect(rule).toContain('var(--sheet)');
+    expect(rule).toContain('-webkit-text-fill-color: var(--ink)');
+  });
+});
+
+/**
  * The first screen arrives one beat after another. A beat that is declared but
  * not used is a hole in the rhythm: the cascade once ran 1, 2, 3, 5, 6 after a
  * line was removed from the intro, and paused twice as long before the
