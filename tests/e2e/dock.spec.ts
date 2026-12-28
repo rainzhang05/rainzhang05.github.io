@@ -285,7 +285,7 @@ test.describe("section dock", () => {
     const intro = await settleAt(page, introY);
     expect(intro?.active, "active while still in the intro").toBe(0);
 
-    const ids = ["experience", "work", "background", "contact"];
+    const ids = ["work", "experience", "background", "contact"];
     for (const [offset, id] of ids.entries()) {
       // Land with the section's top just above the 45% line, whatever its height.
       const target = await page.evaluate((section) => {
@@ -594,7 +594,8 @@ test.describe("section dock", () => {
     expect(docked?.shown).toBe("true");
     expect(docked?.visibility).toBe("visible");
     expect(docked?.dots.every((t) => t === "")).toBe(true);
-    expect(docked?.active).toBe(2);
+    // Past the first screen and into the projects.
+    expect(docked?.active).toBe(1);
   });
 
   test("adds no horizontal overflow once formed", async ({ page }) => {

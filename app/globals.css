@@ -1011,13 +1011,11 @@ html[data-entrance='contact'] :is(.enter, .enter-fade) {
     opacity: 0;
     transition: opacity var(--duration-base) var(--ease-out);
     display: block;
-    padding-right: 14px;
+    padding-right: 16px;
     padding-left: 2px;
-    font-size: var(--text-label);
-    line-height: var(--leading-label);
-    letter-spacing: var(--tracking-label);
+    font-size: var(--text-caption);
+    line-height: var(--leading-caption);
     font-weight: var(--weight-medium);
-    text-transform: uppercase;
   }
 
   /* The first frame after hydration, and nothing else.
