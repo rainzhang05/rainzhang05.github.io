@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { DisclosureRow, PanelBlock } from '@/components/site/DisclosureRow';
+import { DisclosureRow } from '@/components/site/DisclosureRow';
 
 const labels = { expand: 'Show details', collapse: 'Hide details' };
 
@@ -79,7 +79,7 @@ describe('DisclosureRow', () => {
     const { onToggle } = renderRow({ subtitle: 'MNT Realty · Vancouver, BC' });
 
     await user.click(screen.getByRole('heading', { name: 'Travel advisor' }));
-    await user.click(screen.getByText('MNT Realty · Vancouver, BC'));
+    await user.click(screen.getByText(/MNT Realty/));
     await user.click(screen.getByText('A trip planner.'));
     expect(onToggle).not.toHaveBeenCalled();
 
@@ -135,30 +135,41 @@ describe('DisclosureRow', () => {
     expect(screen.getByRole('button', { name: 'Hide details A' })).toBeInTheDocument();
   });
 
+  it('draws both labels in one place, and gives the reader only the one that shows', () => {
+    renderRow();
+    const button = document.getElementById('button-work-travel')!;
+    const [shown, hidden] = [screen.getByText('Show details'), screen.getByText('Hide details')];
+
+    // One on top of the other, so the toggle is the same width open and shut
+    // and nothing beside it moves when it is pressed.
+    expect(button).toContainElement(shown);
+    expect(button).toContainElement(hidden);
+    for (const word of [shown, hidden]) expect(word).toHaveClass('col-start-1', 'row-start-1');
+    expect(shown).not.toHaveAttribute('aria-hidden');
+    expect(hidden).toHaveAttribute('aria-hidden', 'true');
+    expect(hidden).toHaveClass('opacity-0');
+  });
+
   it('renders the date column, subtitle and summary', () => {
     renderRow({ subtitle: 'MNT Realty · Vancouver, BC' });
+    const row = document.getElementById('row-work-travel')!;
 
     expect(screen.getByText('Jan 2025')).toBeInTheDocument();
-    expect(screen.getByText('MNT Realty · Vancouver, BC')).toBeInTheDocument();
+    expect(row).toHaveTextContent('MNT Realty · Vancouver, BC');
     expect(screen.getByText('A trip planner.')).toBeInTheDocument();
+  });
+
+  it('keeps the title to itself: the mark stands with the dates', () => {
+    renderRow({ mark: <img src="/logos/x.png" alt="Company" /> });
+
+    const mark = screen.getByAltText('Company');
+    expect(screen.getByRole('heading', { name: 'Travel advisor' })).not.toContainElement(mark);
+    expect(screen.getByText('Jan 2025').parentElement).toContainElement(mark);
   });
 
   it('titles a sub-list row at the level it is given', () => {
     renderRow({ headingLevel: 'h4' });
 
     expect(screen.getByRole('heading', { level: 4 })).toHaveTextContent('Travel advisor');
-  });
-});
-
-describe('PanelBlock', () => {
-  it('labels its content with an eyebrow', () => {
-    render(
-      <PanelBlock label="Stack">
-        <p>Rust</p>
-      </PanelBlock>
-    );
-
-    expect(screen.getByText('Stack')).toBeInTheDocument();
-    expect(screen.getByText('Rust')).toBeInTheDocument();
   });
 });

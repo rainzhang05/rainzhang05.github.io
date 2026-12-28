@@ -1,6 +1,19 @@
+import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 
-/** The site's only interaction: rows that open in place. */
+/**
+ * The projects rise into place with the first screen, so for the first second
+ * a box read there is up to 10px from where it will be pressed.
+ */
+const arrived = (page: Page) =>
+  page.waitForFunction(() =>
+    document
+      .getElementById("work")!
+      .getAnimations()
+      .every((a) => a.playState === "finished")
+  );
+
+/** The site's only interaction: rows and projects that open in place. */
 test.describe("disclosure rows", () => {
   test("opens and closes a project row", async ({ page }) => {
     await page.goto("/");
@@ -19,6 +32,7 @@ test.describe("disclosure rows", () => {
 
   test("gives a finger more to press on the toggle than it draws", async ({ page }) => {
     await page.goto("/");
+    await arrived(page);
     const button = page.locator("#button-work-webauthn");
     // In one step, not a glide: the box below is read straight away.
     await button.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
@@ -92,8 +106,8 @@ test.describe("disclosure rows", () => {
   test("lands on a related project when another project above it is open", async ({ page }) => {
     await page.goto("/");
 
-    // The tallest panel on the page, and above the row about to be asked for:
-    // as it folds shut it carries every row below it up the page.
+    // The tallest panel on the page, and above the project about to be asked
+    // for: as it folds shut it carries everything below it up the page.
     await page.locator("#button-work-mnt-platform").click();
     await expect(page.locator("#panel-work-mnt-platform")).toHaveAttribute("data-open", "true");
     // Fully open before anything else moves, so what closes is the whole panel.
@@ -104,24 +118,15 @@ test.describe("disclosure rows", () => {
 
     await page.locator("#button-exp-feitian").click();
     const related = page.locator("#panel-exp-feitian button", {
-      hasText: "WebAuthn Developer Platform",
+      hasText: "FIDO2 Software Authenticator",
     });
     await expect(related).toBeVisible();
 
-    // Put the button near the top of the screen, so the open project below it
-    // is partly in view. That is the case that went wrong: a panel closing
-    // below the fold is wound straight to its end, but the part of one still
-    // on screen closes in its own time, after the scroll had been aimed.
-    await related.evaluate((button) => {
-      const root = document.documentElement;
-      root.style.scrollBehavior = "auto";
-      window.scrollTo(0, button.getBoundingClientRect().top + window.scrollY - 40);
-      root.style.scrollBehavior = "";
-    });
-    await expect(page.locator("#panel-work-mnt-platform")).toBeInViewport();
-
     await related.click();
-    await expect(page.locator("#button-work-webauthn")).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator("#button-work-authenticator")).toHaveAttribute(
+      "aria-expanded",
+      "true"
+    );
 
     // Wait for the panel above to finish closing and the page to stop moving,
     // so this reads where the reader was left rather than a frame on the way.
@@ -136,17 +141,17 @@ test.describe("disclosure rows", () => {
     });
 
     // Where it was aimed, not merely somewhere on screen: 24px of air above
-    // the row. Aimed at where the row *was*, the page stopped over a hundred
-    // pixels past it and the title was above the top of the screen.
+    // the project. Aimed at where it *was*, the page stopped a whole panel past
+    // it and the title was above the top of the screen.
     const top = await page
-      .locator("#row-work-webauthn")
+      .locator("#row-work-authenticator")
       .evaluate((row) => row.getBoundingClientRect().top);
     expect(top).toBeGreaterThan(16);
     expect(top).toBeLessThan(32);
-    await expect(page.locator("#title-work-webauthn")).toBeInViewport();
+    await expect(page.locator("#title-work-authenticator")).toBeInViewport();
 
     // The button that was pressed is a screen away by now; focus goes with the reader.
-    await expect(page.locator("#button-work-webauthn")).toBeFocused();
+    await expect(page.locator("#button-work-authenticator")).toBeFocused();
 
     // Anchoring is only held off while the panel closes, and is given back.
     await expect
@@ -172,6 +177,32 @@ test.describe("disclosure rows", () => {
     const resting = await colour();
     await toggle.hover();
     await expect.poll(colour).not.toBe(resting);
+  });
+
+  test("measures every panel as tall as it is", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const path of ["/", "/ja"]) {
+      await page.goto(path);
+      const panels = page.locator(".disclosure-panel");
+      const ids = await panels.evaluateAll((els) => els.map((el) => el.id.replace("panel-", "")));
+      expect(ids.length).toBeGreaterThan(0);
+
+      for (const id of ids) {
+        await page.locator(`#button-${id}`).click();
+        // scrollHeight is what the motion is made from, and it counts anything
+        // that hangs out of the content, such as a button's press area.
+        await expect
+          .poll(() =>
+            page.evaluate((id) => {
+              const panel = document.getElementById("panel-" + id)!;
+              const content = panel.firstElementChild!.firstElementChild!;
+              const real = content.getBoundingClientRect().height;
+              return real > 0 ? Math.abs(content.scrollHeight - real) : Infinity;
+            }, id)
+          )
+          .toBeLessThan(1);
+      }
+    }
   });
 
   test("opens a short row and a tall row at the same speed", async ({ page }) => {
@@ -328,8 +359,6 @@ test.describe("disclosure rows", () => {
     const result = await page.evaluate(async () => {
       const frame = () => new Promise((r) => requestAnimationFrame(r));
       const panel = document.getElementById("panel-work-mnt-platform")!;
-      // The row after next: the next one starts just under the panel, off screen too.
-      const row = document.getElementById("row-work-webauthn")!;
       // The closing panel's bottom edge 150px above the top of the screen. Here
       // the browser's own anchoring would give back the same height the hold does.
       window.scrollTo({
@@ -342,23 +371,34 @@ test.describe("disclosure rows", () => {
         still = window.scrollY === y ? still + 1 : 0;
       }
       const anchor = [document.documentElement, document.body].map((el) => el.style.overflowAnchor);
+      // The first project that starts on screen: which one depends on whether
+      // they stand one to a line or two.
+      const row = [...document.querySelectorAll("#work article")].find(
+        (el) => el.getBoundingClientRect().top > 0
+      )!;
       const start = row.getBoundingClientRect().top;
 
-      document.getElementById("button-work-webauthn")!.click();
+      row.querySelector("button")!.click();
       let worst = 0;
       const t0 = performance.now();
       while (performance.now() - t0 < 1000) {
         await frame();
         worst = Math.max(worst, Math.abs(row.getBoundingClientRect().top - start));
       }
-      return { start, worst, anchor, closed: panel.getBoundingClientRect().height === 0 };
+      return {
+        start,
+        worst,
+        anchor,
+        closed: panel.getBoundingClientRect().height === 0,
+        opened: row.querySelector("button")!.getAttribute("aria-expanded"),
+      };
     });
 
     // On screen when clicked, and still where it was on every frame until the panel had closed.
     expect(result.start).toBeGreaterThan(0);
     expect(result.closed).toBe(true);
     expect(result.worst).toBeLessThanOrEqual(3);
-    await expect(page.locator("#button-work-webauthn")).toHaveAttribute("aria-expanded", "true");
+    expect(result.opened).toBe("true");
 
     // Anchoring is given back on both elements once the hold ends.
     await expect

@@ -1,7 +1,8 @@
 'use client';
 
-import { DisclosureRow, PanelBlock } from '@/components/site/DisclosureRow';
+import { DisclosureRow } from '@/components/site/DisclosureRow';
 import { CompanyMark } from '@/components/site/CompanyMark';
+import { LabelRow } from '@/components/site/LabelRow';
 import { SectionHeading } from '@/components/site/SectionHeading';
 import { TechTagList } from '@/components/ui/TechTag';
 import { BulletList } from '@/components/ui/BulletList';
@@ -39,21 +40,21 @@ export function ExperienceSection({ copy, openId, onToggle, onOpenProject }: Pro
             onToggle={onToggle}
             labels={copy.labels}
             subtitle={item.orgLine}
-            leading={<CompanyMark mark={item.mark} alt={item.org} />}
+            mark={item.mark ? <CompanyMark mark={item.mark} alt={item.org} /> : undefined}
           >
             {item.groups.map((group) => (
-              <PanelBlock key={group.label} label={group.label}>
+              <LabelRow key={group.label} label={group.label}>
                 <BulletList items={group.items} className="max-w-measure-wide" />
-              </PanelBlock>
+              </LabelRow>
             ))}
 
-            <PanelBlock label={copy.labels.technologies}>
+            <LabelRow label={copy.labels.technologies}>
               <TechTagList items={item.tech} />
-            </PanelBlock>
+            </LabelRow>
 
             {item.related.length > 0 ? (
-              <PanelBlock label={copy.labels.relatedWork} className="needs-script">
-                <div className="flex flex-wrap gap-2">
+              <LabelRow label={copy.labels.relatedWork} className="needs-script">
+                <div className="flex flex-wrap gap-x-2 gap-y-3">
                   {item.related.map((id) => (
                     <Button
                       key={id}
@@ -67,7 +68,7 @@ export function ExperienceSection({ copy, openId, onToggle, onOpenProject }: Pro
                     </Button>
                   ))}
                 </div>
-              </PanelBlock>
+              </LabelRow>
             ) : null}
           </DisclosureRow>
         ))}

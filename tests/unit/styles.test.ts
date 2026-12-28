@@ -115,7 +115,6 @@ describe('where no script runs', () => {
     expect(marked.sort()).toEqual(
       [
         'components/site/ContactSection.tsx',
-        'components/site/DisclosureRow.tsx',
         'components/site/DisclosureToggle.tsx',
         'components/site/ExperienceSection.tsx',
         'components/site/Intro.tsx',

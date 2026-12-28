@@ -34,7 +34,7 @@ describe('ExperienceSection', () => {
       expect(
         screen.getByRole('button', { name: `${en.labels.expand} ${item.role}` })
       ).toBeInTheDocument();
-      expect(screen.getByText(item.orgLine)).toBeInTheDocument();
+      expect(document.getElementById(`row-${item.id}`)).toHaveTextContent(item.orgLine);
       expect(screen.getByText(item.dates)).toBeInTheDocument();
     });
   });
@@ -56,18 +56,20 @@ describe('ExperienceSection', () => {
       });
   });
 
-  it('leads the row with the mark, so work does not read like a project', () => {
+  it('stands each mark under its dates, so every title starts on the content line', () => {
     setup();
 
     en.experiences
       .filter((item) => item.mark)
       .forEach((item) => {
         const mark = screen.getByAltText(item.org);
-        const heading = mark.closest('h3')!;
+        const heading = screen.getByRole('heading', { name: item.role });
 
-        // Inside the title's heading, ahead of its text.
-        expect(heading.firstElementChild!.contains(mark)).toBe(true);
-        expect(heading.lastChild!.textContent).toBe(item.role);
+        // The marks are 26 and 74px wide. In front of the titles they gave the
+        // two rows two different left edges.
+        expect(heading).not.toContainElement(mark);
+        expect(heading).toHaveTextContent(new RegExp(`^${item.role}$`));
+        expect(screen.getByText(item.dates).parentElement).toContainElement(mark);
       });
   });
 
