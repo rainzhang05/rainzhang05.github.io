@@ -46,7 +46,9 @@ describe('NotFound', () => {
   it('says the page is missing and points home', () => {
     render(<NotFound />);
 
-    expect(screen.getByRole('heading', { name: 'This page does not exist.' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'This page does not exist.'
+    );
     expect(screen.getByRole('link', { name: /Back to Rain Zhang/ })).toHaveAttribute('href', '/');
   });
 });

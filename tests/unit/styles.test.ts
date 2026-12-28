@@ -203,6 +203,35 @@ describe('values stay in the stylesheet', () => {
 });
 
 /**
+ * The page stands on two lines from the header to the footer: labels on one,
+ * what they label on the other. Every part that draws them takes them from the
+ * same two tokens, so none can drift from the rest.
+ */
+describe('the two lines', () => {
+  const parts = ['Intro', 'LabelRow', 'FullPageMessage', 'SiteFooter'];
+
+  it.each(parts)('%s stands on them, by name', (part) => {
+    const source = readFileSync(join(root, 'components/site', part + '.tsx'), 'utf8');
+
+    expect(source).toContain('md:grid-cols-lines');
+    expect(source).toContain('gap-x-lines');
+  });
+
+  it('puts the header’s links on the second', () => {
+    const source = readFileSync(join(root, 'components/site/SiteHeader.tsx'), 'utf8');
+
+    expect(source).toContain('gap-x-lines');
+    expect(source).toContain('md:w-label');
+  });
+
+  it('has no part that measures the column out for itself', () => {
+    expect(
+      sources.filter((file) => readFileSync(join(root, file), 'utf8').includes('--label-'))
+    ).toEqual([]);
+  });
+});
+
+/**
  * The first screen arrives one beat after another. A beat that is declared but
  * not used is a hole in the rhythm: the cascade once ran 1, 2, 3, 5, 6 after a
  * line was removed from the intro, and paused twice as long before the

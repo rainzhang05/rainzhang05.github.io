@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Eyebrow } from '@/components/ui/Eyebrow';
+import { Headline } from '@/components/ui/Headline';
 
 /**
  * A whole screen given to one message: the 404, and the two error pages. They
@@ -25,11 +25,15 @@ export function FullPageMessage({
 }) {
   return (
     <main className="mx-auto box-border flex min-h-dvh w-full max-w-container flex-col justify-center px-gutter-mobile sm:px-gutter">
-      <Eyebrow as="p">{label}</Eyebrow>
-      <h1 className="mt-5 max-w-measure text-hero font-normal text-ink">{heading}</h1>
-      <p className="mt-6 max-w-measure text-body-lg text-ink-2">{body}</p>
-      <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-body-15">
-        {children}
+      <div className="grid gap-x-lines gap-y-5 md:grid-cols-lines md:items-baseline">
+        <p className="m-0 text-body-14 leading-6 text-ink-3">{label}</p>
+        <div className="min-w-0">
+          <Headline className="max-w-measure">{heading}</Headline>
+          <p className="mt-6 max-w-measure text-body-lg text-ink-2">{body}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-body-15">
+            {children}
+          </div>
+        </div>
       </div>
     </main>
   );
