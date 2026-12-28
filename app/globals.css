@@ -1231,7 +1231,22 @@ html[data-theme-switching] *::after {
   }
 }
 
+@page {
+  margin: 14mm;
+}
+
 @media print {
+  :root {
+    --gutter: 0px;
+    --gutter-mobile: 0px;
+    --section-gap: 32px;
+    --section-space: 48px;
+    --section-space-first: 0px;
+    --hero-pad: 32px;
+    --card-space: 40px;
+    --row-space: 32px;
+  }
+
   body {
     background: var(--sheet);
   }
@@ -1263,12 +1278,94 @@ html[data-theme-switching] *::after {
     display: block;
   }
 
+  /* The resume is the size of a page on a screen, and that is large on paper:
+     printed as it is drawn, it ran a few lines onto a third sheet. A little
+     smaller, with the paper's margin in place of the screen's gutters and the
+     masthead in its two columns, it is two sheets of Letter or A4 in either
+     language. The PDF is the one-page version. */
+  .resume-sheet {
+    padding: 0;
+    zoom: 0.8;
+  }
+
+  .resume-masthead {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .resume-contact {
+    justify-items: end;
+    text-align: right;
+  }
+
+  /* No heading at the foot of a sheet with what it heads on the next, and no
+     role or project split between two. */
+  :is(h2, h3) {
+    break-after: avoid;
+  }
+
+  .resume-columns :is(li, dl > div),
+  .resume-aside section {
+    break-inside: avoid;
+  }
+
   .resume-aside {
     /* Stacked rather than beside, so the rule and the gutter that separated
-       the two columns are replaced by the space between two sections. */
-    border: 0;
-    padding-left: 0;
+       the two columns are replaced by the space between two sections.
+       !important because both come from md: utilities, which Tailwind writes
+       after everything in this file, and a sheet of Letter is wider than 768px:
+       without it the skills were printed indented behind a stray rule. */
+    border: 0 !important;
+    padding-left: 0 !important;
     margin-top: var(--section-gap);
+  }
+
+  /* The projects one after another, each with its picture beside its words and
+     its details straight after them. Two to a line is a screen's shape: on
+     paper it cut pictures in half across the fold of two sheets, and put a
+     pair's details two sheets from their titles. */
+  .work-grid,
+  .work-item {
+    display: block;
+  }
+
+  .work-item:not(:first-child) > .work-card {
+    padding-top: var(--card-space);
+  }
+
+  .work-card {
+    grid-template-columns: 2fr 3fr;
+    grid-template-rows: repeat(5, auto) 1fr;
+    column-gap: 24px;
+    break-inside: avoid;
+  }
+
+  .work-card > * {
+    grid-column: 2;
+    margin-top: 6px;
+  }
+
+  .work-card > .work-tile {
+    grid-column: 1;
+    grid-row: 1 / span 6;
+    align-self: start;
+  }
+
+  /* Paper is flat, and white where a screenshot is white, so there the sheet
+     lies straight and a hairline says where it ends. */
+  .work-tile {
+    padding: 0;
+  }
+
+  .work-sheet {
+    outline-color: var(--rule);
+    box-shadow: none;
+    transform: none;
+    /* At once: a sheet still on its way flat is printed on its way flat. */
+    transition: none;
+  }
+
+  .disclosure-content > * {
+    break-inside: avoid;
   }
 
   /* On paper there is nothing to expand, and a closed panel is the detail
