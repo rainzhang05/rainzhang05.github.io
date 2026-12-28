@@ -21,6 +21,23 @@ describe('SiteFooter', () => {
     });
   });
 
+  it('keeps this site under Navigate and everything else under Elsewhere', () => {
+    render(<SiteFooter copy={en} />);
+
+    const nav = screen.getByRole('navigation', { name: 'Footer' });
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('footer a')];
+    const elsewhere = links.filter(
+      (link) => !nav.contains(link) && link.getAttribute('href') !== '#top'
+    );
+
+    expect(nav.querySelector('a[href="/resume"]')).toBeInTheDocument();
+    expect(elsewhere.map((link) => link.getAttribute('href'))).toEqual([
+      `mailto:${site.email}`,
+      site.github,
+      site.linkedin,
+    ]);
+  });
+
   it('names its nav in the language of the page', () => {
     render(<SiteFooter copy={ja} />);
 

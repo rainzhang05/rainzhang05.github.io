@@ -126,6 +126,7 @@ describe('ResumePage', () => {
     const footer = screen.getByRole('navigation', { name: 'Footer' });
     within(footer)
       .getAllByRole('link')
+      .filter((link) => link.getAttribute('href') !== '/resume')
       .forEach((link) => expect(link.getAttribute('href')).toMatch(/^\/#/));
   });
 
